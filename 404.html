@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>页面走丢了 · 白泽视觉 BAIZE VISUAL</title>
+  <meta name="robots" content="noindex,follow">
+  <meta name="theme-color" content="#F3EFE6">
+  <link rel="icon" type="image/png" href="/assets/favicon.png">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh; min-height: 100svh;
+      display: grid; place-items: center;
+      background: #F3EFE6; color: #121210;
+      font-family: "Helvetica Neue", Helvetica, Arial, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      padding: 32px;
+      -webkit-font-smoothing: antialiased;
+    }
+    main { width: min(680px, 100%); }
+    a { color: inherit; }
+    .home {
+      display: inline-flex; align-items: center; gap: 12px;
+      text-decoration: none; margin-bottom: clamp(36px, 7vw, 72px);
+    }
+    .home__plate {
+      display: grid; place-items: center;
+      width: 48px; height: 48px; padding: 7px;
+      border-radius: 12px; background: #F3EFE6;
+      border: 1.5px solid rgba(18, 18, 16, 0.18);
+    }
+    .home__plate img { display: block; width: 100%; height: auto; }
+    .home__name { display: flex; flex-direction: column; line-height: 1.2; }
+    .home__name strong { font-size: 17px; letter-spacing: 0.04em; }
+    .home__name span { font-size: 10px; letter-spacing: 0.2em; color: #6E685D; margin-top: 3px; }
+    .code {
+      font-family: "Arial Black", "Helvetica Neue", sans-serif;
+      font-size: clamp(5.2rem, 24vw, 11rem);
+      line-height: 0.84; letter-spacing: -0.07em;
+      color: #FF5A2A;
+    }
+    h1 {
+      margin-top: 22px;
+      font-size: clamp(1.5rem, 4.4vw, 2.2rem);
+      letter-spacing: -0.02em; line-height: 1.25;
+    }
+    p { margin-top: 14px; max-width: 34em; color: #4A463E; line-height: 1.8; }
+    .actions { margin-top: 32px; display: flex; flex-wrap: wrap; gap: 12px; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      min-height: 48px; padding: 0 24px; border-radius: 999px;
+      text-decoration: none; font-weight: 600; font-size: 15px;
+      border: 1.5px solid #121210; transition: 0.25s ease;
+    }
+    .btn--solid { background: #121210; color: #F3EFE6; }
+    .btn--solid:hover { background: #2D2A25; }
+    .btn--ghost:hover { background: #121210; color: #F3EFE6; }
+    .btn:focus-visible { outline: 3px solid #2B3BFF; outline-offset: 3px; }
+    footer { margin-top: clamp(44px, 8vw, 84px); font-size: 12px; letter-spacing: 0.12em; color: #6E685D; }
+  </style>
+</head>
+<body>
+  <main>
+    <a class="home" href="/" aria-label="白泽视觉 BAIZE VISUAL 首页">
+      <span class="home__plate"><img src="/assets/logo/baize-symbol.png" alt="" width="202" height="236"></span>
+      <span class="home__name">
+        <strong>白泽视觉</strong>
+        <span>BAIZE VISUAL®</span>
+      </span>
+    </a>
+    <div class="code" aria-hidden="true">404</div>
+    <h1>这个页面走丢了。<br>换个入口，重新看看作品。</h1>
+    <p>你访问的地址可能已经更改或不存在。回到首页，可以查看我们的平面设计与视频制作案例、服务内容与联系方式。</p>
+    <div class="actions">
+      <a class="btn btn--solid" href="/">返回首页</a>
+      <a class="btn btn--ghost" href="/#work">查看案例</a>
+    </div>
+    <footer>BAIZE VISUAL · 平面设计 × 视频制作</footer>
+  </main>
+</body>
+</html>
