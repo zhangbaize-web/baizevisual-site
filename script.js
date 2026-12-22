@@ -449,8 +449,314 @@
         '调色与声音设计',
         '字幕与多平台版本'
       ]
+    },
+    'milk-tea-brand': {
+      index: 13,
+      category: 'graphic',
+      categoryLabel: '平面设计',
+      year: '2026',
+      title: '青柠茶事',
+      sub: '新茶饮品牌视觉与杯型包装',
+      image: 'assets/images/milk-tea-brand.webp',
+      alt: '青柠茶事品牌视觉：青柠绿茶透明杯、米白杯套与牛皮纸手提袋，搭配鲜切青柠与冰块置于浅色石材上',
+      services: ['品牌识别', '杯型与杯套', '手提袋', '门店物料'],
+      challenge:
+        '新茶饮赛道里「清爽」几乎成了通用词。青柠茶事想把「真鲜果、现捣青柠」变成一眼能认出的品牌资产，而不是又一套千篇一律的小清新绿色，同时还要控制杯套、贴纸、手提袋的单件成本。',
+      approach:
+        '我们把一枚切面青柠提炼成放射状的八瓣几何徽章，用青柠绿与米白建立轻盈但不廉价的配色。为了让透明杯里的茶汤成为主角，杯套只留出一条窄环与一枚徽章；牛皮纸袋采用单色专色印刷，既压住成本，也把「鲜果现做」的清爽感一路带到外卖路上。',
+      deliverables: [
+        '品牌标识与青柠徽章系统',
+        '杯型 / 杯套 / 封膜视觉',
+        '牛皮纸手提袋与外卖贴纸',
+        '菜单牌与点单小卡',
+        '社媒与新品上市模板'
+      ]
+    },
+    'milk-tea-film': {
+      index: 14,
+      category: 'video',
+      categoryLabel: '视频制作',
+      year: '2026',
+      title: '青柠茶事',
+      sub: '夏日新品上市广告片 · 00\'25"',
+      image: 'assets/images/milk-tea-film.webp',
+      alt: '青柠茶事夏日新品广告片画面：青柠汁倒入冰茶，冰块飞溅、水珠在逆光中凝结',
+      services: ['广告创意', '高速摄影', '剪辑调色'],
+      challenge:
+        '新品上市要在信息流前 3 秒抓住人，又要让「现捣青柠」的清爽感透过屏幕传出来。25 秒里没有代言人、没有口播，全靠画面与声音把「想喝」这件事讲清楚。',
+      approach:
+        '我们用高速摄影把青柠汁撞上冰块的一瞬间拍成主视觉：果肉纤维、气泡、飞溅的水珠在逆光里被拉成通透的层次。剪辑由一声清脆的冰块碰撞起拍，节奏跟着捣柠檬的动作走，最后落回满杯茶汤与品牌徽章，清爽得有温度。',
+      deliverables: [
+        '25 秒新品广告创意与分镜',
+        '高速摄影 + 棚拍执行',
+        '主片 00\'25" + 6" / 15" 竖版切条',
+        '拟音与轻快节奏配乐',
+        '信息流 / 门店屏 / 外卖平台版本'
+      ]
+    },
+    'bakery-brand': {
+      index: 15,
+      category: 'graphic',
+      categoryLabel: '平面设计',
+      year: '2026',
+      title: '麦时烘焙',
+      sub: '门店视觉与面包包装系统',
+      image: 'assets/images/bakery-brand.webp',
+      alt: '麦时烘焙品牌视觉：牛皮纸面包袋与麦穗图形、酸种面包与可颂置于橡木案板',
+      services: ['品牌识别', '烘焙包装', '门店物料'],
+      challenge:
+        '社区烘焙店最怕「好看但不好用」：面包每天现烤、品类随季节变化，包装必须便宜、好折、能快速封口，还要让货架上的几十种面包看起来像同一个品牌，并带出刚出炉的手作温度。',
+      approach:
+        '视觉以一支单线麦穗为核心，搭配暖麦金与陶土棕，用未漂白牛皮纸和裸粉封签把「少加工」的质感做实。我们按面包尺寸建立 3 种通用袋型，只用一枚可换日期的封签区分品类，既减少库存，也让门店每天换品不换视觉。',
+      deliverables: [
+        '品牌标识与麦穗辅助图形',
+        '3 种规格牛皮纸面包袋',
+        '品类封签 / 价格卡 / 封口贴纸',
+        '门头、价目板与取餐台物料',
+        '包装印刷工艺与用纸建议'
+      ]
+    },
+    'seafood-film': {
+      index: 16,
+      category: 'video',
+      categoryLabel: '视频制作',
+      year: '2026',
+      title: '潮汕小海鲜',
+      sub: '招牌砂锅粥商业广告片 · 00\'30"',
+      image: 'assets/images/seafood-film.webp',
+      alt: '潮汕小海鲜商业广告片画面：砂锅海鲜粥与白灼虾在暖光下升腾热气',
+      services: ['广告创意', '美食拍摄', '剪辑调色'],
+      challenge:
+        '海鲜粥的卖点是「鲜」和「烫」，但屏幕既闻不到香也摸不到温度。客户希望这条 30 秒广告片能同时投门店大屏与本地生活信息流，把夜宵与家庭聚餐两类客人都带进来。',
+      approach:
+        '全片围绕「一锅热气」展开：砂锅揭盖的瞬间蒸汽扑向镜头，虾与贝类在浓稠米汤里若隐若现，暖钨光打在汤面上把鲜亮质感推出来；再用一段克制的环境声和捞粥的手部特写收尾。深青蓝背景把暖色食物衬得更热，也留出落版空间。',
+      deliverables: [
+        '30 秒商业广告创意与分镜',
+        '砂锅粥 / 白灼海鲜拍摄执行',
+        '主片 00\'30" + 15" 竖版 × 2',
+        '同期声采集 / 调色 / 混音',
+        '大屏横版与信息流投放版'
+      ]
+    },
+    'noodle-brand': {
+      index: 17,
+      category: 'graphic',
+      categoryLabel: '平面设计',
+      year: '2025',
+      title: '一碗阳春',
+      sub: '面馆品牌识别与外卖物料',
+      image: 'assets/images/noodle-brand.webp',
+      alt: '一碗阳春品牌识别：青花瓷碗阳春面、靛蓝米白外卖袋与筷套置于浅色石面',
+      services: ['品牌识别', '外卖包装', '菜单版式'],
+      challenge:
+        '一碗清汤面讲究「简」，但简不等于随便。面馆想从街边老店做成可复制的小连锁，既要留住青花瓷碗与清汤的东方秩序，又要把外卖袋、汤面分装和菜单做得干净、耐看、方便打包。',
+      approach:
+        '我们取靛蓝与米白两色，用一只极简线描面碗做标识，把「清汤、细则、见本味」写进版式的留白里。外卖袋做防油内覆膜，汤碗与面盒用同色系贴纸区分，菜单按「汤面 / 浇头 / 小菜」重排信息层级，让堂食与外卖都保持同一份安静的体面。',
+      deliverables: [
+        '品牌标识与靛蓝米白配色系统',
+        '外卖袋 / 汤面分装盒贴纸',
+        '筷子套 / 纸巾 / 桌卡',
+        '堂食菜单与外卖菜单版式',
+        '门头与灯箱建议'
+      ]
+    },
+    'fried-chicken-film': {
+      index: 18,
+      category: 'video',
+      categoryLabel: '视频制作',
+      year: '2026',
+      title: '脆响炸鸡',
+      sub: '新品短视频广告 · 00\'15"',
+      image: 'assets/images/fried-chicken-film.webp',
+      alt: '脆响炸鸡新品广告片画面：金黄酥脆炸鸡被掰开，碎屑与热气在暖光中飞溅',
+      services: ['创意脚本', '高速摄影', '社媒切条'],
+      challenge:
+        '炸鸡短视频的对手不是别的品牌，而是用户划走屏幕的那 0.5 秒。客户要的是一条 15 秒里能听出「咔嚓」、看得出「爆汁」、还能直接投信息流的新品广告。',
+      approach:
+        '开场 1 秒就是双手掰开鸡腿的瞬间：脆皮裂开、碎屑飞溅、热气裹着金光冲出来。我们用 1000fps 高速摄影锁住爆汁与掉渣的节奏，再叠上刻意放大的拟音，把「脆响」变成听觉记忆点；最后 2 秒落到新品名称与到店提示。',
+      deliverables: [
+        '15 秒短视频脚本与分镜',
+        '高速摄影 + 拟音录制',
+        '主片 00\'15" + 6" 强钩子版',
+        '竖版 9:16 与 1:1 投放适配',
+        '字幕包装与上线规格整理'
+      ]
+    },
+    'ai-anime-2': {
+      index: 19,
+      category: 'ai',
+      categoryLabel: 'AI 漫剧',
+      year: '2026',
+      title: '长安夜市',
+      sub: 'AI 漫剧 · 写实动画风格',
+      image: 'assets/images/ai-anime-2.webp',
+      alt: 'AI 漫剧《长安夜市》写实动画画面：盛唐灯会夜市中，身着朱红汉服的年轻女厨在蒸笼与灯笼前回眸',
+      services: ['AI 剧本', '角色设定', '写实动画', '配音配乐'],
+      challenge:
+        '「长安夜市」要把盛唐烟火气与一桩食摊悬案放进 65 秒：既要画面接近国漫电影的写实动画精度，又要在连续镜头里守住女主角妆造、灯笼形制与街巷结构的一致性，避免 AI 常见的建筑漂移和服饰串味。',
+      approach:
+        '我们先定下角色三视图、妆造细节与「朱红 + 暖金 + 青石」的美术规范，再用场景概念图锁定夜市街巷与摊位布局，所有镜头以图生视频延展。灯火、蒸汽与飞溅的火星统一成暖金光晕，人物表演侧重眼神与回眸的停顿，让写实动画的质感和漫剧的戏剧张力同时成立。',
+      deliverables: [
+        '世界观与分集梗概',
+        '主角写实动画三视图与表情库',
+        '夜市场景设定与光影规范',
+        'EP01 成片 01\'05" + 竖版切片 × 3',
+        '配音 / 环境音 / 配乐与封面'
+      ]
+    },
+    'ai-live-2': {
+      index: 20,
+      category: 'ai',
+      categoryLabel: 'AI 漫剧',
+      year: '2026',
+      title: '最后一班地铁',
+      sub: 'AI 漫剧 · 纯真人写实风格',
+      image: 'assets/images/ai-live-2.webp',
+      alt: 'AI 漫剧《最后一班地铁》纯真人写实画面：深夜末班地铁车厢内，穿深色大衣的年轻男子望向窗外',
+      services: ['AI 剧本', '真人写实', '分镜剪辑', '配音配乐'],
+      challenge:
+        '这是一部纯真人写实风格的都市情感漫剧。车厢、玻璃反光、手部与面部微表情一旦失真，观众立刻出戏；而整集 70 秒要在一个封闭空间里靠表演和光影把情绪推到位，对镜头一致性要求极高。',
+      approach:
+        '按实拍剧组的流程先定妆、定车厢陈设与冷白荧光 LUT，再逐镜头生成并精修人物五官、手部与衣料褶皱。玻璃倒影与窗外流动的隧道光被刻意保留，配合极轻的胶片颗粒与呼吸感剪辑，把「深夜末班车」的孤独拍得安静、可信、不炫技。',
+      deliverables: [
+        '人物小传与定妆参考',
+        '车厢场景与光影 LUT 规范',
+        '真人写实镜头生成与逐帧精修',
+        'EP01 成片 01\'10" + 竖版切片 × 3',
+        '配音 / 环境音 / 配乐与追更预告'
+      ]
     }
   };
+
+  /* ------------------------------------------------------------------
+     Enriched case details: specs, highlights, delivery notes & related cases
+     ------------------------------------------------------------------ */
+  const DETAIL_EXTRAS = {
+    'hotpot-brand': {
+      specs: [['行业', '餐饮 · 川渝火锅'], ['客户类型', '商场新店 / 零售底料'], ['项目周期', '4 周'], ['交付规格', '印刷 CMYK + 社媒切图']],
+      highlights: ['把沸腾红油与九宫格秩序提炼成「旋涡火纹」徽章，门店与零售装共用一套图形', '大字标与方言短句负责热闹，锅底分级与食材图标负责点单效率', '底料零售装延展到礼盒与外卖贴纸，让堂食之外也能带品牌回家'],
+      deliveryNote: '源文件按印刷、门店、线上三类分文件夹整理，并附纸张、烫金与覆膜工艺建议。',
+      related: ['hotpot-film', 'bbq-brand']
+    },
+    'hotpot-film': {
+      specs: [['行业', '餐饮 · 川渝火锅'], ['成片时长', '00\'30" + 15" × 3'], ['项目周期', '3 周'], ['投放场景', '信息流 / 门店屏 / 外卖平台']],
+      highlights: ['以「沸腾」为剪辑节拍器，融油、爆香、七上八下到碰杯层层推进', '微距到群像的景别递进，让食欲与热闹在一支片子里同时成立', '同期声放大咕嘟声、涮筷声与笑声，补足屏幕闻不到的香气'],
+      deliveryNote: '交付横版主片与竖版切条，附字幕文件与各平台码率、封面规格清单。',
+      related: ['hotpot-brand', 'bbq-film']
+    },
+    'ai-anime': {
+      specs: [['类型', 'AI 漫剧 · 写实动画'], ['成片时长', '01\'20" + 切片 × 3'], ['项目周期', '2 周 / 集'], ['交付规格', '横版 + 9:16 竖版']],
+      highlights: ['建立角色三视图、表情库与材质规范，30+ 镜头保持同一张脸与同一身衣甲', 'AI 关键帧 + 图生视频补足动作，分镜师逐镜头校正朝向与兵器', '青蓝夜色与灯笼暖橙统一调色，兼顾电影质感与漫剧爽感'],
+      deliveryNote: '同步交付角色设定资产与分镜表，便于后续周更时保持风格延续。',
+      related: ['ai-anime-2', 'ai-live']
+    },
+    'ai-live': {
+      specs: [['类型', 'AI 漫剧 · 纯真人写实'], ['成片时长', '00\'55" + 切片 × 3'], ['项目周期', '2 周 / 2 集'], ['交付规格', '横版 + 9:16 竖版']],
+      highlights: ['按实拍流程先做定妆与光影 LUT，再生成真人级镜头', '逐镜头精修手部、眼神与口型，用自然肤质与胶片颗粒藏起 AI 痕迹', '冷白日光灯与窗外霓虹红蓝对撞，把便利店日常变成悬疑压迫感'],
+      deliveryNote: '附人物定妆参考、镜头提示词表与口型对齐记录，支持后续批量续更。',
+      related: ['ai-live-2', 'ai-anime']
+    },
+    'coffee-brand': {
+      specs: [['行业', '餐饮 · 精品咖啡'], ['客户类型', '市集摊位升级'], ['项目周期', '3 周'], ['交付规格', '印刷 CMYK + 电商版']],
+      highlights: ['太阳、山峰与波纹组成徽章式图形，把「把山野装进口袋」变成可延展资产', '炭黑与朱橙在米白包装上建立强对比，货架识别度高', '模块化标签系统让不同豆种低成本延展，不改版式只换信息'],
+      deliveryNote: '含豆种标签模板与杯套印刷尺寸表，门店可自行增补新品。',
+      related: ['coffee-film', 'bakery-brand']
+    },
+    'coffee-film': {
+      specs: [['行业', '餐饮 · 精品咖啡'], ['成片时长', '01\'00" + 15" × 3'], ['项目周期', '2 周'], ['投放场景', '门店屏 / 社媒 / 电商']],
+      highlights: ['以「萃取」为线索，用微距、蒸汽与逆光把一杯浓缩拍成小小的仪式', '剪辑由慢到快再回到安静，让 60 秒有完整的呼吸节奏', '声音设计突出油脂细响与环境声，不用大段口播也能感到温度'],
+      deliveryNote: '交付主片、竖版切条与无字幕母版，方便后续替换多语言字幕。',
+      related: ['coffee-brand', 'bakery-brand']
+    },
+    'bbq-brand': {
+      specs: [['行业', '餐饮 · 夜宵烧烤'], ['客户类型', '路边摊升级小馆'], ['项目周期', '4 周'], ['交付规格', '印刷 + 门头灯箱']],
+      highlights: ['炭火橙 × 深夜蓝 × 米白建立夜晚与火的关系，甩掉廉价感又留住江湖气', '标志从火星与斜签提炼，粗黑大字与手写菜单并置，有秩序也有烟火', '防油牛皮纸串袋、搪瓷盘与发光灯箱共用一套语言'],
+      deliveryNote: '附防油纸材与灯箱色温建议，确保夜景下的实际显色与设计稿一致。',
+      related: ['bbq-film', 'hotpot-brand']
+    },
+    'bbq-film': {
+      specs: [['行业', '餐饮 · 夜宵烧烤'], ['成片时长', '00\'20" + 6" × 3'], ['项目周期', '2 周'], ['投放场景', '信息流 / 门店大屏 / 外卖']],
+      highlights: ['让炭火做节拍器：明灭、滴油爆火星、撒料与举杯快切交替', '蓝调夜空把炭火橙衬得更烫，20 秒里把「馋」推到「现在就去」', '最后 3 秒落门店灯箱与套餐信息，兼顾氛围与转化'],
+      deliveryNote: '含大屏循环版与竖版强钩子版，附封面与投放文案建议。',
+      related: ['bbq-brand', 'hotpot-film']
+    },
+    'festival-poster': {
+      specs: [['行业', '文化活动 · 艺术节'], ['客户类型', '城市公共活动'], ['项目周期', '3 周'], ['交付规格', '大牌 / 票务 / 周边']],
+      highlights: ['朱橙太阳与钴蓝圆弧构成视觉中心，在街头一眼可辨', '网点、错版与星芒叠印，复古印刷质感里保留当代节奏', '一套主视觉覆盖 3:4、1:1 与横版，从户外大牌延到票根与工作证'],
+      deliveryNote: '交付可编辑主视觉源文件与多尺寸导出规范，便于主办方后续加场延展。',
+      related: ['fragrance-brand', 'nova-headphones']
+    },
+    'nova-headphones': {
+      specs: [['行业', '消费电子'], ['成片时长', '00\'45" + 15" × 2'], ['项目周期', '3 周'], ['交付规格', '发布会 / 社媒投放']],
+      highlights: ['用一圈钴蓝光环把「降噪与声场」转译为直觉视觉', '橙色轮廓光勾出耳罩体量，极简场景让产品成为唯一主角', '45 秒只讲一件事：戴上它，世界安静下来'],
+      deliveryNote: '交付主片、竖版切条与发布会暖场循环版，含无损音频母版。',
+      related: ['lake-film', 'festival-poster']
+    },
+    'fragrance-brand': {
+      specs: [['行业', '美妆 · 东方香氛'], ['客户类型', '新晋品牌'], ['项目周期', '4 周'], ['交付规格', '包装 + 电商视觉']],
+      highlights: ['低饱和鼠尾草绿、琥珀色与暖米白建立安静的识别色谱', '瓶标只留一片抽象叶脉，克制地避开传统符号堆砌', '可回收纸浆内托与无塑封结构，让质感与环保同时成立'],
+      deliveryNote: '附瓶标刀版、香卡工艺与电商主图模板，方便后续上新香型。',
+      related: ['festival-poster', 'coffee-brand']
+    },
+    'lake-film': {
+      specs: [['行业', '文旅目的地'], ['成片时长', '01\'45" + 30" × 3'], ['项目周期', '2 天拍摄 + 2 周后期'], ['投放场景', '形象片 / 社媒传播']],
+      highlights: ['把镜头交给一条小船，用清晨、薄雾与桨声建立沉浸感', '克制旁白加大量环境声，把「慢下来」变成可感知的体验', '同一套素材剪出横版形象片与竖版短片，兼顾调性与传播效率'],
+      deliveryNote: '交付 4K 母版、社媒竖版与字幕文件，含可用空镜清单。',
+      related: ['nova-headphones', 'seafood-film']
+    },
+    'milk-tea-brand': {
+      specs: [['行业', '餐饮 · 新茶饮'], ['客户类型', '区域连锁 / 夏日上新'], ['项目周期', '3 周'], ['交付规格', '印刷 + 门店物料']],
+      highlights: ['把切面青柠提炼成八瓣放射徽章，成为可长期复用的品牌资产', '透明杯为主角，杯套只留窄环与一枚徽章，不抢茶汤的清爽感', '牛皮纸袋单色专色印刷，压住单件成本也延续鲜果现做的气质'],
+      deliveryNote: '含杯型印刷展开图、专色色值与外卖贴纸模板，便于门店补货。',
+      related: ['milk-tea-film', 'coffee-brand']
+    },
+    'milk-tea-film': {
+      specs: [['行业', '餐饮 · 新茶饮'], ['成片时长', '00\'25" + 6" / 15"'], ['项目周期', '2 周'], ['投放场景', '信息流 / 门店屏 / 外卖']],
+      highlights: ['高速摄影锁住青柠汁撞上冰块的瞬间，让清爽感有画面证据', '逆光处理果肉纤维、气泡与水珠，把透明度拍成通透层次', '以一声冰块碰撞起拍，节奏跟着捣柠檬的动作走到产品落版'],
+      deliveryNote: '交付横版主片与两种长度竖版切条，附封面与投放文字建议。',
+      related: ['milk-tea-brand', 'fried-chicken-film']
+    },
+    'bakery-brand': {
+      specs: [['行业', '餐饮 · 社区烘焙'], ['客户类型', '日烤现售门店'], ['项目周期', '3 周'], ['交付规格', '包装印刷 + 门店物料']],
+      highlights: ['单线麦穗与暖麦金、陶土棕建立手作但有秩序的温度', '3 种通用袋型覆盖每日现烤的多品类，减少包材库存', '只用一枚可换日期的封签区分品类，换品不换视觉'],
+      deliveryNote: '附袋型刀版、封签印刷建议与价目板模板，门店可独立更新每日品项。',
+      related: ['coffee-brand', 'coffee-film']
+    },
+    'seafood-film': {
+      specs: [['行业', '餐饮 · 潮汕海鲜'], ['成片时长', '00\'30" + 15" × 2'], ['项目周期', '2 周'], ['投放场景', '门店大屏 / 本地生活信息流']],
+      highlights: ['以砂锅揭盖的蒸汽扑镜头开场，把「烫」拍得有触感', '暖钨光打在浓稠汤面与鲜亮海鲜上，深青蓝背景反衬食欲', '捞粥手部特写与克制环境声收尾，兼顾夜宵与家庭聚餐场景'],
+      deliveryNote: '交付横版大屏循环版与竖版信息流版，附落版信息与字幕文件。',
+      related: ['hotpot-film', 'noodle-brand']
+    },
+    'noodle-brand': {
+      specs: [['行业', '餐饮 · 中式面馆'], ['客户类型', '老店连锁化'], ['项目周期', '3 周'], ['交付规格', '外卖包材 + 堂食菜单']],
+      highlights: ['靛蓝与米白两色加一只线描面碗，把「简」做成可复制的秩序', '外卖袋做防油内覆膜，汤面分装用同色贴纸区分，打包更利落', '菜单按汤面 / 浇头 / 小菜重排层级，堂食与外卖共用一套逻辑'],
+      deliveryNote: '含外卖盒贴纸尺寸与菜单栅格模板，便于新增门店与菜品时直接套用。',
+      related: ['bakery-brand', 'seafood-film']
+    },
+    'fried-chicken-film': {
+      specs: [['行业', '餐饮 · 炸鸡快餐'], ['成片时长', '00\'15" + 6" 强钩子版'], ['项目周期', '2 周'], ['投放场景', '信息流 / 社媒']],
+      highlights: ['开场 1 秒即双手掰开鸡腿，脆皮裂开与碎屑飞溅直接给出强钩子', '1000fps 高速摄影锁住爆汁与掉渣，放大「咔嚓」拟音做听觉记忆', '最后 2 秒落新品名称与到店提示，把食欲转化为行动'],
+      deliveryNote: '交付 9:16、1:1 投放版本与无字幕母版，附封面与首屏文案建议。',
+      related: ['milk-tea-film', 'bbq-film']
+    },
+    'ai-anime-2': {
+      specs: [['类型', 'AI 漫剧 · 写实动画'], ['成片时长', '01\'05" + 切片 × 3'], ['项目周期', '2 周 / 集'], ['交付规格', '横版 + 9:16 竖版']],
+      highlights: ['先定角色三视图、妆造与「朱红 + 暖金 + 青石」美术规范，防服饰串味', '用场景概念图锁定夜市街巷与摊位布局，抑制 AI 建筑漂移', '灯火、蒸汽与火星统一成暖金光晕，回眸停顿撑起戏剧张力'],
+      deliveryNote: '附角色与场景设定资产、分镜表，可直接用于后续集数续更。',
+      related: ['ai-anime', 'ai-live-2']
+    },
+    'ai-live-2': {
+      specs: [['类型', 'AI 漫剧 · 纯真人写实'], ['成片时长', '01\'10" + 切片 × 3'], ['项目周期', '2 周 / 集'], ['交付规格', '横版 + 9:16 竖版']],
+      highlights: ['先定妆、定车厢陈设与冷白荧光 LUT，按实拍流程控制画面', '逐镜头精修五官、手部与衣料褶皱，玻璃倒影保留真实空间感', '极轻胶片颗粒与呼吸感剪辑，让封闭空间里的情绪安静而可信'],
+      deliveryNote: '附定妆与车厢光影参考、镜头提示词表，支持同场景多集批量制作。',
+      related: ['ai-live', 'ai-anime-2']
+    }
+  };
+
+  Object.entries(DETAIL_EXTRAS).forEach(([id, extra]) => {
+    if (PROJECTS[id]) Object.assign(PROJECTS[id], extra);
+  });
 
   const projectOrder = Object.keys(PROJECTS);
   const projectModal = $('#project-modal');
@@ -458,10 +764,79 @@
   const modalImage = $('#modal-image');
   const modalTitle = $('#modal-title');
   const modalBody = projectModal ? $('.project-modal__body', projectModal) : null;
+  const modalThumbs = $('#modal-gallery-thumbs');
+  const modalGalleryCaption = $('#modal-gallery-caption');
+  const modalGalleryCount = $('#modal-gallery-count');
   let currentProjectId = null;
+  let currentGallery = [];
+  let currentGalleryIndex = 0;
 
   function formatIndex(value) {
     return String(value).padStart(2, '0');
+  }
+
+  function visibleProjectOrder() {
+    return projectOrder.filter((id) => activeFilter === 'all' || PROJECTS[id].category === activeFilter);
+  }
+
+  function buildGallery(project) {
+    const items = [
+      {
+        image: project.image,
+        alt: project.alt,
+        caption: `主视觉 · ${project.title} ${project.sub}`
+      },
+      {
+        image: project.image.replace(/\.webp$/, '_detail.webp'),
+        alt: `${project.title} 配套物料与质感细节`,
+        caption: project.detailCaption || '配套物料与质感细节特写'
+      }
+    ];
+
+    (project.related || []).slice(0, 1).forEach((id) => {
+      const related = PROJECTS[id];
+      if (related) {
+        items.push({
+          image: related.image,
+          alt: related.alt,
+          caption: `配套案例 · ${related.title} ${related.sub}`
+        });
+      }
+    });
+
+    return items;
+  }
+
+  function renderGallery(index, animate = false) {
+    if (!currentGallery.length) return;
+    currentGalleryIndex = (index + currentGallery.length) % currentGallery.length;
+    const shot = currentGallery[currentGalleryIndex];
+
+    if (modalImage) {
+      modalImage.src = shot.image;
+      modalImage.alt = shot.alt;
+      if (modalMedia) modalMedia.style.setProperty('--modal-bg', `url("${shot.image}")`);
+      if (animate && !prefersReducedMotion && typeof modalImage.animate === 'function') {
+        modalImage.animate(
+          [
+            { opacity: 0, transform: 'scale(0.985)' },
+            { opacity: 1, transform: 'scale(1)' }
+          ],
+          { duration: 320, easing: 'cubic-bezier(0.16, 1, 0.3, 1)' }
+        );
+      }
+    }
+    if (modalGalleryCaption) modalGalleryCaption.textContent = shot.caption;
+    if (modalGalleryCount) {
+      modalGalleryCount.textContent = `${formatIndex(currentGalleryIndex + 1)} / ${formatIndex(currentGallery.length)}`;
+    }
+    if (modalThumbs) {
+      Array.from(modalThumbs.children).forEach((btn, i) => {
+        const active = i === currentGalleryIndex;
+        btn.classList.toggle('is-active', active);
+        btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+      });
+    }
   }
 
   function renderProject(id) {
@@ -469,20 +844,19 @@
     if (!project || !projectModal) return;
 
     projectModal.dataset.cat = project.category;
-    if (modalMedia) modalMedia.style.setProperty('--modal-bg', `url("${project.image}")`);
-    if (modalImage) {
-      modalImage.src = project.image;
-      modalImage.alt = project.alt;
-    }
 
     const stamp = $('#modal-stamp');
     const cat = $('#modal-cat');
     const year = $('#modal-year');
     const sub = $('#modal-sub');
     const tags = $('#modal-tags');
+    const specs = $('#modal-specs');
     const challenge = $('#modal-challenge');
     const approach = $('#modal-approach');
+    const highlights = $('#modal-highlights');
     const deliverables = $('#modal-deliverables');
+    const deliveryNote = $('#modal-delivery-note');
+    const relatedList = $('#modal-related');
     const count = $('#modal-count');
 
     if (stamp) stamp.textContent = `CASE ${formatIndex(project.index)}`;
@@ -490,6 +864,7 @@
     if (year) year.textContent = project.year;
     if (modalTitle) modalTitle.textContent = project.title;
     if (sub) sub.textContent = project.sub;
+
     if (tags) {
       tags.replaceChildren(
         ...project.services.map((service) => {
@@ -499,8 +874,34 @@
         })
       );
     }
+
+    if (specs) {
+      specs.replaceChildren(
+        ...(project.specs || []).map(([label, value]) => {
+          const wrap = document.createElement('div');
+          const dt = document.createElement('dt');
+          dt.textContent = label;
+          const dd = document.createElement('dd');
+          dd.textContent = value;
+          wrap.append(dt, dd);
+          return wrap;
+        })
+      );
+    }
+
     if (challenge) challenge.textContent = project.challenge;
     if (approach) approach.textContent = project.approach;
+
+    if (highlights) {
+      highlights.replaceChildren(
+        ...(project.highlights || []).map((item) => {
+          const li = document.createElement('li');
+          li.textContent = item;
+          return li;
+        })
+      );
+    }
+
     if (deliverables) {
       deliverables.replaceChildren(
         ...project.deliverables.map((item) => {
@@ -510,7 +911,70 @@
         })
       );
     }
-    if (count) count.textContent = `${formatIndex(project.index)} / ${formatIndex(projectOrder.length)}`;
+
+    if (deliveryNote) {
+      deliveryNote.textContent = project.deliveryNote || '';
+      deliveryNote.hidden = !project.deliveryNote;
+    }
+
+    if (relatedList) {
+      const relatedItems = (project.related || [])
+        .map((relId) => ({ id: relId, project: PROJECTS[relId] }))
+        .filter((item) => item.project);
+      relatedList.replaceChildren(
+        ...relatedItems.map(({ id: relId, project: related }) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'case-related__item';
+          btn.setAttribute('aria-label', `查看配套案例：${related.title} ${related.sub}`);
+
+          const img = document.createElement('img');
+          img.src = related.image;
+          img.alt = '';
+          img.loading = 'lazy';
+          img.width = 160;
+          img.height = 116;
+
+          const text = document.createElement('span');
+          const strong = document.createElement('strong');
+          strong.textContent = related.title;
+          const small = document.createElement('small');
+          small.textContent = related.sub;
+          text.append(strong, small);
+
+          btn.append(img, text);
+          btn.addEventListener('click', () => openProject(relId));
+          return btn;
+        })
+      );
+    }
+
+    currentGallery = buildGallery(project);
+    if (modalThumbs) {
+      modalThumbs.replaceChildren(
+        ...currentGallery.map((shot, i) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'case-gallery__thumb';
+          btn.setAttribute('aria-label', `查看第 ${i + 1} 张：${shot.caption}`);
+          const img = document.createElement('img');
+          img.src = shot.image;
+          img.alt = '';
+          img.loading = 'lazy';
+          btn.appendChild(img);
+          btn.addEventListener('click', () => renderGallery(i, true));
+          return btn;
+        })
+      );
+    }
+    renderGallery(0);
+
+    const visibleOrder = visibleProjectOrder();
+    const position = visibleOrder.indexOf(id);
+    const scopeLabel = activeFilter === 'all' ? '' : `${project.categoryLabel} · `;
+    if (count) {
+      count.textContent = `${scopeLabel}${formatIndex(position + 1)} / ${formatIndex(visibleOrder.length)}`;
+    }
   }
 
   function animateModalContent() {
@@ -537,7 +1001,6 @@
 
   function openProject(id) {
     if (!projectModal || !PROJECTS[id]) return;
-    const isSwitching = projectModal.open;
     currentProjectId = id;
     renderProject(id);
     if (modalBody) modalBody.scrollTop = 0;
@@ -558,9 +1021,39 @@
 
   function stepProject(direction) {
     if (!currentProjectId) return;
-    const index = projectOrder.indexOf(currentProjectId);
-    const nextIndex = (index + direction + projectOrder.length) % projectOrder.length;
-    openProject(projectOrder[nextIndex]);
+    const order = visibleProjectOrder();
+    if (!order.length) return;
+    const index = order.indexOf(currentProjectId);
+    const nextIndex = index === -1 ? 0 : (index + direction + order.length) % order.length;
+    openProject(order[nextIndex]);
+  }
+
+  function inquireSimilar() {
+    const project = PROJECTS[currentProjectId];
+    if (!project) return;
+    closeProjectModal();
+
+    const contact = document.getElementById('contact');
+    if (contact) {
+      contact.scrollIntoView({
+        behavior: prefersReducedMotion ? 'auto' : 'smooth',
+        block: 'start'
+      });
+    }
+
+    const message = $('#cf-message');
+    if (message) {
+      const reference = `参考案例：《${project.title} · ${project.sub}》，想了解类似项目的方案与报价。`;
+      const existing = message.value.trim();
+      if (!existing) {
+        message.value = reference;
+      } else if (!existing.includes(`《${project.title} · ${project.sub}》`)) {
+        message.value = `${existing}\n\n${reference}`;
+      }
+      window.setTimeout(() => message.focus({ preventScroll: true }), prefersReducedMotion ? 0 : 560);
+    }
+
+    showToast(`已带入「${project.title}」案例参考，补充说明后发送即可`);
   }
 
   if (projectModal) {
@@ -579,7 +1072,10 @@
     projectModal.addEventListener('close', unlockScroll);
 
     projectModal.addEventListener('keydown', (event) => {
-      if (event.key === 'ArrowLeft') {
+      if (event.shiftKey && (event.key === 'ArrowLeft' || event.key === 'ArrowRight')) {
+        event.preventDefault();
+        renderGallery(currentGalleryIndex + (event.key === 'ArrowRight' ? 1 : -1), true);
+      } else if (event.key === 'ArrowLeft') {
         event.preventDefault();
         stepProject(-1);
       } else if (event.key === 'ArrowRight') {
@@ -592,6 +1088,14 @@
     const nextBtn = $('#modal-next');
     if (prevBtn) prevBtn.addEventListener('click', () => stepProject(-1));
     if (nextBtn) nextBtn.addEventListener('click', () => stepProject(1));
+
+    const galleryPrev = $('#modal-gallery-prev');
+    const galleryNext = $('#modal-gallery-next');
+    if (galleryPrev) galleryPrev.addEventListener('click', () => renderGallery(currentGalleryIndex - 1, true));
+    if (galleryNext) galleryNext.addEventListener('click', () => renderGallery(currentGalleryIndex + 1, true));
+
+    const inquiryBtn = $('#modal-inquiry');
+    if (inquiryBtn) inquiryBtn.addEventListener('click', inquireSimilar);
   }
 
   /* ------------------------------------------------------------------
@@ -653,6 +1157,34 @@
       caption: '炙夜烧烤 · 品牌视觉',
       en: 'BRAND IDENTITY · 08',
       position: '50% 50%'
+    },
+    {
+      image: 'assets/images/milk-tea-film.webp',
+      alt: 'Showreel 预览画面：青柠汁倒入冰茶、冰块飞溅',
+      caption: '青柠茶事 · 夏日新品广告',
+      en: 'COMMERCIAL FILM · 09',
+      position: '50% 50%'
+    },
+    {
+      image: 'assets/images/milk-tea-brand.webp',
+      alt: 'Showreel 预览画面：青柠茶事杯型与手提袋',
+      caption: '青柠茶事 · 品牌包装',
+      en: 'PACKAGING · 10',
+      position: '50% 50%'
+    },
+    {
+      image: 'assets/images/fried-chicken-film.webp',
+      alt: 'Showreel 预览画面：酥脆炸鸡被掰开、碎屑飞溅',
+      caption: '脆响炸鸡 · 新品短视频',
+      en: 'COMMERCIAL FILM · 11',
+      position: '50% 50%'
+    },
+    {
+      image: 'assets/images/ai-anime-2.webp',
+      alt: 'Showreel 预览画面：AI 漫剧《长安夜市》盛唐灯会女厨',
+      caption: '长安夜市 · 写实动画 AI 漫剧',
+      en: 'AI ANIME DRAMA · 12',
+      position: '50% 40%'
     }
   ];
 
