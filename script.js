@@ -186,8 +186,52 @@
      Project data & modal
      ------------------------------------------------------------------ */
   const PROJECTS = {
-    'coffee-brand': {
+    'hotpot-brand': {
       index: 1,
+      category: 'graphic',
+      categoryLabel: '平面设计',
+      year: '2026',
+      title: '鼎沸火锅',
+      sub: '品牌视觉与包装系统',
+      image: 'assets/images/hotpot-brand.webp',
+      alt: '鼎沸火锅品牌视觉：朱红底料包装袋、米白礼盒、铜锅红油锅底与鲜切牛肉置于暖色石面',
+      services: ['品牌策略', 'VI 系统', '底料包装', '菜单设计'],
+      challenge:
+        '鼎沸火锅从社区街边店开进商场，老客认的是那口红油，新客看到的却只是又一家火锅店。它需要一套既保留川渝烟火气、又能同时管住门店、外卖与零售底料的视觉系统。',
+      approach:
+        '我们从「一锅沸腾」出发，把翻滚的红油、升腾的蒸汽与九宫格的秩序提炼成一枚旋涡火纹徽章，用朱红、米白与炭黑建立高识别配色。大字标与带方言感的短句版式负责热闹，清晰的锅底分级与食材图标负责专业；这套语言一路延展到菜单、围裙、门头，以及可以带回家的底料零售装。',
+      deliverables: [
+        '品牌定位与口号梳理',
+        '主视觉与「沸腾」火纹徽章',
+        '火锅底料零售包装 4 款',
+        '菜单 / 桌卡 / 围裙 / 外卖贴纸',
+        '门头灯箱与社媒模板'
+      ]
+    },
+    'hotpot-film': {
+      index: 2,
+      category: 'video',
+      categoryLabel: '视频制作',
+      year: '2026',
+      title: '鼎沸火锅',
+      sub: '品牌 TVC 商业广告片 · 00\'30"',
+      image: 'assets/images/hotpot-film.webp',
+      alt: '火锅商业广告片画面：筷子夹起毛肚浸入翻滚的红油锅底，热气升腾',
+      services: ['广告创意', '美食摄影', '剪辑调色'],
+      challenge:
+        '火锅广告很容易拍成「食材大合集」，但鼎沸想让人记住的是「一桌人、一口锅」的热闹。30 秒里既要讲清牛油锅底与鲜切食材，又要留下夜宵场景的情绪，还得能拆成竖版信息流素材。',
+      approach:
+        '我们用「沸腾」当节奏器：牛油在铜锅里慢慢融化，辣椒与花椒下锅爆香，毛肚在红油里七上八下，最后落到满桌碰杯。镜头从微距推到群像，同期声放大咕嘟声、涮筷声与笑声；暖橙色的食欲与夜色青的克制对比，让屏幕这头也能闻到香。',
+      deliverables: [
+        '30 秒 TVC 创意与分镜',
+        '美食微距 + 门店夜场拍摄',
+        '主片 00\'30" + 15" 竖版 × 3',
+        '声音设计 / 配乐 / 调色',
+        '抖音 / 视频号 / 外卖平台投放版'
+      ]
+    },
+    'coffee-brand': {
+      index: 3,
       category: 'graphic',
       categoryLabel: '平面设计',
       year: '2026',
@@ -206,50 +250,6 @@
         '包装系统（3 款豆种）',
         '杯套 / 贴纸 / 手提袋',
         '电商详情页模板'
-      ]
-    },
-    'lake-film': {
-      index: 2,
-      category: 'video',
-      categoryLabel: '视频制作',
-      year: '2026',
-      title: '向湖而行',
-      sub: '文旅短片 · 01\'45"',
-      image: 'assets/images/lake-film.webp',
-      alt: '文旅短片画面：晨雾笼罩的湖面上，一人划着小木船前行',
-      services: ['创意脚本', '拍摄执行', '剪辑调色'],
-      challenge:
-        '目的地不缺风景，缺的是一个让人想出发的理由。如何在 105 秒里，让一座安静的湖不只停留在「好看」，而是变成一种让人想亲身体验的生活状态？',
-      approach:
-        '我们把镜头交给一条小船：清晨、薄雾、桨声。全片用克制的旁白和大量环境声，把「慢下来」变成可感知的旅行体验。成片同时剪出横版形象片与竖版社媒短片，兼顾品牌调性与传播效率。',
-      deliverables: [
-        '创意脚本与分镜',
-        '2 天拍摄执行',
-        '主片 01\'45" + 竖版 30" × 3',
-        '调色与声音设计',
-        '字幕与多平台版本'
-      ]
-    },
-    'festival-poster': {
-      index: 3,
-      category: 'graphic',
-      categoryLabel: '平面设计',
-      year: '2026',
-      title: '浮光艺术节',
-      sub: '主视觉与海报系统',
-      image: 'assets/images/festival-poster.webp',
-      alt: '浮光艺术节主视觉海报：橙色太阳、钴蓝圆弧与几何图形',
-      services: ['主视觉', '海报系统', '活动物料'],
-      challenge:
-        '一个以「光」为命题的城市艺术节，需要在信息繁杂的街头，用一张海报让人停下来。它既要足够当代，又不能显得冷漠；既要热闹，也要有秩序。',
-      approach:
-        '主视觉以朱橙太阳与钴蓝圆弧构成视觉中心，叠加网点、错版与星芒元素，在复古印刷质感里保留当代节奏。系统可延展至 3:4、1:1 与横版场景，从户外大牌到票根、工作证都保持统一识别。',
-      deliverables: [
-        '主视觉与色彩系统',
-        '系列海报 3 款',
-        '票务与导视物料',
-        '社媒模板与动态海报',
-        '周边延展（帆布袋 / 贴纸）'
       ]
     },
     'coffee-film': {
@@ -274,8 +274,96 @@
         '竖版适配与字幕'
       ]
     },
-    'fragrance-brand': {
+    'bbq-brand': {
       index: 5,
+      category: 'graphic',
+      categoryLabel: '平面设计',
+      year: '2025',
+      title: '炙夜烧烤',
+      sub: '品牌识别与夜宵季物料',
+      image: 'assets/images/bbq-brand.webp',
+      alt: '炙夜烧烤品牌视觉：炭黑包装盒与牛皮纸菜单、搪瓷盘烤串和一杯啤酒，背景是炭火',
+      services: ['品牌识别', '包装与菜单', '夜宵季主视觉'],
+      challenge:
+        '从路边摊升级成夜宵小馆，炙夜最怕的是「贵了却还像摊」：既想甩掉油烟味的廉价感，又不能丢掉炭火现烤的江湖气。同时，它需要把烤串、精酿和夜宵套餐卖成一整套组合。',
+      approach:
+        '视觉用「炭火橙 × 深夜蓝 × 米白」讲夜晚与火的关系：标志从火星和斜签中提炼出利落的火纹图形，粗黑大字与手写菜单并置，既有秩序也有烟火气。防油牛皮纸串袋、搪瓷盘与发光灯箱延续同一套语言，夜宵季海报用一句「今夜开烤」把时段变成理由。',
+      deliverables: [
+        '品牌定位与命名建议',
+        '主标识与火星纹样',
+        '烤串纸袋 / 锡纸盒 / 围裙',
+        '菜单、桌牌与套餐组合视觉',
+        '门头灯箱与夜宵季系列海报'
+      ]
+    },
+    'bbq-film': {
+      index: 6,
+      category: 'video',
+      categoryLabel: '视频制作',
+      year: '2025',
+      title: '炙夜烧烤',
+      sub: '夜宵季商业广告片 · 00\'20"',
+      image: 'assets/images/bbq-film.webp',
+      alt: '烧烤商业广告片画面：牛肉串与青葱在炭火上滋滋作响，火星与火焰在夜色中升起',
+      services: ['创意脚本', '夜拍执行', '剪辑调色'],
+      challenge:
+        '夜宵季只有 20 秒，要在划手机的瞬间把人看饿，还要讲清「炭火现烤」这块招牌。客户希望这条片子既能投信息流，也能剪成门店大屏的循环素材。',
+      approach:
+        '全片让火来做节拍器：炭火明灭、油脂滴落爆起火星、撒料的手、举杯的碰撞，快切与慢动作交替推进。冷调的蓝调夜空把炭火橙衬得更烫，最后 3 秒落到门店灯箱与套餐信息，把「馋」推向「现在就去」。',
+      deliverables: [
+        '20 秒商业广告脚本与分镜',
+        '炭火微距 + 门店夜拍',
+        '主片 00\'20" + 6" 竖版 × 3',
+        '拟音设计与节奏剪辑',
+        '外卖平台 / 社媒 / 大屏循环版'
+      ]
+    },
+    'festival-poster': {
+      index: 7,
+      category: 'graphic',
+      categoryLabel: '平面设计',
+      year: '2026',
+      title: '浮光艺术节',
+      sub: '主视觉与海报系统',
+      image: 'assets/images/festival-poster.webp',
+      alt: '浮光艺术节主视觉海报：橙色太阳、钴蓝圆弧与几何图形',
+      services: ['主视觉', '海报系统', '活动物料'],
+      challenge:
+        '一个以「光」为命题的城市艺术节，需要在信息繁杂的街头，用一张海报让人停下来。它既要足够当代，又不能显得冷漠；既要热闹，也要有秩序。',
+      approach:
+        '主视觉以朱橙太阳与钴蓝圆弧构成视觉中心，叠加网点、错版与星芒元素，在复古印刷质感里保留当代节奏。系统可延展至 3:4、1:1 与横版场景，从户外大牌到票根、工作证都保持统一识别。',
+      deliverables: [
+        '主视觉与色彩系统',
+        '系列海报 3 款',
+        '票务与导视物料',
+        '社媒模板与动态海报',
+        '周边延展（帆布袋 / 贴纸）'
+      ]
+    },
+    'nova-headphones': {
+      index: 8,
+      category: 'video',
+      categoryLabel: '视频制作',
+      year: '2026',
+      title: 'NOVA 耳机',
+      sub: '产品创意片 · 00\'45"',
+      image: 'assets/images/nova-headphones.webp',
+      alt: 'NOVA 耳机产品创意片画面：黑色头戴式耳机悬浮在蓝橙光线交织的深色空间',
+      services: ['概念创意', '3D 视觉', '动效合成'],
+      challenge:
+        '一款主打降噪与沉浸感的新耳机，要在没有参数口播的情况下，让人「看见」声音。影片既要有科技感，又不能变成冷冰冰的参数演示。',
+      approach:
+        '我们用一圈钴蓝光环代表声场，让产品悬浮在深色空间里，橙色轮廓光勾出耳罩的体量。极简场景与精密的光线运动，把卖点转译为直觉的视觉体验；45 秒里只讲一件事：戴上它，世界安静下来。',
+      deliverables: [
+        '概念分镜与动态预演',
+        '产品 CG 与场景搭建',
+        '主片 00\'45" + 竖版 15" × 2',
+        '动效合成与调色',
+        '发布会暖场循环版'
+      ]
+    },
+    'fragrance-brand': {
+      index: 9,
       category: 'graphic',
       categoryLabel: '平面设计',
       year: '2025',
@@ -296,26 +384,26 @@
         '社媒内容模板'
       ]
     },
-    'nova-headphones': {
-      index: 6,
+    'lake-film': {
+      index: 10,
       category: 'video',
       categoryLabel: '视频制作',
       year: '2026',
-      title: 'NOVA 耳机',
-      sub: '产品创意片 · 00\'45"',
-      image: 'assets/images/nova-headphones.webp',
-      alt: 'NOVA 耳机产品创意片画面：黑色头戴式耳机悬浮在蓝橙光线交织的深色空间',
-      services: ['概念创意', '3D 视觉', '动效合成'],
+      title: '向湖而行',
+      sub: '文旅短片 · 01\'45"',
+      image: 'assets/images/lake-film.webp',
+      alt: '文旅短片画面：晨雾笼罩的湖面上，一人划着小木船前行',
+      services: ['创意脚本', '拍摄执行', '剪辑调色'],
       challenge:
-        '一款主打降噪与沉浸感的新耳机，要在没有参数口播的情况下，让人「看见」声音。影片既要有科技感，又不能变成冷冰冰的参数演示。',
+        '目的地不缺风景，缺的是一个让人想出发的理由。如何在 105 秒里，让一座安静的湖不只停留在「好看」，而是变成一种让人想亲身体验的生活状态？',
       approach:
-        '我们用一圈钴蓝光环代表声场，让产品悬浮在深色空间里，橙色轮廓光勾出耳罩的体量。极简场景与精密的光线运动，把卖点转译为直觉的视觉体验；45 秒里只讲一件事：戴上它，世界安静下来。',
+        '我们把镜头交给一条小船：清晨、薄雾、桨声。全片用克制的旁白和大量环境声，把「慢下来」变成可感知的旅行体验。成片同时剪出横版形象片与竖版社媒短片，兼顾品牌调性与传播效率。',
       deliverables: [
-        '概念分镜与动态预演',
-        '产品 CG 与场景搭建',
-        '主片 00\'45" + 竖版 15" × 2',
-        '动效合成与调色',
-        '发布会暖场循环版'
+        '创意脚本与分镜',
+        '2 天拍摄执行',
+        '主片 01\'45" + 竖版 30" × 3',
+        '调色与声音设计',
+        '字幕与多平台版本'
       ]
     }
   };
@@ -467,45 +555,59 @@
      ------------------------------------------------------------------ */
   const REEL = [
     {
-      image: 'assets/images/lake-film.webp',
-      alt: 'Showreel 预览画面：晨雾湖面与一叶小舟',
-      caption: '向湖而行 · 文旅短片',
-      en: 'TRAVEL FILM · 01',
-      position: '50% 55%'
-    },
-    {
-      image: 'assets/images/festival-poster.webp',
-      alt: 'Showreel 预览画面：浮光艺术节主视觉海报',
-      caption: '浮光艺术节 · 主视觉设计',
-      en: 'KEY VISUAL · 02',
-      position: '50% 42%'
-    },
-    {
-      image: 'assets/images/nova-headphones.webp',
-      alt: 'Showreel 预览画面：NOVA 耳机悬浮在蓝橙光晕中',
-      caption: 'NOVA 耳机 · 产品创意片',
-      en: 'PRODUCT FILM · 03',
+      image: 'assets/images/hotpot-film.webp',
+      alt: 'Showreel 预览画面：筷子夹起毛肚浸入翻滚的红油锅底',
+      caption: '鼎沸火锅 · 商业广告片',
+      en: 'COMMERCIAL FILM · 01',
       position: '50% 50%'
     },
     {
-      image: 'assets/images/coffee-brand.webp',
-      alt: 'Showreel 预览画面：山野咖啡包装与咖啡杯',
-      caption: '山野咖啡 · 品牌包装',
-      en: 'PACKAGING · 04',
+      image: 'assets/images/hotpot-brand.webp',
+      alt: 'Showreel 预览画面：鼎沸火锅底料包装与铜锅',
+      caption: '鼎沸火锅 · 品牌视觉',
+      en: 'BRAND IDENTITY · 02',
+      position: '50% 50%'
+    },
+    {
+      image: 'assets/images/bbq-film.webp',
+      alt: 'Showreel 预览画面：炭火上的烤串与飞溅火星',
+      caption: '炙夜烧烤 · 夜宵季广告',
+      en: 'COMMERCIAL FILM · 03',
       position: '50% 50%'
     },
     {
       image: 'assets/images/coffee-film.webp',
       alt: 'Showreel 预览画面：浓缩咖啡萃取特写',
       caption: '山野咖啡 · 品牌形象片',
-      en: 'BRAND FILM · 05',
+      en: 'BRAND FILM · 04',
       position: '50% 55%'
     },
     {
-      image: 'assets/images/fragrance-brand.webp',
-      alt: 'Showreel 预览画面：栖木香氛产品与洞石',
-      caption: '栖木香氛 · 品牌识别',
-      en: 'IDENTITY · 06',
+      image: 'assets/images/coffee-brand.webp',
+      alt: 'Showreel 预览画面：山野咖啡包装与咖啡杯',
+      caption: '山野咖啡 · 品牌包装',
+      en: 'PACKAGING · 05',
+      position: '50% 50%'
+    },
+    {
+      image: 'assets/images/bbq-brand.webp',
+      alt: 'Showreel 预览画面：炙夜烧烤包装与烤串',
+      caption: '炙夜烧烤 · 品牌视觉',
+      en: 'BRAND IDENTITY · 06',
+      position: '50% 50%'
+    },
+    {
+      image: 'assets/images/festival-poster.webp',
+      alt: 'Showreel 预览画面：浮光艺术节主视觉海报',
+      caption: '浮光艺术节 · 主视觉设计',
+      en: 'KEY VISUAL · 07',
+      position: '50% 42%'
+    },
+    {
+      image: 'assets/images/nova-headphones.webp',
+      alt: 'Showreel 预览画面：NOVA 耳机悬浮在蓝橙光晕中',
+      caption: 'NOVA 耳机 · 产品创意片',
+      en: 'PRODUCT FILM · 08',
       position: '50% 50%'
     }
   ];
