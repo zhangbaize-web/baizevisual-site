@@ -749,7 +749,7 @@
     const serviceWrap = $('[data-field="service"]', contactForm);
     const serviceError = $('#err-service');
     const emailLink = $('.contact__mail > a');
-    const contactEmail = emailLink && emailLink.textContent ? emailLink.textContent.trim() : 'hello@baizevisual.com';
+    const contactEmail = emailLink && emailLink.textContent ? emailLink.textContent.trim() : '1466623341@qq.com';
 
     const textFields = {
       name: {
