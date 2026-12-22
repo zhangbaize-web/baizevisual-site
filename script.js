@@ -85,6 +85,12 @@
      Scroll reveal
      ------------------------------------------------------------------ */
   const revealEls = $$('.reveal');
+  $$('.reveal').forEach((container) => {
+    $$('.reveal-line', container).forEach((line, index) => {
+      line.style.setProperty('--li', String(index));
+    });
+  });
+
   if (!('IntersectionObserver' in window) || prefersReducedMotion) {
     revealEls.forEach((el) => el.classList.add('is-visible'));
   } else {
@@ -99,6 +105,84 @@
       { rootMargin: '0px 0px -7% 0px', threshold: 0.06 }
     );
     revealEls.forEach((el) => revealObserver.observe(el));
+  }
+
+  /* ------------------------------------------------------------------
+     Motion upgrade: progress bar, parallax, glow, tilt, magnetic
+     ------------------------------------------------------------------ */
+  const scrollProgress = $('#scroll-progress > span');
+  const parallaxEls = $$('[data-parallax], [data-parallax-x]');
+  let motionTicking = false;
+
+  function updateScrollMotion() {
+    motionTicking = false;
+    const scrollY = window.scrollY || window.pageYOffset || 0;
+    if (scrollProgress) {
+      const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      scrollProgress.style.transform = `scaleX(${Math.min(1, Math.max(0, scrollY / max)).toFixed(4)})`;
+    }
+    if (prefersReducedMotion) return;
+
+    const vh = window.innerHeight || 1;
+    parallaxEls.forEach((el) => {
+      const rect = el.getBoundingClientRect();
+      if (rect.bottom < -vh * 0.5 || rect.top > vh * 1.5) return;
+      const centerOffset = rect.top + rect.height / 2 - vh / 2;
+      const yFactor = parseFloat(el.dataset.parallax || '0');
+      const xFactor = parseFloat(el.dataset.parallaxX || '0');
+      const x = xFactor ? `${(-centerOffset * xFactor).toFixed(1)}px` : '0px';
+      const y = yFactor ? `${(-centerOffset * yFactor).toFixed(1)}px` : '0px';
+      el.style.translate = `${x} ${y}`;
+    });
+  }
+
+  function requestScrollMotion() {
+    if (motionTicking) return;
+    motionTicking = true;
+    window.requestAnimationFrame(updateScrollMotion);
+  }
+
+  window.addEventListener('scroll', requestScrollMotion, { passive: true });
+  window.addEventListener('resize', requestScrollMotion, { passive: true });
+  updateScrollMotion();
+
+  if (finePointer && !prefersReducedMotion) {
+    $$('[data-glow]').forEach((card) => {
+      card.addEventListener('pointermove', (event) => {
+        const rect = card.getBoundingClientRect();
+        card.style.setProperty('--mx', `${(((event.clientX - rect.left) / rect.width) * 100).toFixed(1)}%`);
+        card.style.setProperty('--my', `${(((event.clientY - rect.top) / rect.height) * 100).toFixed(1)}%`);
+      });
+    });
+
+    $$('[data-tilt]').forEach((art) => {
+      const strength = parseFloat(art.dataset.tilt || '6');
+      art.addEventListener('pointermove', (event) => {
+        const rect = art.getBoundingClientRect();
+        const nx = (event.clientX - rect.left) / rect.width - 0.5;
+        const ny = (event.clientY - rect.top) / rect.height - 0.5;
+        art.style.setProperty('--tilt-y', `${(nx * strength * 2).toFixed(2)}deg`);
+        art.style.setProperty('--tilt-x', `${(-ny * strength * 2).toFixed(2)}deg`);
+      });
+      art.addEventListener('pointerleave', () => {
+        art.style.setProperty('--tilt-y', '0deg');
+        art.style.setProperty('--tilt-x', '0deg');
+      });
+    });
+
+    $$('[data-magnetic]').forEach((btn) => {
+      btn.addEventListener('pointermove', (event) => {
+        const rect = btn.getBoundingClientRect();
+        const nx = (event.clientX - rect.left - rect.width / 2) / rect.width;
+        const ny = (event.clientY - rect.top - rect.height / 2) / rect.height;
+        btn.style.setProperty('--mag-x', `${(nx * 16).toFixed(1)}px`);
+        btn.style.setProperty('--mag-y', `${(ny * 12).toFixed(1)}px`);
+      });
+      btn.addEventListener('pointerleave', () => {
+        btn.style.setProperty('--mag-x', '0px');
+        btn.style.setProperty('--mag-y', '0px');
+      });
+    });
   }
 
   /* ------------------------------------------------------------------
@@ -143,12 +227,12 @@
       if (animate && !prefersReducedMotion && typeof card.animate === 'function') {
         card.animate(
           [
-            { opacity: 0, transform: 'translateY(26px)' },
-            { opacity: 1, transform: 'translateY(0)' }
+            { opacity: 0, transform: 'translateY(30px) scale(0.96)', filter: 'blur(4px)' },
+            { opacity: 1, transform: 'translateY(0) scale(1)', filter: 'blur(0)' }
           ],
           {
-            duration: 640,
-            delay: order * 70,
+            duration: 660,
+            delay: Math.min(order, 10) * 55,
             easing: 'cubic-bezier(0.22, 0.75, 0.22, 1)',
             fill: 'backwards'
           }

@@ -21,9 +21,9 @@
   <link rel="canonical" href="https://baizevisual.dpdns.org/">
   <link rel="icon" type="image/png" href="assets/favicon.png">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-  <link rel="stylesheet" href="styles.css?v=20261223a">
+  <link rel="stylesheet" href="styles.css?v=20261223c">
   <script>document.documentElement.classList.add('js');</script>
-  <script src="script.js?v=20261223a" defer></script>
+  <script src="script.js?v=20261223c" defer></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -92,6 +92,7 @@
 </head>
 <body>
   <a class="skip-link" href="#main">跳到主要内容</a>
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"><span></span></div>
 
   <!-- ============ Header ============ -->
   <header class="site-header" id="site-header">
@@ -155,25 +156,33 @@
   <main id="main">
     <!-- ============ Hero ============ -->
     <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="hero__grid" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+      <div class="hero__glow" aria-hidden="true" data-parallax="0.08"></div>
+      <div class="hero__ghost" aria-hidden="true" data-parallax-x="-0.14">BAIZE</div>
+      <div class="hero__side-note" aria-hidden="true">BAIZE VISUAL · CREATIVE STUDIO · EST. 2026</div>
+      <div class="hero__cross hero__cross--tl" aria-hidden="true">+</div>
+      <div class="hero__cross hero__cross--br" aria-hidden="true">+</div>
+
       <div class="container hero__inner">
         <div class="hero__copy">
           <p class="hero__eyebrow">独立创意工作室 / 平面设计 × 视频制作</p>
           <h1 class="hero__title" id="hero-title">
             <span class="line"><span style="--i: 0">让品牌</span></span>
-            <span class="line line--2"><span style="--i: 1">被<span class="hl-flame">看见<svg class="scribble" viewBox="0 0 200 18" preserveAspectRatio="none" aria-hidden="true"><path d="M4 11 C 40 3, 75 16, 112 8 S 175 4, 196 10" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round"/></svg></span>，</span></span>
+            <span class="line line--2"><span style="--i: 1">被<span class="hl-flame">看见<svg class="scribble" viewBox="0 0 200 18" preserveAspectRatio="none" aria-hidden="true"><path class="scribble__path" d="M4 11 C 40 3, 75 16, 112 8 S 175 4, 196 10" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" pathLength="1"/></svg></span>，</span></span>
             <span class="line line--3"><span style="--i: 2">也被<span class="hl-mark">记住</span>。</span></span>
           </h1>
 
           <div class="hero__bottom">
             <p class="hero__desc">白泽视觉是一家把平面设计与视频制作放在同一张工作台上的创意工作室。擅长餐饮品牌与商业广告片，也制作写实动画和纯真人写实风格的 AI 漫剧——从包装菜单到每一帧画面，我们帮品牌把想法做成能被看见、也被记住的作品。</p>
             <div class="hero__actions">
-              <a class="btn btn--ink" href="#contact">聊聊你的项目 <span aria-hidden="true">↗</span></a>
+              <a class="btn btn--ink" href="#contact" data-magnetic>聊聊你的项目 <span aria-hidden="true">↗</span></a>
               <a class="link-arrow" href="#work"><span>查看精选案例</span><i aria-hidden="true">↓</i></a>
             </div>
           </div>
         </div>
 
-        <div class="hero__art" aria-label="精选案例视觉预览">
+        <div class="hero__art" aria-label="精选案例视觉预览" data-tilt="7">
+          <div class="hero__orbit" aria-hidden="true"></div>
           <button class="poster-card" type="button" data-project="festival-poster" data-cursor="查看" aria-label="查看案例：浮光艺术节 主视觉与海报系统">
             <img src="assets/images/festival-poster.webp" alt="" width="1200" height="1644" fetchpriority="high">
             <span class="poster-card__tag">01 / GRAPHIC</span>
@@ -226,7 +235,7 @@
 
     <!-- ============ Marquee ============ -->
     <div class="marquee" aria-label="服务范围：餐饮品牌、包装设计、菜单版式、海报主视觉、商业广告片、美食 TVC、AI 漫剧、短视频">
-      <div class="marquee__track" aria-hidden="true">
+      <div class="marquee__track marquee__track--main" aria-hidden="true">
         <div class="marquee__group">
           <span>餐饮品牌</span><i>✦</i><span>包装设计</span><i>✦</i><span>菜单版式</span><i>✦</i><span>海报主视觉</span><i>✦</i><span>商业广告片</span><i>✦</i><span>美食 TVC</span><i>✦</i><span>AI 漫剧</span><i>✦</i><span>短视频</span><i>✦</i>
         </div>
@@ -234,10 +243,19 @@
           <span>餐饮品牌</span><i>✦</i><span>包装设计</span><i>✦</i><span>菜单版式</span><i>✦</i><span>海报主视觉</span><i>✦</i><span>商业广告片</span><i>✦</i><span>美食 TVC</span><i>✦</i><span>AI 漫剧</span><i>✦</i><span>短视频</span><i>✦</i>
         </div>
       </div>
+      <div class="marquee__track marquee__track--sub" aria-hidden="true">
+        <div class="marquee__group">
+          <span>GRAPHIC DESIGN</span><i>·</i><span>COMMERCIAL FILM</span><i>·</i><span>AI COMIC DRAMA</span><i>·</i><span>BRAND IDENTITY</span><i>·</i><span>FOOD TVC</span><i>·</i>
+        </div>
+        <div class="marquee__group">
+          <span>GRAPHIC DESIGN</span><i>·</i><span>COMMERCIAL FILM</span><i>·</i><span>AI COMIC DRAMA</span><i>·</i><span>BRAND IDENTITY</span><i>·</i><span>FOOD TVC</span><i>·</i>
+        </div>
+      </div>
     </div>
 
     <!-- ============ About ============ -->
     <section class="section about" id="about" aria-labelledby="about-title">
+      <div class="ghost-word ghost-word--about" aria-hidden="true" data-parallax-x="0.08">01</div>
       <div class="container">
         <div class="section-head reveal">
           <p class="kicker"><span>01</span> ABOUT / 关于白泽视觉</p>
@@ -246,7 +264,12 @@
 
         <div class="about__grid">
           <div class="about__lead reveal">
-            <h2 class="display about__title" id="about-title">好的设计，<br>不只负责<span class="u-flame">好看</span>；<br>好的影像，<br>也不只负责<span class="u-cobalt">记录</span>。</h2>
+            <h2 class="display about__title" id="about-title">
+              <span class="reveal-line"><span>好的设计，</span></span>
+              <span class="reveal-line"><span>不只负责<span class="u-flame">好看</span>；</span></span>
+              <span class="reveal-line"><span>好的影像，</span></span>
+              <span class="reveal-line"><span>也不只负责<span class="u-cobalt">记录</span>。</span></span>
+            </h2>
             <p class="about__en">One studio. Two languages. Zero hand-offs.</p>
           </div>
 
@@ -287,6 +310,7 @@
 
     <!-- ============ Services ============ -->
     <section class="section services" id="services" aria-labelledby="services-title">
+      <div class="ghost-word ghost-word--services" aria-hidden="true" data-parallax-x="-0.09">02</div>
       <div class="container">
         <div class="section-head reveal">
           <p class="kicker"><span>02</span> SERVICES / 业务模块</p>
@@ -294,13 +318,13 @@
         </div>
 
         <div class="services__intro">
-          <h2 class="display services__title reveal" id="services-title">两条业务线，<br>一个<span class="accent-acid">创意大脑</span>。</h2>
+          <h2 class="display services__title reveal" id="services-title"><span class="reveal-line"><span>两条业务线，</span></span><span class="reveal-line"><span>一个<span class="accent-acid">创意大脑</span>。</span></span></h2>
           <p class="reveal" style="--delay: 120ms">可以只做其中一件，也可以把「被看见」与「被传播」交给同一个团队。无论哪种方式，你拿到的都不是零散物料，而是一套能持续使用的品牌表达——对餐饮品牌来说，从菜单、包装、门店物料到商业广告片，都能用同一套语言说话。</p>
         </div>
 
         <div class="service-cards">
           <!-- Graphic design module -->
-          <article class="service-card service-card--graphic reveal" id="graphic" aria-labelledby="graphic-title">
+          <article class="service-card service-card--graphic reveal" id="graphic" aria-labelledby="graphic-title" data-glow>
             <div class="service-card__top">
               <span class="service-card__index">01</span>
               <span class="service-card__en">GRAPHIC DESIGN</span>
@@ -325,12 +349,12 @@
 
             <div class="service-card__foot">
               <p class="service-card__fit"><span>适合</span>餐饮品牌 / 视觉升级 / 新品牌起步</p>
-              <button class="btn-card" type="button" data-jump-filter="graphic">查看平面设计案例 <span aria-hidden="true">↗</span></button>
+              <button class="btn-card" type="button" data-jump-filter="graphic" data-magnetic>查看平面设计案例 <span aria-hidden="true">↗</span></button>
             </div>
           </article>
 
           <!-- Video production module -->
-          <article class="service-card service-card--video reveal" id="video" aria-labelledby="video-title" style="--delay: 120ms">
+          <article class="service-card service-card--video reveal" id="video" aria-labelledby="video-title" style="--delay: 120ms" data-glow>
             <div class="service-card__top">
               <span class="service-card__index">02</span>
               <span class="service-card__en">VIDEO PRODUCTION</span>
@@ -356,8 +380,8 @@
             <div class="service-card__foot">
               <p class="service-card__fit"><span>适合</span>餐饮广告 / AI 漫剧 / 品牌故事 / 社媒内容</p>
               <div class="service-card__actions">
-                <button class="btn-card" type="button" data-jump-filter="video">查看视频制作案例 <span aria-hidden="true">↗</span></button>
-                <button class="btn-card btn-card--ghost" type="button" data-reel-open><span class="play-indicator" aria-hidden="true">▶</span> 播放 Showreel</button>
+                <button class="btn-card" type="button" data-jump-filter="video" data-magnetic>查看视频制作案例 <span aria-hidden="true">↗</span></button>
+                <button class="btn-card btn-card--ghost" type="button" data-reel-open data-magnetic><span class="play-indicator" aria-hidden="true">▶</span> 播放 Showreel</button>
               </div>
             </div>
           </article>
@@ -367,6 +391,7 @@
 
     <!-- ============ Work ============ -->
     <section class="section work" id="work" aria-labelledby="work-title">
+      <div class="ghost-word ghost-word--work" aria-hidden="true" data-parallax-x="0.11">SELECTED WORK</div>
       <div class="container">
         <div class="section-head reveal">
           <p class="kicker"><span>03</span> SELECTED WORK / 精选案例</p>
@@ -374,7 +399,7 @@
         </div>
 
         <div class="work__head">
-          <h2 class="display work__title reveal" id="work-title">作品，<br>会自己<span class="accent-flame">说话</span>。</h2>
+          <h2 class="display work__title reveal" id="work-title"><span class="reveal-line"><span>作品，</span></span><span class="reveal-line"><span>会自己<span class="accent-flame">说话</span>。</span></span></h2>
           <div class="work__side reveal" style="--delay: 120ms">
             <p>二十个近期项目：火锅、烧烤、咖啡、新茶饮、烘焙、面馆、海鲜等餐饮品牌，也有商业广告片与 AI 漫剧。点开任意案例可展开多图配套、创意亮点与完整交付清单。</p>
             <div class="filters" role="group" aria-label="按业务筛选案例">
@@ -704,6 +729,7 @@
 
     <!-- ============ Process ============ -->
     <section class="section process" id="process" aria-labelledby="process-title">
+      <div class="ghost-word ghost-word--process" aria-hidden="true" data-parallax-x="-0.07">04</div>
       <div class="container process__grid">
         <div class="process__left reveal">
           <p class="kicker"><span>04</span> PROCESS / 合作流程</p>
@@ -765,10 +791,12 @@
 
     <!-- ============ Contact ============ -->
     <section class="contact" id="contact" aria-labelledby="contact-title">
+      <div class="contact__grid-lines" aria-hidden="true"></div>
+      <div class="contact__glow" aria-hidden="true" data-parallax="0.06"></div>
       <div class="container contact__grid">
         <div class="contact__copy reveal">
           <p class="kicker"><span>05</span> START A PROJECT / 联系我们</p>
-          <h2 class="display contact__title" id="contact-title">有想法？<br>我们把它<br><span class="contact__outline">做出来。</span></h2>
+          <h2 class="display contact__title" id="contact-title"><span class="reveal-line"><span>有想法？</span></span><span class="reveal-line"><span>我们把它</span></span><span class="reveal-line"><span class="contact__outline">做出来。</span></span></h2>
           <p>不管是一个还没成形的念头，还是一份写得很详细的 brief，都欢迎先发过来。我们会在 1–2 个工作日内回复，和你确认方向、周期与报价。</p>
 
           <div class="contact__mail">
@@ -842,7 +870,7 @@
               </div>
             </div>
 
-            <button class="btn btn--ink btn--submit" type="submit">生成邮件并发送 <span aria-hidden="true">↗</span></button>
+            <button class="btn btn--ink btn--submit" type="submit" data-magnetic>生成邮件并发送 <span aria-hidden="true">↗</span></button>
             <p class="form-note">点击后会唤起你的邮件客户端，并把以上内容填入邮件草稿；你也可以直接发送邮件至 <a href="mailto:1466623341@qq.com">1466623341@qq.com</a>。</p>
             <div class="form-status" id="form-status" role="status" aria-live="polite" hidden></div>
           </form>
@@ -885,7 +913,7 @@
         <a class="footer__top-link" href="#top">回到顶部 <span aria-hidden="true">↑</span></a>
       </div>
 
-      <div class="footer__giant" aria-hidden="true">
+      <div class="footer__giant" aria-hidden="true" data-parallax-x="-0.05">
         <span>BAIZE</span><span class="outline">VISUAL</span><span class="reg">®</span>
       </div>
 
