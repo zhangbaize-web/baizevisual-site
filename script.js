@@ -122,7 +122,7 @@
 
   function applyFilter(filter, options = {}) {
     const { scroll = false, animate = true } = options;
-    const valid = filter === 'all' || filter === 'graphic' || filter === 'video';
+    const valid = filter === 'all' || filter === 'graphic' || filter === 'video' || filter === 'ai';
     if (!valid) return;
 
     activeFilter = filter;
@@ -230,8 +230,52 @@
         '抖音 / 视频号 / 外卖平台投放版'
       ]
     },
-    'coffee-brand': {
+    'ai-anime': {
       index: 3,
+      category: 'ai',
+      categoryLabel: 'AI 漫剧',
+      year: '2026',
+      title: '山海夜行',
+      sub: 'AI 漫剧 · 写实动画风格',
+      image: 'assets/images/ai-anime.webp',
+      alt: 'AI 漫剧《山海夜行》写实动画画面：雨夜古街红灯笼下，束发佩剑的年轻剑客回身望向镜头',
+      services: ['AI 剧本', '角色设定', '写实动画', '配音配乐'],
+      challenge:
+        '《山海夜行》是一部玄幻向的 AI 漫剧：主角要在一集 80 秒里立住性格，画面还要接近国漫电影的写实动画质感。最大的难题是角色一致性——同一张脸、同一身衣甲，要在 30 多个镜头里都不跑形；同时单集周期必须压进两周，才能支撑周更。',
+      approach:
+        '我们为角色建立三视图、表情库与材质规范（皮肤、金属、布料），先用 AI 生成关键帧，再以图生视频补足动作与镜头运动，并由分镜师逐镜头校正朝向与兵器。打斗段落加入手持感运镜与速度线，高光与雾气统一成青蓝夜色加灯笼暖橙的电影级调色——保留写实动画的质感，也保留漫剧该有的爽感。',
+      deliverables: [
+        '世界观与角色小传梳理',
+        '写实动画角色三视图与表情库',
+        'EP01 成片 01\'20" + 竖版切片 × 3',
+        '配音 / 环境音 / 原创配乐',
+        '下集预告与平台封面'
+      ]
+    },
+    'ai-live': {
+      index: 4,
+      category: 'ai',
+      categoryLabel: 'AI 漫剧',
+      year: '2026',
+      title: '未接来电',
+      sub: 'AI 漫剧 · 纯真人写实风格',
+      image: 'assets/images/ai-live.webp',
+      alt: 'AI 漫剧《未接来电》纯真人写实画面：夜晚便利店内，穿米色风衣的年轻女性接听电话、神情警觉',
+      services: ['AI 剧本', '真人写实', '分镜剪辑', '配音配乐'],
+      challenge:
+        '纯真人写实的 AI 漫剧最怕「一眼假」：眼神、手指、口型和光影只要有一处不对，观众就会出戏。《未接来电》想在都市悬疑赛道做出接近实拍的质感，还要保持每周两集的更新节奏。',
+      approach:
+        '我们先按实拍流程做人物定妆与光影 LUT 参考，再批量生成真人级镜头：统一演员脸型与服装细节，逐镜头精修手部、眼神与口型，并用胶片颗粒和自然肤质把 AI 痕迹藏起来。表演强调微表情与呼吸节奏，冷白日光灯与窗外霓虹红蓝对撞，让便利店的日常感变成悬疑的压迫感。',
+      deliverables: [
+        '人物小传与定妆参考',
+        '真人写实镜头生成与逐帧精修',
+        'EP01 成片 00\'55" + 竖版切片 × 3',
+        '配音 / 口型对齐 / 环境音设计',
+        '平台封面与追更预告'
+      ]
+    },
+    'coffee-brand': {
+      index: 5,
       category: 'graphic',
       categoryLabel: '平面设计',
       year: '2026',
@@ -253,7 +297,7 @@
       ]
     },
     'coffee-film': {
-      index: 4,
+      index: 6,
       category: 'video',
       categoryLabel: '视频制作',
       year: '2026',
@@ -275,7 +319,7 @@
       ]
     },
     'bbq-brand': {
-      index: 5,
+      index: 7,
       category: 'graphic',
       categoryLabel: '平面设计',
       year: '2025',
@@ -297,7 +341,7 @@
       ]
     },
     'bbq-film': {
-      index: 6,
+      index: 8,
       category: 'video',
       categoryLabel: '视频制作',
       year: '2025',
@@ -319,7 +363,7 @@
       ]
     },
     'festival-poster': {
-      index: 7,
+      index: 9,
       category: 'graphic',
       categoryLabel: '平面设计',
       year: '2026',
@@ -341,7 +385,7 @@
       ]
     },
     'nova-headphones': {
-      index: 8,
+      index: 10,
       category: 'video',
       categoryLabel: '视频制作',
       year: '2026',
@@ -363,7 +407,7 @@
       ]
     },
     'fragrance-brand': {
-      index: 9,
+      index: 11,
       category: 'graphic',
       categoryLabel: '平面设计',
       year: '2025',
@@ -385,7 +429,7 @@
       ]
     },
     'lake-film': {
-      index: 10,
+      index: 12,
       category: 'video',
       categoryLabel: '视频制作',
       year: '2026',
@@ -555,59 +599,59 @@
      ------------------------------------------------------------------ */
   const REEL = [
     {
+      image: 'assets/images/ai-anime.webp',
+      alt: 'Showreel 预览画面：AI 漫剧《山海夜行》写实动画剑客回眸',
+      caption: '山海夜行 · 写实动画 AI 漫剧',
+      en: 'AI ANIME DRAMA · 01',
+      position: '50% 32%'
+    },
+    {
+      image: 'assets/images/ai-live.webp',
+      alt: 'Showreel 预览画面：AI 漫剧《未接来电》真人写实画面',
+      caption: '未接来电 · 真人写实 AI 漫剧',
+      en: 'AI LIVE-ACTION · 02',
+      position: '50% 32%'
+    },
+    {
       image: 'assets/images/hotpot-film.webp',
       alt: 'Showreel 预览画面：筷子夹起毛肚浸入翻滚的红油锅底',
       caption: '鼎沸火锅 · 商业广告片',
-      en: 'COMMERCIAL FILM · 01',
+      en: 'COMMERCIAL FILM · 03',
       position: '50% 50%'
     },
     {
       image: 'assets/images/hotpot-brand.webp',
       alt: 'Showreel 预览画面：鼎沸火锅底料包装与铜锅',
       caption: '鼎沸火锅 · 品牌视觉',
-      en: 'BRAND IDENTITY · 02',
+      en: 'BRAND IDENTITY · 04',
       position: '50% 50%'
     },
     {
       image: 'assets/images/bbq-film.webp',
       alt: 'Showreel 预览画面：炭火上的烤串与飞溅火星',
       caption: '炙夜烧烤 · 夜宵季广告',
-      en: 'COMMERCIAL FILM · 03',
+      en: 'COMMERCIAL FILM · 05',
       position: '50% 50%'
     },
     {
       image: 'assets/images/coffee-film.webp',
       alt: 'Showreel 预览画面：浓缩咖啡萃取特写',
       caption: '山野咖啡 · 品牌形象片',
-      en: 'BRAND FILM · 04',
+      en: 'BRAND FILM · 06',
       position: '50% 55%'
     },
     {
       image: 'assets/images/coffee-brand.webp',
       alt: 'Showreel 预览画面：山野咖啡包装与咖啡杯',
       caption: '山野咖啡 · 品牌包装',
-      en: 'PACKAGING · 05',
+      en: 'PACKAGING · 07',
       position: '50% 50%'
     },
     {
       image: 'assets/images/bbq-brand.webp',
       alt: 'Showreel 预览画面：炙夜烧烤包装与烤串',
       caption: '炙夜烧烤 · 品牌视觉',
-      en: 'BRAND IDENTITY · 06',
-      position: '50% 50%'
-    },
-    {
-      image: 'assets/images/festival-poster.webp',
-      alt: 'Showreel 预览画面：浮光艺术节主视觉海报',
-      caption: '浮光艺术节 · 主视觉设计',
-      en: 'KEY VISUAL · 07',
-      position: '50% 42%'
-    },
-    {
-      image: 'assets/images/nova-headphones.webp',
-      alt: 'Showreel 预览画面：NOVA 耳机悬浮在蓝橙光晕中',
-      caption: 'NOVA 耳机 · 产品创意片',
-      en: 'PRODUCT FILM · 08',
+      en: 'BRAND IDENTITY · 08',
       position: '50% 50%'
     }
   ];

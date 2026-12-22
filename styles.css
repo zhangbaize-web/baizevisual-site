@@ -1724,6 +1724,11 @@ html.js .reveal.is-visible {
   color: var(--paper);
 }
 
+.project__cat--ai {
+  background: var(--acid);
+  color: var(--ink);
+}
+
 .project__year {
   top: 15px;
   right: 15px;
@@ -2627,6 +2632,10 @@ dialog:focus {
   --case-accent: var(--cobalt);
 }
 
+.project-modal[data-cat="ai"] {
+  --case-accent: var(--acid);
+}
+
 .project-modal__body {
   max-height: calc(100svh - 40px);
   padding: 38px 34px 24px;
@@ -2659,6 +2668,10 @@ dialog:focus {
 
 .project-modal[data-cat="video"] .case-cat {
   color: var(--paper);
+}
+
+.project-modal[data-cat="ai"] .case-cat {
+  color: var(--ink);
 }
 
 .case-year {
@@ -2731,6 +2744,14 @@ dialog:focus {
 
 .project-modal[data-cat="graphic"] .case-block h3 span {
   color: var(--flame-deep);
+}
+
+.project-modal[data-cat="ai"] .case-block h3 span {
+  color: #5F6E00;
+}
+
+.project-modal[data-cat="ai"] .deliverables li::before {
+  background: #5F6E00;
 }
 
 .case-block p {
