@@ -3,9 +3,9 @@
    - Sticky header & active nav
    - Scroll reveal
    - Case filtering & detail modal
-   - Showreel preview (auto-mixed case stills)
+   - Showreel (real concept film video)
    - Mobile menu dialog
-   - Contact form -> mailto draft
+   - Contact form -> real submission (Web3Forms)
    - Copy-to-clipboard, toast, custom cursor label
    ========================================================================== */
 (() => {
@@ -191,6 +191,16 @@
   const filterButtons = $$('.filter');
   const projectCards = $$('.project');
   let activeFilter = 'all';
+  let workExpanded = false;
+
+  function updateWorkToggle() {
+    const toggle = $('#work-toggle');
+    if (!toggle) return;
+    toggle.hidden = activeFilter !== 'all';
+    toggle.setAttribute('aria-expanded', workExpanded ? 'true' : 'false');
+    const label = $('[data-work-toggle-label]', toggle);
+    if (label) label.textContent = workExpanded ? '收起，只看 6 个精选' : `查看全部 ${projectCards.length} 个案例`;
+  }
 
   function layoutProjectOffsets() {
     let visibleIndex = 0;
@@ -218,8 +228,12 @@
     });
 
     let order = 0;
+    const featuredOnly = filter === 'all' && !workExpanded;
     projectCards.forEach((card) => {
-      const matches = filter === 'all' || card.dataset.category === filter;
+      const matches =
+        filter === 'all'
+          ? !featuredOnly || card.dataset.featured === 'true'
+          : card.dataset.category === filter;
       card.hidden = !matches;
       if (!matches) return;
 
@@ -242,6 +256,7 @@
     });
 
     layoutProjectOffsets();
+    updateWorkToggle();
 
     if (scroll) {
       const workSection = document.getElementById('work');
@@ -264,7 +279,26 @@
     });
   });
 
+  const workToggle = $('#work-toggle');
+  if (workToggle) {
+    workToggle.addEventListener('click', () => {
+      workExpanded = !workExpanded;
+      applyFilter('all');
+      if (!workExpanded) {
+        const workSection = document.getElementById('work');
+        if (workSection) {
+          workSection.scrollIntoView({
+            behavior: prefersReducedMotion ? 'auto' : 'smooth',
+            block: 'start'
+          });
+        }
+      }
+    });
+  }
+
   layoutProjectOffsets();
+  // 首页默认只露出 6 个精选案例；其余通过「查看全部」或业务筛选展开
+  applyFilter('all', { animate: false });
 
   /* ------------------------------------------------------------------
      Project data & modal
@@ -298,7 +332,7 @@
       categoryLabel: '视频制作',
       year: '2026',
       title: '鼎沸火锅',
-      sub: '品牌 TVC 商业广告片 · 00\'30"',
+      sub: '概念美食 TVC 提案 · 00\'30"',
       image: 'assets/images/hotpot-film.webp',
       alt: '火锅商业广告片画面：筷子夹起毛肚浸入翻滚的红油锅底，热气升腾',
       services: ['广告创意', '美食摄影', '剪辑调色'],
@@ -386,7 +420,7 @@
       categoryLabel: '视频制作',
       year: '2026',
       title: '山野咖啡',
-      sub: '品牌形象片 · 01\'00"',
+      sub: '品牌形象片提案 · 01\'00"',
       image: 'assets/images/coffee-film.webp',
       alt: '品牌形象片画面：浓缩咖啡从手柄流入米白咖啡杯，热气与金色逆光交织',
       services: ['脚本策划', '摄影', '后期制作'],
@@ -430,7 +464,7 @@
       categoryLabel: '视频制作',
       year: '2025',
       title: '炙夜烧烤',
-      sub: '夜宵季商业广告片 · 00\'20"',
+      sub: '夜宵季概念广告 · 00\'20"',
       image: 'assets/images/bbq-film.webp',
       alt: '烧烤商业广告片画面：牛肉串与青葱在炭火上滋滋作响，火星与火焰在夜色中升起',
       services: ['创意脚本', '夜拍执行', '剪辑调色'],
@@ -474,7 +508,7 @@
       categoryLabel: '视频制作',
       year: '2026',
       title: 'NOVA 耳机',
-      sub: '产品创意片 · 00\'45"',
+      sub: '产品概念短片 · 00\'45"',
       image: 'assets/images/nova-headphones.webp',
       alt: 'NOVA 耳机产品创意片画面：黑色头戴式耳机悬浮在蓝橙光线交织的深色空间',
       services: ['概念创意', '3D 视觉', '动效合成'],
@@ -518,7 +552,7 @@
       categoryLabel: '视频制作',
       year: '2026',
       title: '向湖而行',
-      sub: '文旅短片 · 01\'45"',
+      sub: '文旅概念短片 · 01\'45"',
       image: 'assets/images/lake-film.webp',
       alt: '文旅短片画面：晨雾笼罩的湖面上，一人划着小木船前行',
       services: ['创意脚本', '拍摄执行', '剪辑调色'],
@@ -562,7 +596,7 @@
       categoryLabel: '视频制作',
       year: '2026',
       title: '青柠茶事',
-      sub: '夏日新品上市广告片 · 00\'25"',
+      sub: '夏日新品概念广告 · 00\'25"',
       image: 'assets/images/milk-tea-film.webp',
       alt: '青柠茶事夏日新品广告片画面：青柠汁倒入冰茶，冰块飞溅、水珠在逆光中凝结',
       services: ['广告创意', '高速摄影', '剪辑调色'],
@@ -606,7 +640,7 @@
       categoryLabel: '视频制作',
       year: '2026',
       title: '潮汕小海鲜',
-      sub: '招牌砂锅粥商业广告片 · 00\'30"',
+      sub: '砂锅粥概念广告 · 00\'30"',
       image: 'assets/images/seafood-film.webp',
       alt: '潮汕小海鲜商业广告片画面：砂锅海鲜粥与白灼虾在暖光下升腾热气',
       services: ['广告创意', '美食拍摄', '剪辑调色'],
@@ -650,7 +684,7 @@
       categoryLabel: '视频制作',
       year: '2026',
       title: '脆响炸鸡',
-      sub: '新品短视频广告 · 00\'15"',
+      sub: '新品概念短视频 · 00\'15"',
       image: 'assets/images/fried-chicken-film.webp',
       alt: '脆响炸鸡新品广告片画面：金黄酥脆炸鸡被掰开，碎屑与热气在暖光中飞溅',
       services: ['创意脚本', '高速摄影', '社媒切条'],
@@ -842,6 +876,139 @@
     if (PROJECTS[id]) Object.assign(PROJECTS[id], extra);
   });
 
+  /* 案例证据与买家场景（CASE_META）
+     - scenario: 买家场景，用于首页推荐与案例页说明
+     - before / after: 从什么状态到什么结果（自研概念案例的设定起点与产出）
+     - featured: 首页默认只展示 6 个最强精选，其余可展开或按业务筛选
+     站内案例均为自研概念案例 / AI 辅助创作样片，不冒用真实客户名称、评价或销量数据。 */
+  const CASE_META = {
+    'hotpot-brand': {
+      featured: true,
+      scenario: '火锅开店 · 品牌全案',
+      before: '社区街边店要开进商场：门店、外卖与零售底料各说各话，新客只当它是「又一家火锅」。',
+      after: '一枚「沸腾」火纹徽章 + 朱红 / 米白 / 炭黑系统，一套语言覆盖菜单、门头、围裙与可带走的底料零售装。'
+    },
+    'hotpot-film': {
+      scenario: '火锅品牌 · 食欲广告',
+      before: '只有底料和铜锅的菜品图，缺少「一桌人一口锅」的记忆点，也拆不出竖版投放素材。',
+      after: '以「沸腾」为节奏的 30 秒概念片：融化、爆香、涮烫到碰杯，并切出 3 条 15 秒竖版。'
+    },
+    'ai-anime': {
+      featured: true,
+      scenario: 'IP 试水 · AI 漫剧',
+      before: '玄幻 IP 想试水短剧，实拍特效成本高；纯 AI 生成又常常「一部片 30 张脸」。',
+      after: '角色三视图 + 美术规范锁住 30 多个镜头的一致性，80 秒写实动画样片按两周单集周期完成。'
+    },
+    'ai-live': {
+      scenario: '都市悬疑 · AI 漫剧',
+      before: '想用 AI 做真人质感短剧，但眼神、手部与光影一有破绽就会「一眼假」。',
+      after: '按实拍流程定妆定光、逐镜头精修五官与手部，55 秒真人写实样片能维持周更节奏。'
+    },
+    'coffee-brand': {
+      scenario: '咖啡品牌 · 包装焕新',
+      before: '只在本地市集出现的咖啡摊，包装换过很多稿，却没有能在货架上被一眼认出的符号。',
+      after: '太阳 / 山峰 / 波纹徽章 + 炭黑朱橙配色，3 款豆种共享一套包装系统，延展成本可控。'
+    },
+    'coffee-film': {
+      featured: true,
+      scenario: '咖啡品牌 · 品牌形象片',
+      before: '包装已经会说话，品牌却还没有一条能解释「这杯咖啡为什么值得等」的影片。',
+      after: '以「萃取」为线索的 60 秒概念短片：微距、逆光与蒸汽把一杯浓缩拍成小仪式，并切出 3 条 15 秒竖版。'
+    },
+    'bbq-brand': {
+      featured: true,
+      scenario: '烧烤夜宵 · 品牌识别',
+      before: '炭火味很足，但包装、菜单与夜宵季物料各做各的，看不出是同一家店。',
+      after: '炭黑 + 牛皮纸 + 火星橙的识别系统，从包装到夜宵季物料一次统一。'
+    },
+    'bbq-film': {
+      scenario: '烧烤品牌 · 夜宵季广告',
+      before: '夜宵季想投信息流，手里只有静态菜品照，前 3 秒抓不住人。',
+      after: '20 秒概念广告：炭火火星、油脂滴落与碰杯声做前 3 秒钩子，另配竖版切片。'
+    },
+    'festival-poster': {
+      scenario: '艺术节 · 主视觉',
+      before: '活动信息散落在多张海报里，售票页与现场物料没有统一记忆点。',
+      after: '暖橙 × 紫的几何字体主视觉，一套版式延展到海报、门票与社媒。'
+    },
+    'nova-headphones': {
+      scenario: '消费电子 · 新品短片',
+      before: '新品只有参数表和渲染图，「空间感」这个卖点很难被一眼听懂。',
+      after: '45 秒概念短片用声波与光带把空间音频视觉化，并切出竖版信息流素材。'
+    },
+    'fragrance-brand': {
+      scenario: '香氛品牌 · 包装系统',
+      before: '东方香氛定位很雅，但瓶标堆满传统符号，货架上反而没有记忆点。',
+      after: '鼠尾草绿 + 琥珀 + 米白的安静色谱，一片抽象叶脉瓶标撑起整条香型。'
+    },
+    'lake-film': {
+      scenario: '文旅目的地 · 形象片',
+      before: '风景素材很多，却剪不出一条让人想「慢下来」的片子。',
+      after: '以一条小船串起清晨、薄雾与桨声的 105 秒概念片，另剪 3 条 30 秒社媒短片。'
+    },
+    'milk-tea-brand': {
+      scenario: '新茶饮 · 杯型包装',
+      before: '区域连锁每次上新都重做杯套与手提袋，门店补货和物料成本越来越高。',
+      after: '八瓣青柠徽章 + 窄环杯套，透明杯当主角，牛皮纸袋单色印刷压住单件成本。'
+    },
+    'milk-tea-film': {
+      featured: true,
+      scenario: '新茶饮 · 新品短视频',
+      before: '夏日新品需要一条「看着就凉快」的短视频，现有素材却只有产品摆拍。',
+      after: '25 秒概念广告：青柠汁撞冰块、气泡与捣柠檬节奏，交付横版主片 + 两种竖版。'
+    },
+    'bakery-brand': {
+      scenario: '社区烘焙 · 包装系统',
+      before: '每天现烤的品类太多，包材与价签频繁更换，门店视觉越来越乱。',
+      after: '单线麦穗 + 暖麦金，3 种通用袋型加一枚可换日期封签，换品不换视觉。'
+    },
+    'seafood-film': {
+      scenario: '潮汕海鲜 · 门店广告',
+      before: '砂锅粥的「烫」与「鲜」只能靠文字说明，短视频里缺少食欲钩子。',
+      after: '30 秒概念广告：揭盖蒸汽开场，暖钨光打在汤面，横版大屏 + 竖版信息流。'
+    },
+    'noodle-brand': {
+      scenario: '中式面馆 · 连锁化',
+      before: '老店准备开分店，外卖袋、汤面分装与菜单全凭店员经验。',
+      after: '靛蓝 + 米白的线描面碗系统，外卖袋、贴纸与堂食菜单共用一套逻辑。'
+    },
+    'fried-chicken-film': {
+      featured: true,
+      scenario: '炸鸡快餐 · 新品短视频',
+      before: '新品要在 15 秒内让人记住「脆」，现有摆拍素材既没有声音也没有动作。',
+      after: '1 秒掰开鸡腿的强钩子 + 高速碎屑与「咔嚓」拟音，交付 9:16 与 1:1 两个版本。'
+    },
+    'ai-anime-2': {
+      scenario: '古风美食 · AI 漫剧',
+      before: '想做盛唐夜市题材的 AI 漫剧，最怕建筑漂移和服饰串味。',
+      after: '场景概念图锁定街巷布局 + 朱红 / 暖金 / 青石规范，65 秒写实动画样片可续更。'
+    },
+    'ai-live-2': {
+      scenario: '都市悬疑 · AI 漫剧',
+      before: '车厢这类封闭空间的真人写实最难，玻璃倒影与手部细节容易崩。',
+      after: '冷白荧光 LUT + 定妆参考 + 逐镜头精修，70 秒真人写实样片保留真实空间感。'
+    }
+  };
+
+  Object.entries(CASE_META).forEach(([id, meta]) => {
+    if (PROJECTS[id]) Object.assign(PROJECTS[id], meta);
+  });
+
+  Object.entries(PROJECTS).forEach(([id, project]) => {
+    project.id = id;
+    project.concept = true;
+    project.badge =
+      project.category === 'ai'
+        ? '自研概念样片 · AI 辅助创作'
+        : project.category === 'video'
+          ? '自研概念短片 · AI 辅助创作'
+          : '自研概念案例 · 概念提案';
+    if (project.category === 'video' || project.category === 'ai') {
+      project.video = `assets/video/cases/${id}.mp4`;
+      project.videoPoster = `assets/video/cases/${id}.jpg`;
+    }
+  });
+
   const projectOrder = Object.keys(PROJECTS);
   const projectModal = $('#project-modal');
   const modalMedia = projectModal ? $('.project-modal__media', projectModal) : null;
@@ -948,6 +1115,36 @@
     if (year) year.textContent = project.year;
     if (modalTitle) modalTitle.textContent = project.title;
     if (sub) sub.textContent = project.sub;
+
+    const badge = $('#modal-badge');
+    const scenario = $('#modal-scenario');
+    const beforeEl = $('#modal-before');
+    const afterEl = $('#modal-after');
+    if (badge) badge.textContent = project.badge || '自研概念案例';
+    if (scenario) scenario.textContent = project.scenario ? `买家场景：${project.scenario}` : '';
+    if (beforeEl) beforeEl.textContent = project.before || '';
+    if (afterEl) afterEl.textContent = project.after || '';
+
+    const modalVideo = $('#modal-video');
+    const modalVideoWrap = $('#modal-video-wrap');
+    if (modalVideo && modalVideoWrap) {
+      modalVideo.pause();
+      if (project.video) {
+        modalVideoWrap.hidden = false;
+        modalVideo.poster = project.videoPoster || '';
+        modalVideo.src = project.video;
+        modalVideo.load();
+        const videoNote = $('#modal-video-note');
+        if (videoNote) {
+          videoNote.textContent = `15 秒概念片段 · ${project.badge} · 非商业客户成片；完整提案版约 ${project.sub.match(/\d{2}'\d{2}"/)?.[0] || '30 秒'}，支持 9:16 竖版切片。`;
+        }
+      } else {
+        modalVideoWrap.hidden = true;
+        modalVideo.removeAttribute('src');
+        modalVideo.removeAttribute('poster');
+        modalVideo.load();
+      }
+    }
 
     if (tags) {
       tags.replaceChildren(
@@ -1099,6 +1296,8 @@
 
   function closeProjectModal() {
     if (!projectModal || !projectModal.open) return;
+    const mv = $('#modal-video');
+    if (mv) mv.pause();
     unlockScroll();
     projectModal.close();
   }
@@ -1112,18 +1311,10 @@
     openProject(order[nextIndex]);
   }
 
-  function inquireSimilar() {
-    const project = PROJECTS[currentProjectId];
-    if (!project) return;
-    closeProjectModal();
-
-    const contact = document.getElementById('contact');
-    if (contact) {
-      contact.scrollIntoView({
-        behavior: prefersReducedMotion ? 'auto' : 'smooth',
-        block: 'start'
-      });
-    }
+  function prefillInquiryFromCase(id, options = {}) {
+    const project = PROJECTS[id];
+    if (!project) return false;
+    const { smooth = true } = options;
 
     const widget = document.getElementById('inquiry-widget');
     if (widget) {
@@ -1132,19 +1323,61 @@
       if (widgetFab) widgetFab.setAttribute('aria-expanded', 'true');
     }
 
+    const referenceInput = $('#cf-reference');
+    if (referenceInput) referenceInput.value = `《${project.title} · ${project.sub}》（案例编号 ${formatIndex(project.index)}）`;
+
+    const typeSelect = $('#cf-type');
+    if (typeSelect) {
+      const wantedMap = { graphic: '平面设计 / 品牌视觉', video: '视频制作 / 商业广告片', ai: 'AI 漫剧 / 剧情短片' };
+      const wanted = wantedMap[project.category];
+      Array.from(typeSelect.options).forEach((opt) => {
+        if (opt.value === wanted) typeSelect.value = wanted;
+      });
+      const wrap = typeSelect.closest('.field');
+      if (wrap) wrap.classList.remove('has-error');
+      const err = $('#err-type');
+      if (err) err.textContent = '';
+    }
+
     const message = $('#cf-message');
     if (message) {
-      const reference = `参考案例：《${project.title} · ${project.sub}》，想了解类似项目的方案与报价。`;
+      const reference = `参考案例：《${project.title} · ${project.sub}》，想了解类似项目的方案、周期与报价。`;
       const existing = message.value.trim();
       if (!existing) {
         message.value = reference;
       } else if (!existing.includes(`《${project.title} · ${project.sub}》`)) {
         message.value = `${existing}\n\n${reference}`;
       }
-      window.setTimeout(() => message.focus({ preventScroll: true }), prefersReducedMotion ? 0 : 560);
+      const wrap = message.closest('.field');
+      if (wrap) wrap.classList.remove('has-error');
+      const err = $('#err-message');
+      if (err) err.textContent = '';
     }
 
-    showToast(`已带入「${project.title}」案例参考，补充说明后发送即可`);
+    const contactSection = document.getElementById('contact');
+    if (contactSection && smooth) {
+      contactSection.scrollIntoView({
+        behavior: prefersReducedMotion ? 'auto' : 'smooth',
+        block: 'start'
+      });
+    }
+
+    window.setTimeout(
+      () => {
+        if (message) message.focus({ preventScroll: true });
+      },
+      smooth && !prefersReducedMotion ? 560 : 120
+    );
+
+    showToast(`已带入「${project.title}」案例参考，补充需求后直接提交即可`);
+    return true;
+  }
+
+  function inquireSimilar() {
+    const project = PROJECTS[currentProjectId];
+    if (!project) return;
+    closeProjectModal();
+    prefillInquiryFromCase(project.id);
   }
 
   if (projectModal) {
@@ -1190,254 +1423,44 @@
   }
 
   /* ------------------------------------------------------------------
-     Showreel preview
+     Showreel (real 39s concept film, native video)
      ------------------------------------------------------------------ */
-  const REEL = [
-    {
-      image: 'assets/images/ai-anime.webp',
-      alt: 'Showreel 预览画面：AI 漫剧《山海夜行》写实动画剑客回眸',
-      caption: '山海夜行 · 写实动画 AI 漫剧',
-      en: 'AI ANIME DRAMA · 01',
-      position: '50% 32%'
-    },
-    {
-      image: 'assets/images/ai-live.webp',
-      alt: 'Showreel 预览画面：AI 漫剧《未接来电》真人写实画面',
-      caption: '未接来电 · 真人写实 AI 漫剧',
-      en: 'AI LIVE-ACTION · 02',
-      position: '50% 32%'
-    },
-    {
-      image: 'assets/images/hotpot-film.webp',
-      alt: 'Showreel 预览画面：筷子夹起毛肚浸入翻滚的红油锅底',
-      caption: '鼎沸火锅 · 商业广告片',
-      en: 'COMMERCIAL FILM · 03',
-      position: '50% 50%'
-    },
-    {
-      image: 'assets/images/hotpot-brand.webp',
-      alt: 'Showreel 预览画面：鼎沸火锅底料包装与铜锅',
-      caption: '鼎沸火锅 · 品牌视觉',
-      en: 'BRAND IDENTITY · 04',
-      position: '50% 50%'
-    },
-    {
-      image: 'assets/images/bbq-film.webp',
-      alt: 'Showreel 预览画面：炭火上的烤串与飞溅火星',
-      caption: '炙夜烧烤 · 夜宵季广告',
-      en: 'COMMERCIAL FILM · 05',
-      position: '50% 50%'
-    },
-    {
-      image: 'assets/images/coffee-film.webp',
-      alt: 'Showreel 预览画面：浓缩咖啡萃取特写',
-      caption: '山野咖啡 · 品牌形象片',
-      en: 'BRAND FILM · 06',
-      position: '50% 55%'
-    },
-    {
-      image: 'assets/images/coffee-brand.webp',
-      alt: 'Showreel 预览画面：山野咖啡包装与咖啡杯',
-      caption: '山野咖啡 · 品牌包装',
-      en: 'PACKAGING · 07',
-      position: '50% 50%'
-    },
-    {
-      image: 'assets/images/bbq-brand.webp',
-      alt: 'Showreel 预览画面：炙夜烧烤包装与烤串',
-      caption: '炙夜烧烤 · 品牌视觉',
-      en: 'BRAND IDENTITY · 08',
-      position: '50% 50%'
-    },
-    {
-      image: 'assets/images/milk-tea-film.webp',
-      alt: 'Showreel 预览画面：青柠汁倒入冰茶、冰块飞溅',
-      caption: '青柠茶事 · 夏日新品广告',
-      en: 'COMMERCIAL FILM · 09',
-      position: '50% 50%'
-    },
-    {
-      image: 'assets/images/milk-tea-brand.webp',
-      alt: 'Showreel 预览画面：青柠茶事杯型与手提袋',
-      caption: '青柠茶事 · 品牌包装',
-      en: 'PACKAGING · 10',
-      position: '50% 50%'
-    },
-    {
-      image: 'assets/images/fried-chicken-film.webp',
-      alt: 'Showreel 预览画面：酥脆炸鸡被掰开、碎屑飞溅',
-      caption: '脆响炸鸡 · 新品短视频',
-      en: 'COMMERCIAL FILM · 11',
-      position: '50% 50%'
-    },
-    {
-      image: 'assets/images/ai-anime-2.webp',
-      alt: 'Showreel 预览画面：AI 漫剧《长安夜市》盛唐灯会女厨',
-      caption: '长安夜市 · 写实动画 AI 漫剧',
-      en: 'AI ANIME DRAMA · 12',
-      position: '50% 40%'
-    }
-  ];
-
-  const SLIDE_MS = 4000;
-  const REEL_TOTAL_MS = SLIDE_MS * REEL.length;
-
   const reelDialog = $('#reel-modal');
-  const reelLayers = [$('#reel-layer-a'), $('#reel-layer-b')].filter(Boolean);
-  const reelRange = $('#reel-range');
-  const reelTime = $('#reel-time');
-  const reelCaption = $('#reel-caption');
-  const reelCaptionEn = $('#reel-caption-en');
-  const reelToggle = $('#reel-toggle');
-
-  let reelElapsed = 0;
-  let reelRaf = 0;
-  let reelPlaying = false;
-  let reelLastTs = 0;
-  let reelSlide = -1;
-  let reelFront = 0;
-  let reelPreloaded = false;
-
-  function formatClock(ms) {
-    const totalSeconds = Math.floor(ms / 1000);
-    const minutes = String(Math.floor(totalSeconds / 60)).padStart(2, '0');
-    const seconds = String(totalSeconds % 60).padStart(2, '0');
-    return `${minutes}:${seconds}`;
-  }
-
-  function preloadReel() {
-    if (reelPreloaded) return;
-    reelPreloaded = true;
-    REEL.forEach((slide) => {
-      const img = new Image();
-      img.src = slide.image;
-    });
-  }
-
-  function updateReelCaption(slide) {
-    if (reelCaption) reelCaption.textContent = slide.caption;
-    if (reelCaptionEn) reelCaptionEn.textContent = slide.en;
-
-    if (!prefersReducedMotion && reelCaption && typeof reelCaption.animate === 'function') {
-      reelCaption.animate(
-        [
-          { opacity: 0, transform: 'translateY(10px)' },
-          { opacity: 1, transform: 'translateY(0)' }
-        ],
-        { duration: 480, easing: 'cubic-bezier(0.22, 0.75, 0.22, 1)' }
-      );
-      if (reelCaptionEn) {
-        reelCaptionEn.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 480, easing: 'ease' });
-      }
-    }
-  }
-
-  function setReelSlide(index) {
-    if (index === reelSlide || !reelDialog) return;
-    const slide = REEL[index];
-    const previousLayer = reelLayers[reelFront];
-    const nextFront = 1 - reelFront;
-    const incomingLayer = reelLayers[nextFront];
-
-    if (!slide || !incomingLayer) return;
-
-    reelSlide = index;
-
-    incomingLayer.src = slide.image;
-    incomingLayer.alt = slide.alt;
-    incomingLayer.style.objectPosition = slide.position;
-
-    // Reset the old layer once its fade-out has finished; if it is reused as
-    // the incoming layer the new src replaces it before fading back in.
-    if (previousLayer) {
-      previousLayer.classList.remove('is-active');
-      previousLayer.alt = '';
-    }
-    incomingLayer.classList.add('is-active');
-    reelFront = nextFront;
-
-    updateReelCaption(slide);
-  }
-
-  function updateReelUI() {
-    const progress = Math.max(0, Math.min(1, reelElapsed / REEL_TOTAL_MS));
-    if (reelRange) {
-      reelRange.value = String(reelElapsed / 1000);
-      reelRange.style.setProperty('--pct', `${(progress * 100).toFixed(2)}%`);
-    }
-    if (reelTime) {
-      reelTime.textContent = `${formatClock(reelElapsed)} / ${formatClock(REEL_TOTAL_MS)}`;
-    }
-  }
-
-  function reelTick(timestamp) {
-    if (!reelPlaying) return;
-    if (!reelLastTs) reelLastTs = timestamp;
-    const delta = Math.min(Math.max(timestamp - reelLastTs, 0), 120);
-    reelLastTs = timestamp;
-
-    reelElapsed += delta;
-    if (reelElapsed >= REEL_TOTAL_MS) {
-      reelElapsed %= REEL_TOTAL_MS;
-    }
-
-    const nextIndex = Math.min(REEL.length - 1, Math.floor(reelElapsed / SLIDE_MS));
-    if (nextIndex !== reelSlide) setReelSlide(nextIndex);
-
-    updateReelUI();
-    reelRaf = window.requestAnimationFrame(reelTick);
-  }
-
-  function setReelPlaying(playing) {
-    reelPlaying = playing;
-    if (reelToggle) {
-      reelToggle.classList.toggle('is-paused', !playing);
-      reelToggle.setAttribute('aria-label', playing ? '暂停预览' : '继续播放预览');
-    }
-
-    window.cancelAnimationFrame(reelRaf);
-    if (playing) {
-      reelLastTs = performance.now();
-      reelRaf = window.requestAnimationFrame(reelTick);
-    }
-  }
-
-  function resetReelVisual() {
-    if (!reelDialog || reelLayers.length < 2) return;
-    reelLayers.forEach((layer) => {
-      layer.classList.remove('is-active');
-      layer.alt = '';
-    });
-    // Make the first layer the incoming layer for slide 0.
-    reelFront = 1;
-    reelSlide = -1;
-    setReelSlide(0);
-  }
+  const reelVideo = $('#reel-video');
 
   function openReel() {
     if (!reelDialog) return;
-    preloadReel();
-
     if (!reelDialog.open) {
-      reelElapsed = 0;
-      reelLastTs = performance.now();
-      resetReelVisual();
-      updateReelUI();
       reelDialog.showModal();
       lockScroll();
-      setReelPlaying(true);
-    } else if (!reelPlaying) {
-      setReelPlaying(true);
+    }
+    if (reelVideo) {
+      try {
+        if (reelVideo.ended) reelVideo.currentTime = 0;
+        reelVideo.muted = false;
+        const played = reelVideo.play();
+        if (played && typeof played.catch === 'function') {
+          played.catch(() => {
+            // Autoplay with sound can be blocked; fall back to muted playback.
+            reelVideo.muted = true;
+            const retry = reelVideo.play();
+            if (retry && typeof retry.catch === 'function') retry.catch(() => {});
+          });
+        }
+      } catch (error) {
+        // Ignore playback errors; native controls remain available.
+      }
     }
   }
 
   function closeReel() {
     if (!reelDialog || !reelDialog.open) return;
+    if (reelVideo) reelVideo.pause();
     unlockScroll();
     reelDialog.close();
   }
 
-  if (reelDialog && reelLayers.length === 2) {
+  if (reelDialog) {
     $$('[data-reel-open]').forEach((trigger) => {
       trigger.addEventListener('click', openReel);
     });
@@ -1451,22 +1474,18 @@
     });
 
     reelDialog.addEventListener('close', () => {
-      setReelPlaying(false);
+      if (reelVideo) reelVideo.pause();
       unlockScroll();
     });
 
-    if (reelToggle) {
-      reelToggle.addEventListener('click', () => setReelPlaying(!reelPlaying));
-    }
-
-    if (reelRange) {
-      reelRange.addEventListener('input', () => {
-        const seconds = Number.parseFloat(reelRange.value);
-        if (Number.isNaN(seconds)) return;
-        reelElapsed = Math.min(REEL_TOTAL_MS - 1, Math.max(0, seconds * 1000));
-        const index = Math.min(REEL.length - 1, Math.floor(reelElapsed / SLIDE_MS));
-        if (index !== reelSlide) setReelSlide(index);
-        updateReelUI();
+    if (reelVideo) {
+      reelVideo.addEventListener('ended', () => {
+        const btn = reelVideo.closest('.reel-stage');
+        if (btn) btn.classList.add('is-ended');
+      });
+      reelVideo.addEventListener('play', () => {
+        const stage = reelVideo.closest('.reel-stage');
+        if (stage) stage.classList.remove('is-ended');
       });
     }
   }
@@ -1557,17 +1576,23 @@
   }
 
   /* ------------------------------------------------------------------
-     Contact form -> mailto draft
+     Contact form -> real submission (Web3Forms / Formspree)
      ------------------------------------------------------------------ */
+  const FORM_CONFIG = {
+    // Web3Forms 公共 Access Key：提交后邮件直达 1466623341@qq.com
+    web3formsKey: '34ca3440-a5fa-44cb-afd6-585c0da6395c',
+    // 可选备用：Formspree 表单 ID（例如 'mqkrvjvz'），留空则不使用
+    formspreeId: '',
+    notifyEmail: '1466623341@qq.com',
+    wechat: 'BaiZeVisualStudio'
+  };
+
   const contactForm = $('#contact-form');
   if (contactForm) {
     const statusEl = $('#form-status');
-    const serviceWrap = $('[data-field="service"]', contactForm);
-    const serviceError = $('#err-service');
-    const emailLink = $('.contact__mail > a');
-    const contactEmail = emailLink && emailLink.textContent ? emailLink.textContent.trim() : '1466623341@qq.com';
-
-    const textFields = {
+    const submitBtn = $('.btn--submit', contactForm);
+    const submitDefaultHtml = submitBtn ? submitBtn.innerHTML : '提交需求 <span aria-hidden="true">↗</span>';
+    const fields = {
       name: {
         input: $('#cf-name'),
         error: $('#err-name'),
@@ -1578,6 +1603,16 @@
         error: $('#err-contact'),
         validate: (value) => (value.trim() ? '' : '请留下微信、手机或邮箱，方便我们回复你。')
       },
+      type: {
+        input: $('#cf-type'),
+        error: $('#err-type'),
+        validate: (value) => (value.trim() ? '' : '请选择一个项目类型；不确定就选「还没想好」。')
+      },
+      launch: {
+        input: $('#cf-launch'),
+        error: $('#err-launch'),
+        validate: (value) => (value.trim() ? '' : '请选择期望的上线时间；没定就选「还没确定」。')
+      },
       message: {
         input: $('#cf-message'),
         error: $('#err-message'),
@@ -1585,8 +1620,8 @@
       }
     };
 
-    function setTextError(key, message) {
-      const field = textFields[key];
+    function setFieldError(key, message) {
+      const field = fields[key];
       if (!field || !field.input || !field.error) return;
       const wrap = field.input.closest('.field');
       field.error.textContent = message;
@@ -1594,60 +1629,185 @@
       field.input.setAttribute('aria-invalid', message ? 'true' : 'false');
     }
 
-    function validateService() {
-      const checked = contactForm.querySelector('input[name="service"]:checked');
-      const message = checked ? '' : '请选择一个你想了解的业务方向。';
-      if (serviceError) serviceError.textContent = message;
-      if (serviceWrap) serviceWrap.classList.toggle('has-error', Boolean(message));
-      return Boolean(checked);
-    }
-
-    Object.keys(textFields).forEach((key) => {
-      const field = textFields[key];
+    Object.keys(fields).forEach((key) => {
+      const field = fields[key];
       if (!field.input) return;
-      field.input.addEventListener('input', () => {
+      const eventName = field.input.tagName === 'SELECT' ? 'change' : 'input';
+      field.input.addEventListener(eventName, () => {
         const wrap = field.input.closest('.field');
         if (wrap && wrap.classList.contains('has-error') && field.validate(field.input.value) === '') {
-          setTextError(key, '');
+          setFieldError(key, '');
         }
       });
       field.input.addEventListener('blur', () => {
         if (!field.input.value.trim()) return;
-        setTextError(key, field.validate(field.input.value));
+        setFieldError(key, field.validate(field.input.value));
       });
     });
 
-    $$('input[name="service"]', contactForm).forEach((radio) => {
-      radio.addEventListener('change', () => {
-        if (radio.checked) {
-          if (serviceError) serviceError.textContent = '';
-          if (serviceWrap) serviceWrap.classList.remove('has-error');
-        }
-      });
-    });
+    function collectLead() {
+      const formData = new FormData(contactForm);
+      return {
+        name: String(formData.get('name') || '').trim(),
+        contact: String(formData.get('contact') || '').trim(),
+        type: String(formData.get('type') || '').trim(),
+        launch: String(formData.get('launch') || '').trim(),
+        budget: String(formData.get('budget') || '先聊再定').trim(),
+        reference: String(formData.get('reference') || '').trim(),
+        message: String(formData.get('message') || '').trim(),
+        honey: String(formData.get('_honey') || '').trim(),
+        page: window.location.href
+      };
+    }
 
-    contactForm.addEventListener('submit', (event) => {
+    function briefLines(lead) {
+      return [
+        `称呼：${lead.name}`,
+        `联系方式：${lead.contact}`,
+        `项目类型：${lead.type}`,
+        `期望上线：${lead.launch}`,
+        `预算范围：${lead.budget}`,
+        lead.reference ? `参考案例：${lead.reference}` : '',
+        '',
+        '项目说明：',
+        lead.message
+      ].filter((line, index, arr) => line !== '' || (index > 0 && arr[index - 1] !== ''));
+    }
+
+    function makeTicket() {
+      const d = new Date();
+      const y = String(d.getFullYear()).slice(2);
+      const m = String(d.getMonth() + 1).padStart(2, '0');
+      const day = String(d.getDate()).padStart(2, '0');
+      const rand = Math.random().toString(36).slice(2, 6).toUpperCase();
+      return `BZ-${y}${m}${day}-${rand}`;
+    }
+
+    function resetFormStatus() {
+      if (!statusEl) return;
+      statusEl.hidden = true;
+      statusEl.className = 'form-status';
+      statusEl.replaceChildren();
+    }
+
+    function showStatus(kind, title, detail) {
+      if (!statusEl) return null;
+      statusEl.hidden = false;
+      statusEl.className = `form-status is-${kind}`;
+      statusEl.replaceChildren();
+      const strong = document.createElement('strong');
+      strong.textContent = title;
+      statusEl.appendChild(strong);
+      if (detail) {
+        const p = document.createElement('p');
+        p.textContent = detail;
+        statusEl.appendChild(p);
+      }
+      // Inside the floating card, bring the feedback into view after the panel reflows.
+      if (statusEl.closest('.inquiry-widget')) {
+        window.setTimeout(() => {
+          try {
+            statusEl.scrollIntoView({ block: 'nearest', behavior: prefersReducedMotion ? 'auto' : 'smooth' });
+          } catch (error) {
+            // Ignore scroll failures; the message is still in the DOM.
+          }
+        }, 80);
+      }
+      return statusEl;
+    }
+
+    function showFallback(lead, reason) {
+      const box = showStatus(
+        'warn',
+        '提交没有成功，请用下面任一方式发送',
+        `${reason || '网络或表单服务暂时不可用'}。你的内容已保留，点一下即可发送，不需要重新填写。`
+      );
+      if (!box) return;
+      const actions = document.createElement('div');
+      actions.className = 'form-status__actions';
+
+      const mailBtn = document.createElement('button');
+      mailBtn.type = 'button';
+      mailBtn.className = 'status-btn';
+      mailBtn.textContent = '用邮件发送这份需求';
+      mailBtn.addEventListener('click', () => {
+        const subject = `【项目咨询】${lead.type} · ${lead.name}`;
+        const body = ['你好，白泽视觉：', '', ...briefLines(lead), '', '（此邮件由白泽视觉官网表单生成）'].join('\r\n');
+        const mailto = `mailto:${FORM_CONFIG.notifyEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+        const a = document.createElement('a');
+        a.href = mailto;
+        a.style.display = 'none';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        showToast('已唤起邮件草稿，请确认发送');
+      });
+
+      const copyBtn = document.createElement('button');
+      copyBtn.type = 'button';
+      copyBtn.className = 'status-btn status-btn--ghost';
+      copyBtn.textContent = '复制需求，粘贴到微信';
+      copyBtn.addEventListener('click', async () => {
+        const ok = await copyText(`【项目咨询】\r\n${briefLines(lead).join('\r\n')}`);
+        showToast(ok ? `需求已复制，添加微信 ${FORM_CONFIG.wechat} 后粘贴即可` : `复制失败，请手动复制微信号：${FORM_CONFIG.wechat}`);
+      });
+
+      actions.append(mailBtn, copyBtn);
+      box.appendChild(actions);
+    }
+
+    async function submitToProvider(lead, ticket) {
+      const payload = {
+        subject: `【官网咨询 ${ticket}】${lead.type} · ${lead.name}`,
+        from_name: '白泽视觉官网表单',
+        name: lead.name,
+        contact: lead.contact,
+        type: lead.type,
+        launch: lead.launch,
+        budget: lead.budget,
+        reference: lead.reference || '未指定',
+        message: lead.message,
+        page: lead.page,
+        lead_id: ticket,
+        botcheck: false
+      };
+
+      if (FORM_CONFIG.web3formsKey) {
+        const res = await fetch('https://api.web3forms.com/submit', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify({ access_key: FORM_CONFIG.web3formsKey, ...payload })
+        });
+        const data = await res.json().catch(() => null);
+        if (res.ok && data && data.success) return 'web3forms';
+        throw new Error((data && (data.message || data.error)) || `Web3Forms HTTP ${res.status}`);
+      }
+
+      if (FORM_CONFIG.formspreeId) {
+        const res = await fetch(`https://formspree.io/f/${FORM_CONFIG.formspreeId}`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        if (res.ok) return 'formspree';
+        throw new Error(`Formspree HTTP ${res.status}`);
+      }
+
+      throw new Error('尚未配置表单接收通道');
+    }
+
+    contactForm.addEventListener('submit', async (event) => {
       event.preventDefault();
+      resetFormStatus();
 
       let firstInvalid = null;
-
-      Object.keys(textFields).forEach((key) => {
-        const field = textFields[key];
+      Object.keys(fields).forEach((key) => {
+        const field = fields[key];
         if (!field.input) return;
         const message = field.validate(field.input.value);
-        setTextError(key, message);
+        setFieldError(key, message);
         if (message && !firstInvalid) firstInvalid = field.input;
       });
-
-      const serviceValid = validateService();
-      if (!serviceValid && !firstInvalid) {
-        firstInvalid = contactForm.querySelector('input[name="service"]');
-      }
-
-      if (statusEl) {
-        statusEl.hidden = true;
-        statusEl.textContent = '';
-      }
 
       if (firstInvalid) {
         firstInvalid.focus({ preventScroll: true });
@@ -1661,43 +1821,139 @@
         return;
       }
 
-      const formData = new FormData(contactForm);
-      const name = String(formData.get('name') || '').trim();
-      const contact = String(formData.get('contact') || '').trim();
-      const service = String(formData.get('service') || '').trim();
-      const budget = String(formData.get('budget') || '先聊需求，再确定预算').trim();
-      const message = String(formData.get('message') || '').trim();
-
-      const subject = `【项目咨询】${service} - ${name}`;
-      const bodyLines = [
-        '你好，白泽视觉：',
-        '',
-        `称呼：${name}`,
-        `联系方式：${contact}`,
-        `需求类型：${service}`,
-        `预算范围：${budget}`,
-        '',
-        '项目简述：',
-        message,
-        '',
-        '（此邮件由白泽视觉官网表单生成）'
-      ];
-      const mailto = `mailto:${contactEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(bodyLines.join('\r\n'))}`;
-
-      const mailLink = document.createElement('a');
-      mailLink.href = mailto;
-      mailLink.style.display = 'none';
-      document.body.appendChild(mailLink);
-      mailLink.click();
-      mailLink.remove();
-
-      if (statusEl) {
-        statusEl.hidden = false;
-        statusEl.textContent = `邮件草稿已准备好。如果邮件客户端没有自动打开，请直接发送邮件至 ${contactEmail}，或再次点击发送按钮。`;
+      const lead = collectLead();
+      // Honeypot: bots fill hidden fields; accept silently without sending.
+      if (lead.honey) {
+        showStatus('success', '已收到你的需求 ✓', '我们会在 1–2 个工作日内回复你。');
+        return;
       }
-      showToast('已生成邮件草稿，请在邮件客户端中确认发送');
+
+      const ticket = makeTicket();
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.classList.add('is-loading');
+        submitBtn.innerHTML = '提交中…';
+      }
+
+      try {
+        await submitToProvider(lead, ticket);
+        contactForm.reset();
+        const referenceInput = $('#cf-reference');
+        if (referenceInput) referenceInput.value = '';
+        const box = showStatus(
+          'success',
+          `已收到你的需求 ✓ 咨询编号 ${ticket}`,
+          `需求已发给主理人，我们会在 1–2 个工作日内回复你。如果着急，点下面按钮复制微信 ${FORM_CONFIG.wechat} 添加，备注「官网咨询」会更快。`
+        );
+        if (box) {
+          const actions = document.createElement('div');
+          actions.className = 'form-status__actions';
+          const copyBtn = document.createElement('button');
+          copyBtn.type = 'button';
+          copyBtn.className = 'status-btn';
+          copyBtn.textContent = `复制微信 ${FORM_CONFIG.wechat}`;
+          copyBtn.addEventListener('click', async () => {
+            const ok = await copyText(FORM_CONFIG.wechat);
+            showToast(ok ? '微信号已复制，打开微信添加即可' : `复制失败，请手动搜索：${FORM_CONFIG.wechat}`);
+          });
+          actions.appendChild(copyBtn);
+          box.appendChild(actions);
+        }
+        showToast(`需求已提交，咨询编号 ${ticket}`);
+      } catch (error) {
+        showFallback(lead, '表单服务暂时不可用');
+      } finally {
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.classList.remove('is-loading');
+          submitBtn.innerHTML = submitDefaultHtml;
+        }
+      }
     });
   }
+
+  /* ?case=<id>：从案例页/分享链接进入时，自动带上案例名并打开咨询卡
+     ?package=<name>：从套餐卡片进入时，自动预选套餐类型并打开咨询卡 */
+  (function openCaseFromQuery() {
+    const params = new URLSearchParams(window.location.search);
+    const caseId = params.get('case');
+    if (caseId && PROJECTS[caseId]) {
+      prefillInquiryFromCase(caseId, { smooth: false });
+      return;
+    }
+
+    const packageName = params.get('package');
+    if (!packageName) return;
+    const packageMap = {
+      '新店视觉启动包': '新店视觉启动包（品牌 / 包装 / 菜单）',
+      '新品上市传播包': '新品上市传播包（主视觉 / 社媒 / 15 秒视频）',
+      '品牌焕新 / 单条美食 TVC': '品牌焕新（诊断 + 识别升级）'
+    };
+    const wanted = packageMap[packageName] || packageName;
+    const typeSelect = $('#cf-type');
+    if (typeSelect) {
+      Array.from(typeSelect.options).forEach((opt) => {
+        if (opt.value === wanted) typeSelect.value = wanted;
+      });
+    }
+    const message = $('#cf-message');
+    if (message && !message.value.trim()) {
+      message.value = `想了解「${packageName}」，请把交付清单、周期与报价发我。`;
+    }
+    const widget = document.getElementById('inquiry-widget');
+    if (widget) {
+      widget.dataset.state = 'open';
+      const fab = widget.querySelector('[data-inquiry-open]');
+      if (fab) fab.setAttribute('aria-expanded', 'true');
+    }
+    showToast('已选好套餐，填好称呼和联系方式即可提交');
+  })();
+
+  /* 套餐卡片：选中套餐 → 打开咨询卡并预选项目类型 */
+  $$('[data-package]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const value = btn.dataset.package || '';
+      const typeSelect = $('#cf-type');
+      if (typeSelect) {
+        Array.from(typeSelect.options).forEach((opt) => {
+          if (opt.value === value) typeSelect.value = value;
+        });
+        const wrap = typeSelect.closest('.field');
+        if (wrap) wrap.classList.remove('has-error');
+        const err = $('#err-type');
+        if (err) err.textContent = '';
+      }
+
+      const widget = document.getElementById('inquiry-widget');
+      if (widget) {
+        widget.dataset.state = 'open';
+        const fab = widget.querySelector('[data-inquiry-open]');
+        if (fab) fab.setAttribute('aria-expanded', 'true');
+      }
+
+      const message = $('#cf-message');
+      if (message && !message.value.trim()) {
+        message.value = `想了解「${value}」，请把交付清单、周期与报价发我。`;
+      }
+
+      const contact = document.getElementById('contact');
+      if (contact) {
+        contact.scrollIntoView({
+          behavior: prefersReducedMotion ? 'auto' : 'smooth',
+          block: 'start'
+        });
+      }
+
+      window.setTimeout(
+        () => {
+          const nameInput = $('#cf-name');
+          if (nameInput) nameInput.focus({ preventScroll: true });
+        },
+        prefersReducedMotion ? 0 : 520
+      );
+      showToast('已选好套餐，填好称呼和联系方式即可提交');
+    });
+  });
 
   /* ------------------------------------------------------------------
      Copy-to-clipboard
