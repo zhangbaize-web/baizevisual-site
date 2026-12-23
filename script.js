@@ -1125,6 +1125,13 @@
       });
     }
 
+    const widget = document.getElementById('inquiry-widget');
+    if (widget) {
+      widget.dataset.state = 'open';
+      const widgetFab = widget.querySelector('[data-inquiry-open]');
+      if (widgetFab) widgetFab.setAttribute('aria-expanded', 'true');
+    }
+
     const message = $('#cf-message');
     if (message) {
       const reference = `参考案例：《${project.title} · ${project.sub}》，想了解类似项目的方案与报价。`;
@@ -1503,6 +1510,53 @@
   }
 
   /* ------------------------------------------------------------------
+     Floating inquiry widget (bottom-right, follows scroll)
+     ------------------------------------------------------------------ */
+  const inquiryWidget = $('#inquiry-widget');
+  if (inquiryWidget) {
+    const inquiryFab = $('.inquiry-widget__fab', inquiryWidget);
+    const inquiryClose = $('[data-inquiry-close]', inquiryWidget);
+    const inquiryPanel = $('#inquiry-panel', inquiryWidget);
+
+    function setInquiryOpen(open) {
+      inquiryWidget.dataset.state = open ? 'open' : 'collapsed';
+      if (inquiryFab) inquiryFab.setAttribute('aria-expanded', open ? 'true' : 'false');
+      if (open && inquiryPanel) inquiryPanel.scrollTop = 0;
+    }
+
+    // Keep the compact fab on small screens so it never blocks the first view.
+    setInquiryOpen(!window.matchMedia('(max-width: 640px)').matches);
+
+    $$('[data-inquiry-open]').forEach((trigger) => {
+      trigger.addEventListener('click', () => {
+        setInquiryOpen(true);
+        if (trigger === inquiryFab) {
+          const nameInput = $('#cf-name', inquiryWidget);
+          if (nameInput) window.setTimeout(() => nameInput.focus({ preventScroll: true }), 120);
+        }
+      });
+    });
+
+    if (inquiryClose) {
+      inquiryClose.addEventListener('click', () => setInquiryOpen(false));
+    }
+
+    $$('a[href="#contact"]').forEach((link) => {
+      link.addEventListener('click', () => setInquiryOpen(true));
+    });
+
+    let scrollTicking = false;
+    window.addEventListener('scroll', () => {
+      if (scrollTicking) return;
+      scrollTicking = true;
+      window.requestAnimationFrame(() => {
+        inquiryWidget.classList.toggle('is-scrolled', window.scrollY > 40);
+        scrollTicking = false;
+      });
+    }, { passive: true });
+  }
+
+  /* ------------------------------------------------------------------
      Contact form -> mailto draft
      ------------------------------------------------------------------ */
   const contactForm = $('#contact-form');
@@ -1601,7 +1655,7 @@
         if (fieldWrap) {
           fieldWrap.scrollIntoView({
             behavior: prefersReducedMotion ? 'auto' : 'smooth',
-            block: 'center'
+            block: contactForm.closest('.inquiry-widget') ? 'nearest' : 'center'
           });
         }
         return;

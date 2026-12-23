@@ -23,10 +23,10 @@
   <link rel="canonical" href="https://baizevisual.dpdns.org/">
   <link rel="icon" type="image/png" href="assets/favicon.png">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-  <link rel="stylesheet" href="styles.css?v=20261223d">
-  <link rel="stylesheet" href="seo-pages.css?v=20261223d">
+  <link rel="stylesheet" href="styles.css?v=20261223e">
+  <link rel="stylesheet" href="seo-pages.css?v=20261223e">
   <script>document.documentElement.classList.add('js');</script>
-  <script src="script.js?v=20261223d" defer></script>
+  <script src="script.js?v=20261223e" defer></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -981,7 +981,7 @@
 
           <details class="faq__item">
             <summary><span>07</span>如何获取报价？大概多久能回复？</summary>
-            <div class="faq__answer"><p>发邮件至 <a href="mailto:1466623341@qq.com">1466623341@qq.com</a>，或添加微信 <strong>BaiZeVisualStudio</strong>，说明品牌所处阶段、想做的项目类型、期望上线时间与预算范围即可。我们会在 1–2 个工作日内回复，并安排一次简短沟通后给出方案与报价。也可以填写<a href="#contact">页面底部的项目咨询表单</a>自动生成邮件草稿。</p></div>
+            <div class="faq__answer"><p>发邮件至 <a href="mailto:1466623341@qq.com">1466623341@qq.com</a>，或添加微信 <strong>BaiZeVisualStudio</strong>，说明品牌所处阶段、想做的项目类型、期望上线时间与预算范围即可。我们会在 1–2 个工作日内回复，并安排一次简短沟通后给出方案与报价。也可以填写<a href="#contact">页面右下角的项目咨询卡片</a>自动生成邮件草稿。</p></div>
           </details>
         </div>
       </div>
@@ -1019,59 +1019,10 @@
           </dl>
         </div>
 
-        <div class="contact__form-wrap reveal" style="--delay: 120ms">
-          <form class="contact-form" id="contact-form" novalidate>
-            <div class="contact-form__head">
-              <h3>说说你的项目</h3>
-              <span>带 * 为必填项</span>
-            </div>
-
-            <div class="form-grid">
-              <div class="field" data-field="name">
-                <label for="cf-name">怎么称呼你 <span class="req">*</span></label>
-                <input id="cf-name" name="name" type="text" autocomplete="name" placeholder="你的名字 / 品牌名" required aria-describedby="err-name">
-                <p class="field__error" id="err-name" aria-live="polite"></p>
-              </div>
-
-              <div class="field" data-field="contact">
-                <label for="cf-contact">联系方式 <span class="req">*</span></label>
-                <input id="cf-contact" name="contact" type="text" placeholder="微信 / 手机 / 邮箱" required aria-describedby="err-contact">
-                <p class="field__error" id="err-contact" aria-live="polite"></p>
-              </div>
-
-              <fieldset class="field field--full" data-field="service" aria-describedby="err-service">
-                <legend>你需要什么帮助？ <span class="req">*</span></legend>
-                <div class="choices">
-                  <label class="choice"><input type="radio" name="service" value="平面设计" required><span>平面设计</span></label>
-                  <label class="choice"><input type="radio" name="service" value="视频制作" required><span>视频制作</span></label>
-                  <label class="choice"><input type="radio" name="service" value="平面设计 + 视频制作" required><span>两者都要</span></label>
-                  <label class="choice"><input type="radio" name="service" value="先聊聊再确定" required><span>还没想好</span></label>
-                </div>
-                <p class="field__error" id="err-service" aria-live="polite"></p>
-              </fieldset>
-
-              <div class="field field--full" data-field="budget">
-                <label for="cf-budget">预算范围 <span class="optional">选填</span></label>
-                <select id="cf-budget" name="budget">
-                  <option value="先聊需求，再确定预算">先聊需求，再确定预算</option>
-                  <option value="5,000 元以下">5,000 元以下</option>
-                  <option value="5,000 – 15,000 元">5,000 – 15,000 元</option>
-                  <option value="15,000 – 30,000 元">15,000 – 30,000 元</option>
-                  <option value="30,000 元以上">30,000 元以上</option>
-                </select>
-              </div>
-
-              <div class="field field--full" data-field="message">
-                <label for="cf-message">项目大概是什么情况？ <span class="req">*</span></label>
-                <textarea id="cf-message" name="message" rows="4" placeholder="例如：品牌所处阶段、想解决的问题、喜欢的风格、期望上线时间…" required aria-describedby="err-message"></textarea>
-                <p class="field__error" id="err-message" aria-live="polite"></p>
-              </div>
-            </div>
-
-            <button class="btn btn--ink btn--submit" type="submit" data-magnetic>生成邮件并发送 <span aria-hidden="true">↗</span></button>
-            <p class="form-note">点击后会唤起你的邮件客户端，并把以上内容填入邮件草稿；你也可以直接发送邮件至 <a href="mailto:1466623341@qq.com">1466623341@qq.com</a>。</p>
-            <div class="form-status" id="form-status" role="status" aria-live="polite" hidden></div>
-          </form>
+        <div class="contact__cta reveal" style="--delay: 120ms">
+          <p class="contact__cta-label">QUICK BRIEF / 快速发起</p>
+          <button class="btn btn--ink" type="button" data-inquiry-open>打开右下角项目咨询卡 <span aria-hidden="true">↗</span></button>
+          <p class="contact__cta-note">填好称呼、联系方式与需求，点击下方按钮即可自动生成邮件草稿；也可以随时收起卡片，不影响浏览案例。</p>
         </div>
       </div>
     </section>
@@ -1223,6 +1174,74 @@
       <p class="reel-note">当前为 20 个案例中的 12 组静帧自动混剪预览，共 48 秒。正式上线时可将此处替换为真实 Showreel 视频文件。</p>
     </div>
   </dialog>
+
+  <!-- ============ Floating inquiry widget ============ -->
+  <aside class="inquiry-widget" id="inquiry-widget" aria-label="项目咨询快速表单" data-state="open">
+    <button class="inquiry-widget__fab" type="button" data-inquiry-open aria-controls="inquiry-panel" aria-expanded="false">
+      <span class="inquiry-widget__fab-dot" aria-hidden="true"></span>
+      <span>聊个项目</span>
+      <span aria-hidden="true">↗</span>
+    </button>
+
+    <div class="inquiry-widget__panel" id="inquiry-panel">
+      <div class="inquiry-widget__head">
+        <div>
+          <span class="inquiry-widget__eyebrow">QUICK BRIEF · 1–2 个工作日内回复</span>
+          <h3>说说你的项目</h3>
+        </div>
+        <button class="inquiry-widget__close" type="button" data-inquiry-close aria-controls="inquiry-panel" aria-label="收起项目咨询卡片">×</button>
+      </div>
+
+      <form class="contact-form inquiry-form" id="contact-form" novalidate>
+        <p class="inquiry-form__hint">带 <span class="req">*</span> 为必填项</p>
+        <div class="form-grid">
+          <div class="field" data-field="name">
+            <label for="cf-name">怎么称呼你 <span class="req">*</span></label>
+            <input id="cf-name" name="name" type="text" autocomplete="name" placeholder="你的名字 / 品牌名" required aria-describedby="err-name">
+            <p class="field__error" id="err-name" aria-live="polite"></p>
+          </div>
+
+          <div class="field" data-field="contact">
+            <label for="cf-contact">联系方式 <span class="req">*</span></label>
+            <input id="cf-contact" name="contact" type="text" placeholder="微信 / 手机 / 邮箱" required aria-describedby="err-contact">
+            <p class="field__error" id="err-contact" aria-live="polite"></p>
+          </div>
+
+          <fieldset class="field field--full" data-field="service" aria-describedby="err-service">
+            <legend>你需要什么帮助？ <span class="req">*</span></legend>
+            <div class="choices">
+              <label class="choice"><input type="radio" name="service" value="平面设计" required><span>平面设计</span></label>
+              <label class="choice"><input type="radio" name="service" value="视频制作" required><span>视频制作</span></label>
+              <label class="choice"><input type="radio" name="service" value="平面设计 + 视频制作" required><span>两者都要</span></label>
+              <label class="choice"><input type="radio" name="service" value="先聊聊再确定" required><span>还没想好</span></label>
+            </div>
+            <p class="field__error" id="err-service" aria-live="polite"></p>
+          </fieldset>
+
+          <div class="field field--full" data-field="budget">
+            <label for="cf-budget">预算范围 <span class="optional">选填</span></label>
+            <select id="cf-budget" name="budget">
+              <option value="先聊需求，再确定预算">先聊需求，再确定预算</option>
+              <option value="5,000 元以下">5,000 元以下</option>
+              <option value="5,000 – 15,000 元">5,000 – 15,000 元</option>
+              <option value="15,000 – 30,000 元">15,000 – 30,000 元</option>
+              <option value="30,000 元以上">30,000 元以上</option>
+            </select>
+          </div>
+
+          <div class="field field--full" data-field="message">
+            <label for="cf-message">项目大概是什么情况？ <span class="req">*</span></label>
+            <textarea id="cf-message" name="message" rows="3" placeholder="例如：品牌所处阶段、想解决的问题、喜欢的风格、期望上线时间…" required aria-describedby="err-message"></textarea>
+            <p class="field__error" id="err-message" aria-live="polite"></p>
+          </div>
+        </div>
+
+        <button class="btn btn--ink btn--submit" type="submit">生成邮件并发送 <span aria-hidden="true">↗</span></button>
+        <p class="form-note">点击后唤起邮件客户端并填入草稿；或直发 <a href="mailto:1466623341@qq.com">1466623341@qq.com</a>。</p>
+        <div class="form-status" id="form-status" role="status" aria-live="polite" hidden></div>
+      </form>
+    </div>
+  </aside>
 
   <!-- ============ Floating UI ============ -->
   <div class="cursor-label" id="cursor-label" aria-hidden="true"><span></span></div>
