@@ -698,3 +698,57 @@
     transition: none;
   }
 }
+
+/* 东方美术方向：子页与首页 LOGO 线描语言统一 */
+.seo-h1,
+.seo-section__head h2,
+.seo-hero__ghost {
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.seo-h1 {
+  max-width: 22ch;
+}
+
+.seo-hero__ghost {
+  -webkit-text-stroke-color: rgba(185, 138, 69, 0.3);
+}
+
+.seo-hero,
+.seo-section__head {
+  border-bottom-color: var(--gold-line);
+}
+
+.seo-section__head {
+  position: relative;
+}
+
+.seo-section__head::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  width: 72px;
+  height: 2px;
+  background: linear-gradient(90deg, var(--gold), rgba(185, 138, 69, 0));
+  pointer-events: none;
+}
+
+.seo-kicker {
+  color: var(--cinnabar);
+}
+
+.seo-tags span {
+  border-color: var(--gold-line);
+}
+
+.seo-tags span:first-child {
+  background: var(--cinnabar);
+  border-color: var(--cinnabar);
+}
+
+.seo-card,
+.case-related__card {
+  border-color: var(--gold-line);
+}

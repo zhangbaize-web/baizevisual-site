@@ -18,22 +18,28 @@
 
 /* ---------- 1. Tokens & base ---------- */
 :root {
-  --paper: #F3EFE6;
-  --paper-2: #EAE4D8;
-  --sand: #DCD3C1;
-  --ink: #121210;
-  --ink-soft: #2D2A25;
-  --muted: #6E685D;
-  --flame: #FF5A2A;
-  --flame-deep: #C63B12;
-  --cobalt: #2B3BFF;
-  --acid: #DFFF4F;
+  /* 宣纸 · 浓墨 · 金赭：与白泽线描 LOGO 同源的东方配色 */
+  --paper: #F7F3EA;
+  --paper-2: #EFE7D8;
+  --sand: #E2D7C3;
+  --ink: #211C16;
+  --ink-soft: #3C342B;
+  --muted: #7A6F60;
+  --flame: #B04931;       /* 赭红 / 印泥 */
+  --flame-deep: #7E3121;
+  --cobalt: #2F504C;      /* 墨青（矿物色） */
+  --acid: #E3C77E;        /* 月金，替代荧光绿 */
+  --gold: #B98A45;        /* LOGO 中的金色描线 */
+  --gold-soft: #D8BE87;
+  --cinnabar: #A83A2B;    /* 朱砂小印 */
 
-  --line: rgba(18, 18, 16, 0.15);
-  --line-strong: rgba(18, 18, 16, 0.3);
+  --line: rgba(33, 28, 22, 0.16);
+  --line-strong: rgba(33, 28, 22, 0.34);
+  --gold-line: rgba(185, 138, 69, 0.55);
+  --soft-shadow: 0 18px 44px rgba(33, 28, 22, 0.13);
 
   --font-sans: "Helvetica Neue", Helvetica, Arial, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
-  --font-display: "Arial Black", "Helvetica Neue", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+  --font-display: "Songti SC", "STSong", "STZhongsong", "Noto Serif CJK SC", "Source Han Serif SC", "SimSun", serif;
   --font-serif: "Iowan Old Style", "Palatino Linotype", Georgia, "Songti SC", "STSong", "SimSun", serif;
 
   --ease: cubic-bezier(0.22, 0.75, 0.22, 1);
@@ -5210,4 +5216,268 @@ body.is-locked .inquiry-widget {
   [data-cursor] {
     cursor: pointer !important;
   }
+}
+
+/* ---------- 17. Oriental art direction ----------
+   LOGO 语言：宣纸留白 + 墨线白描 + 金赭渐变 + 朱砂小印。
+   本层只重调美术表现（字体/线/影/色），不改动任何布局尺寸与交互。 */
+:root {
+  --focus: var(--gold);
+}
+
+.display,
+.hero__title,
+.contact__title,
+.services__title,
+.service-card__title,
+.project__info h3,
+.footer__giant,
+.ghost-word,
+.inquiry-widget__head h3,
+.contact-form__head h3,
+.project-modal__title,
+.reel-modal__head h2,
+.step__name h3,
+.seo-hero__title,
+.seo-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.display {
+  line-height: 1.16;
+}
+
+/* 分区序号改为朱砂小方印 */
+.kicker > span,
+.services .kicker > span,
+.contact__copy .kicker > span {
+  min-width: 26px;
+  height: 24px;
+  padding: 0 6px;
+  border: 1px solid rgba(247, 243, 234, 0.42);
+  border-radius: 4px;
+  background: var(--cinnabar);
+  color: var(--paper);
+  font-family: var(--font-display);
+  font-style: normal;
+  font-weight: 700;
+  font-size: 12px;
+  letter-spacing: 0;
+}
+
+/* 细金线分隔与起笔 */
+.section-head,
+.contact-form__head,
+.contact__cta,
+.contact__meta,
+.footer__bottom {
+  border-color: var(--gold-line);
+}
+
+.section-head {
+  position: relative;
+}
+
+.section-head::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  width: 88px;
+  height: 2px;
+  background: linear-gradient(90deg, var(--gold), rgba(185, 138, 69, 0));
+  pointer-events: none;
+}
+
+/* 按钮：墨底、金线、赭红 hover */
+.btn--ink {
+  border-color: var(--gold);
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.btn--ink:hover,
+.btn--ink:focus-visible {
+  background: var(--flame-deep);
+  color: var(--paper);
+}
+
+.copy-btn {
+  border-color: var(--gold);
+}
+
+.copy-btn:hover {
+  background: var(--cinnabar);
+  border-color: var(--cinnabar);
+  color: var(--paper);
+}
+
+/* 硬阴影 → 细金线 + 宣纸柔影 */
+.poster-card,
+.film-card,
+.sticker,
+.spin-badge,
+.service-card,
+.project__media,
+.contact-form {
+  border: 1px solid var(--gold-line);
+}
+
+.poster-card,
+.film-card,
+.sticker,
+.spin-badge,
+.contact-form {
+  box-shadow: var(--soft-shadow);
+}
+
+.service-card {
+  border-radius: 16px;
+  box-shadow: var(--soft-shadow);
+}
+
+.project__media {
+  border-radius: 12px;
+}
+
+@media (max-width: 640px) {
+  .contact-form {
+    box-shadow: var(--soft-shadow);
+  }
+}
+
+/* 高亮标记：金箔笔触而非荧光贴纸 */
+.hl-mark {
+  letter-spacing: 0.01em;
+  box-shadow: 0 0.05em 0.14em rgba(185, 138, 69, 0.2);
+}
+
+@keyframes markBreathe {
+  0%, 100% { box-shadow: 0 0.05em 0.14em rgba(185, 138, 69, 0.18); }
+  50% { box-shadow: 0 0.08em 0.22em rgba(185, 138, 69, 0.32); }
+}
+
+/* 分类标签：细线收边 */
+.project__cat,
+.project__year,
+.project__film {
+  border: 1px solid rgba(33, 28, 22, 0.14);
+}
+
+/* 悬浮咨询卡：金赭顶栏、朱砂印点 */
+.inquiry-widget__panel {
+  border-color: var(--gold);
+  box-shadow: var(--soft-shadow);
+}
+
+.inquiry-widget.is-scrolled .inquiry-widget__panel {
+  box-shadow: 0 24px 58px rgba(33, 28, 22, 0.2);
+}
+
+.inquiry-widget__head {
+  background: linear-gradient(105deg, var(--gold-soft) 0%, var(--acid) 62%, var(--paper-2) 100%);
+  border-bottom-color: var(--gold-line);
+}
+
+.inquiry-widget__eyebrow {
+  color: var(--ink-soft);
+  opacity: 0.82;
+}
+
+.inquiry-widget__close {
+  border-color: var(--gold);
+}
+
+.inquiry-widget__fab {
+  border-color: var(--gold);
+  box-shadow: 0 10px 26px rgba(33, 28, 22, 0.22);
+}
+
+.inquiry-widget__fab:hover {
+  background: var(--flame-deep);
+  color: var(--paper);
+}
+
+.inquiry-widget__fab-dot {
+  background: var(--cinnabar);
+}
+
+@keyframes inquiry-pulse {
+  0% { box-shadow: 0 0 0 0 rgba(168, 58, 43, 0.6); }
+  70% { box-shadow: 0 0 0 8px rgba(168, 58, 43, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(168, 58, 43, 0); }
+}
+
+/* 卷云线描纹与朱砂印 */
+.ink-ornament {
+  position: absolute;
+  z-index: 0;
+  width: min(46vw, 620px);
+  height: min(40vw, 520px);
+  pointer-events: none;
+  opacity: 0.42;
+  background-repeat: no-repeat;
+  background-size: contain;
+  background-position: center;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 620 520' fill='none' stroke='%23B98A45' stroke-width='1.5' stroke-linecap='round'%3E%3Cpath d='M40 300 C 90 260, 150 268, 178 310 C 200 342, 176 380, 140 372 C 112 366, 108 332, 136 320 C 158 311, 174 330, 164 346'/%3E%3Cpath d='M170 230 C 230 180, 320 186, 352 240 C 378 284, 344 330, 302 316 C 270 306, 268 268, 296 258 C 318 250, 334 268, 324 286'/%3E%3Cpath d='M330 380 C 390 340, 470 348, 500 392 C 524 426, 498 466, 462 456 C 436 448, 432 414, 458 404'/%3E%3Cpath d='M420 130 C 470 96, 540 104, 566 146 C 586 176, 566 210, 536 204'/%3E%3Cpath d='M70 130 C 120 96, 180 104, 204 142'/%3E%3Cpath d='M250 420 C 290 448, 330 446, 356 424'/%3E%3C/svg%3E");
+}
+
+.ink-ornament--hero {
+  top: 8%;
+  right: -4%;
+  transform: rotate(-4deg);
+}
+
+.hero__seal {
+  position: absolute;
+  top: 142px;
+  right: var(--gutter);
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border: 2px solid var(--cinnabar);
+  border-radius: 5px;
+  background: rgba(168, 58, 43, 0.06);
+  color: var(--cinnabar);
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: 0.06em;
+  text-align: center;
+  transform: rotate(-7deg);
+  pointer-events: none;
+}
+
+@media (max-width: 980px) {
+  .hero__seal {
+    display: none;
+  }
+  .ink-ornament--hero {
+    opacity: 0.25;
+  }
+}
+
+/* 宣纸纤维更细腻 */
+body::after {
+  opacity: 0.075;
+}
+
+/* 赭红纸面上的金线白描字 */
+@supports (-webkit-text-stroke: 1px #000) {
+  .contact__outline {
+    -webkit-text-stroke-color: var(--gold-soft);
+  }
+}
+
+.contact__copy:hover .contact__outline {
+  -webkit-text-stroke-color: var(--paper);
+}
+
+.contact__cta {
+  border-top-color: var(--gold-line);
 }
