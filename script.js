@@ -45,6 +45,22 @@
     document.body.style.removeProperty('--sbw');
   }
 
+  // 展开 / 收起右下角悬浮咨询卡。收起时让整个浮层（除胶囊按钮外）不拦截点击，
+  // 避免挡住首屏海报与 Showreel 卡片。
+  function setInquiryPanel(open) {
+    const widget = document.getElementById('inquiry-widget');
+    if (!widget) return;
+    widget.dataset.state = open ? 'open' : 'collapsed';
+    widget.style.pointerEvents = open ? '' : 'none';
+    const fab = widget.querySelector('[data-inquiry-open]');
+    if (fab) {
+      fab.setAttribute('aria-expanded', open ? 'true' : 'false');
+      fab.style.pointerEvents = open ? '' : 'auto';
+    }
+    const panel = document.getElementById('inquiry-panel');
+    if (open && panel) panel.scrollTop = 0;
+  }
+
   /* ------------------------------------------------------------------
      Header state & active nav link
      ------------------------------------------------------------------ */
@@ -1316,12 +1332,7 @@
     if (!project) return false;
     const { smooth = true } = options;
 
-    const widget = document.getElementById('inquiry-widget');
-    if (widget) {
-      widget.dataset.state = 'open';
-      const widgetFab = widget.querySelector('[data-inquiry-open]');
-      if (widgetFab) widgetFab.setAttribute('aria-expanded', 'true');
-    }
+    setInquiryPanel(true);
 
     const referenceInput = $('#cf-reference');
     if (referenceInput) referenceInput.value = `《${project.title} · ${project.sub}》（案例编号 ${formatIndex(project.index)}）`;
@@ -1538,13 +1549,12 @@
     const inquiryPanel = $('#inquiry-panel', inquiryWidget);
 
     function setInquiryOpen(open) {
-      inquiryWidget.dataset.state = open ? 'open' : 'collapsed';
-      if (inquiryFab) inquiryFab.setAttribute('aria-expanded', open ? 'true' : 'false');
-      if (open && inquiryPanel) inquiryPanel.scrollTop = 0;
+      setInquiryPanel(open);
     }
 
-    // Keep the compact fab on small screens so it never blocks the first view.
-    setInquiryOpen(!window.matchMedia('(max-width: 640px)').matches);
+    // Default collapsed so the floating card never blocks the hero poster / Showreel card.
+    // Any「聊个项目」/「填写需求单」/「咨询类似项目」入口都会把它展开。
+    setInquiryOpen(false);
 
     $$('[data-inquiry-open]').forEach((trigger) => {
       trigger.addEventListener('click', () => {
@@ -1900,12 +1910,7 @@
     if (message && !message.value.trim()) {
       message.value = `想了解「${packageName}」，请把交付清单、周期与报价发我。`;
     }
-    const widget = document.getElementById('inquiry-widget');
-    if (widget) {
-      widget.dataset.state = 'open';
-      const fab = widget.querySelector('[data-inquiry-open]');
-      if (fab) fab.setAttribute('aria-expanded', 'true');
-    }
+    setInquiryPanel(true);
     showToast('已选好套餐，填好称呼和联系方式即可提交');
   })();
 
@@ -1924,12 +1929,7 @@
         if (err) err.textContent = '';
       }
 
-      const widget = document.getElementById('inquiry-widget');
-      if (widget) {
-        widget.dataset.state = 'open';
-        const fab = widget.querySelector('[data-inquiry-open]');
-        if (fab) fab.setAttribute('aria-expanded', 'true');
-      }
+      setInquiryPanel(true);
 
       const message = $('#cf-message');
       if (message && !message.value.trim()) {
