@@ -1,5 +1,5 @@
 /*!
- * 白泽视觉 BAIZE VISUAL — 客户买家秀 · 页面交互
+ * 白泽视觉 BAIZE VISUAL — 客户评价 · 页面交互
  * 依赖 account.js（window.BaizeAccount，手机号本地验证码账号）与 community-store.js。
  * 仅支持登录用户上传合作成品（图片或短视频）并写评价，不含发帖 / 评论功能。
  * 所有用户内容均经转义后渲染，避免脚本注入。
@@ -106,7 +106,7 @@
     updateCounts();
   }
 
-  /* ---------------- 买家秀渲染 ---------------- */
+  /* ---------------- 评价渲染 ---------------- */
   function revokeReviewVideoUrls() {
     (state.videoUrls || []).forEach(function (u) { try { URL.revokeObjectURL(u); } catch (e) {} });
     state.videoUrls = [];
@@ -124,7 +124,7 @@
     var images = Array.isArray(r.images) ? r.images : [];
     if (!images.length) return '';
     return '<div class="cm-review__media' + (images.length > 1 ? ' is-multi' : '') + '">' + images.map(function (src, i) {
-      return '<button type="button" class="cm-photo" data-photo="' + esc(src) + '" aria-label="查看第 ' + (i + 1) + ' 张买家秀图片"><img src="' + esc(src) + '" alt="' + esc(r.shopName) + ' 的买家秀成品图 ' + (i + 1) + '" loading="lazy"></button>';
+      return '<button type="button" class="cm-photo" data-photo="' + esc(src) + '" aria-label="查看第 ' + (i + 1) + ' 张评价图片"><img src="' + esc(src) + '" alt="' + esc(r.shopName) + ' 的客户成品图 ' + (i + 1) + '" loading="lazy"></button>';
     }).join('') + '</div>';
   }
 
@@ -134,7 +134,7 @@
     revokeReviewVideoUrls();
     var list = state.reviews || [];
     if (!list.length) {
-      wrap.innerHTML = '<div class="cm-empty"><strong>还没有买家秀。</strong><p>第一条真实买家秀虚位以待——用手机号登录后，上传你收到的菜单、包装、海报、门店物料或成片（图片 / 短视频均可），写下真实体验。</p></div>';
+      wrap.innerHTML = '<div class="cm-empty"><strong>还没有评价。</strong><p>第一条真实评价虚位以待——用手机号登录后，上传你收到的菜单、包装、海报、门店物料或成片（图片 / 短视频均可），写下真实体验。</p></div>';
       return;
     }
     wrap.innerHTML = list.map(function (r) {
@@ -167,7 +167,7 @@
     } catch (e) {
       var wrap = $('#review-list');
       if (wrap) {
-        wrap.innerHTML = '<div class="cm-empty"><strong>读取本地买家秀失败。</strong><p>' + esc(e.message || '请刷新重试') + '</p></div>';
+        wrap.innerHTML = '<div class="cm-empty"><strong>读取本地评价失败。</strong><p>' + esc(e.message || '请刷新重试') + '</p></div>';
       }
     }
   }
@@ -189,7 +189,7 @@
     var wrap = $('#review-previews');
     if (!wrap) return;
     var html = state.reviewImages.map(function (src, i) {
-      return '<div class="cm-preview"><img src="' + esc(src) + '" alt="待发布买家秀成品图 ' + (i + 1) + '">' +
+      return '<div class="cm-preview"><img src="' + esc(src) + '" alt="待发布评价成品图 ' + (i + 1) + '">' +
         '<button type="button" class="cm-preview__remove" data-remove-review-image="' + i + '" aria-label="移除第 ' + (i + 1) + ' 张图片">×</button></div>';
     }).join('');
     if (state.reviewVideo && state.previewVideoUrl) {
@@ -323,7 +323,7 @@
       }
       var delReview = target.closest('[data-delete-review]');
       if (delReview) {
-        if (!window.confirm('确定删除这条买家秀吗？删除后无法恢复。')) return;
+        if (!window.confirm('确定删除这条评价吗？删除后无法恢复。')) return;
         store.deleteReview(delReview.dataset.deleteReview).then(function () {
           toast('已删除');
           return loadData();
@@ -361,7 +361,7 @@
         var msg = $('#review-msg');
         setMsg(msg, '');
         if (!state.user) {
-          setMsg(msg, '请先登录后再上传买家秀', 'error');
+          setMsg(msg, '请先登录后再发布评价', 'error');
           openAuth('login');
           return;
         }
@@ -381,8 +381,8 @@
           renderReviewPreviews();
           setRating(5);
           await loadData();
-          setMsg(msg, '买家秀已发布，目前仅保存在当前浏览器。想公开收录可把图文 / 视频发到 1466623341@qq.com 或微信 BaiZeVisualStudio。', 'success');
-          toast('买家秀已发布到本机');
+          setMsg(msg, '评价已发布，目前仅保存在当前浏览器。想公开收录可把图文 / 视频发到 1466623341@qq.com 或微信 BaiZeVisualStudio。', 'success');
+          toast('评价已发布到本机');
         } catch (err) {
           setMsg(msg, err.message || '发布失败，请重试', 'error');
         } finally {
@@ -411,7 +411,7 @@
   async function init() {
     if (!store) {
       var wrap = $('#review-list');
-      if (wrap) wrap.innerHTML = '<div class="cm-empty"><strong>买家秀模块加载失败。</strong><p>请刷新页面重试；如果仍无法使用，请通过邮箱 1466623341@qq.com 联系主理人。</p></div>';
+      if (wrap) wrap.innerHTML = '<div class="cm-empty"><strong>评价模块加载失败。</strong><p>请刷新页面重试；如果仍无法使用，请通过邮箱 1466623341@qq.com 联系主理人。</p></div>';
       return;
     }
     bindEvents();

@@ -1,6 +1,6 @@
 /*!
- * 白泽视觉 — 首页买家秀预览
- * 读取当前浏览器本地存储里的买家秀（最多 3 条），支持图片或短视频；没有则保留空状态。
+ * 白泽视觉 — 首页评价预览
+ * 读取当前浏览器本地存储里的评价（最多 3 条），支持图片或短视频；没有则保留空状态。
  */
 (function () {
   'use strict';
@@ -36,7 +36,7 @@
     }
     var images = Array.isArray(r.images) ? r.images : [];
     if (images.length) {
-      return '<div class="buyer-card__media"><img src="' + esc(images[0]) + '" alt="' + esc(r.shopName) + ' 的买家秀成品图" loading="lazy" width="720" height="540">' +
+      return '<div class="buyer-card__media"><img src="' + esc(images[0]) + '" alt="' + esc(r.shopName) + ' 的客户成品图" loading="lazy" width="720" height="540">' +
         (images.length > 1 ? '<span class="buyer-card__count">共 ' + images.length + ' 张</span>' : '') + '</div>';
     }
     return '<div class="buyer-card__media buyer-card__media--text" aria-hidden="true"><span>' + esc(r.shopName) + '</span></div>';

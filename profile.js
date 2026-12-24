@@ -1,6 +1,6 @@
 /*!
  * 白泽视觉 BAIZE VISUAL — 个人主页交互（本地体验模式）
- * 依赖 account.js（window.BaizeAccount）与 community-store.js（可选，用于统计买家秀数量）。
+ * 依赖 account.js（window.BaizeAccount）与 community-store.js（可选，用于统计评价数量）。
  */
 (function () {
   'use strict';
@@ -104,10 +104,10 @@
       if (!store || typeof store.listReviews !== 'function') return;
       var list = await store.listReviews();
       var mine = (list || []).filter(function (r) { return r.userId === user.id; }).length;
-      countEl.textContent = '已发布 ' + mine + ' 条买家秀';
+      countEl.textContent = '已发布 ' + mine + ' 条评价';
       if (linkEl) linkEl.href = 'community.html#buyer-show';
     } catch (e) {
-      countEl.textContent = '已发布 0 条买家秀';
+      countEl.textContent = '已发布 0 条评价';
     }
   }
 

@@ -1,7 +1,7 @@
 /*!
- * 白泽视觉 BAIZE VISUAL — 客户买家秀 · 本地存储适配层
+ * 白泽视觉 BAIZE VISUAL — 客户评价 · 本地存储适配层
  * ---------------------------------------------------------------------------
- * 当前站点未接入云端，买家秀仅保存在当前浏览器 IndexedDB，不会上传服务器，其他访客不可见。
+ * 当前站点未接入云端，评价仅保存在当前浏览器 IndexedDB，不会上传服务器，其他访客不可见。
  * 登录账号统一使用 account.js 提供的手机号本地账号（window.BaizeAccount）。
  * 后续接入云端服务时，只需替换本文件内部实现为云端 SDK，上层调用方式保持不变。
  */
@@ -18,7 +18,7 @@
     if (dbPromise) return dbPromise;
     dbPromise = new Promise(function (resolve, reject) {
       if (!('indexedDB' in global)) {
-        reject(new Error('当前浏览器不支持本地存储，无法使用买家秀'));
+        reject(new Error('当前浏览器不支持本地存储，无法使用评价'));
         return;
       }
       var req;
@@ -95,7 +95,7 @@
     return account.getCurrentUser();
   }
 
-  /* ---------------- 买家秀 ---------------- */
+  /* ---------------- 评价 ---------------- */
   async function listReviews() {
     var all = await withStore('reviews', 'readonly', function (store) { return store.getAll(); });
     return (all || []).sort(function (a, b) { return (b.createdAt || 0) - (a.createdAt || 0); });
@@ -119,7 +119,7 @@
 
   async function addReview(payload) {
     var me = await getCurrentUser();
-    if (!me) throw new Error('请先登录后再上传买家秀');
+    if (!me) throw new Error('请先登录后再发布评价');
     var shop = String(payload.shopName || '').trim();
     var content = String(payload.content || '').trim();
     var rating = Math.max(1, Math.min(5, parseInt(payload.rating, 10) || 5));
@@ -153,8 +153,8 @@
     var me = await getCurrentUser();
     if (!me) throw new Error('请先登录');
     var existing = await withStore('reviews', 'readonly', function (store) { return store.get(id); });
-    if (!existing) throw new Error('这条买家秀不存在或已被删除');
-    if (existing.userId !== me.id) throw new Error('只能删除自己上传的买家秀');
+    if (!existing) throw new Error('这条评价不存在或已被删除');
+    if (existing.userId !== me.id) throw new Error('只能删除自己上传的评价');
     await withStore('reviews', 'readwrite', function (store) { return store.delete(id); });
     return true;
   }
