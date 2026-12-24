@@ -24,10 +24,10 @@
   <!-- 百度搜索资源平台站点验证：取得验证串后，在此行下方加入 <meta name="baidu-site-verification" content="你的验证串"> -->
   <link rel="icon" type="image/png" href="assets/favicon.png">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-  <link rel="stylesheet" href="styles.css?v=20261224c">
-  <link rel="stylesheet" href="seo-pages.css?v=20261224c">
+  <link rel="stylesheet" href="styles.css?v=20261224d">
+  <link rel="stylesheet" href="seo-pages.css?v=20261224d">
   <script>document.documentElement.classList.add('js');</script>
-  <script src="script.js?v=20261224c" defer></script>
+  <script src="script.js?v=20261224d" defer></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -268,7 +268,7 @@
         <img class="brand__mark" src="assets/logo/baize-symbol.png" alt="" width="202" height="236">
         <span class="brand__text">
           <strong>白泽视觉</strong>
-          <span>BAIZE VISUAL®</span>
+          <span>BAIZE VISUAL</span>
         </span>
       </a>
 
@@ -297,7 +297,7 @@
           <img class="brand__mark" src="assets/logo/baize-symbol.png" alt="" width="202" height="236">
           <span class="brand__text">
             <strong>白泽视觉</strong>
-            <span>BAIZE VISUAL®</span>
+            <span>BAIZE VISUAL</span>
           </span>
         </a>
         <button class="menu-close" type="button" id="menu-close" aria-label="关闭导航菜单">
@@ -350,12 +350,16 @@
 
         <div class="hero__art" aria-label="精选案例视觉预览" data-tilt="7">
           <div class="hero__orbit" aria-hidden="true"></div>
-          <button class="poster-card" type="button" data-project="festival-poster" data-cursor="查看" aria-label="查看案例：浮光艺术节 主视觉与海报系统">
-            <img src="assets/images/festival-poster.webp" alt="浮光艺术节主视觉与海报设计：暖橙与紫色几何字体排版海报" width="1200" height="1644" fetchpriority="high">
+          <button class="poster-card" type="button" data-project="festival-poster" data-cursor="查看" aria-label="查看案例：浮光艺术节 主视觉与海报系统（01 / GRAPHIC）">
+            <picture>
+              <source media="(max-width: 600px)" srcset="assets/images/festival-poster-sm.webp">
+              <source media="(max-width: 1100px)" srcset="assets/images/festival-poster-md.webp">
+              <img src="assets/images/festival-poster-opt.webp" alt="浮光艺术节主视觉与海报设计：暖橙与紫色几何字体排版海报" width="1200" height="1644" fetchpriority="high" decoding="async">
+            </picture>
             <span class="poster-card__tag">01 / GRAPHIC</span>
           </button>
 
-          <button class="film-card" type="button" data-reel-open data-cursor="播放" aria-label="播放 Showreel 概念短片，约 39 秒">
+          <button class="film-card" type="button" data-reel-open data-cursor="播放" aria-label="播放 Showreel 概念短片 39 秒 · 白泽视觉 2026">
             <span class="film-card__top">
               <span class="film-card__rec"><i aria-hidden="true"></i> REC</span>
               <span>00:00:39</span>
@@ -401,7 +405,7 @@
     </section>
 
     <!-- ============ Marquee ============ -->
-    <div class="marquee" aria-label="服务范围：餐饮品牌、包装设计、菜单版式、海报主视觉、商业广告片、美食 TVC、AI 漫剧、短视频">
+    <div class="marquee" role="region" aria-label="服务范围：餐饮品牌、包装设计、菜单版式、海报主视觉、商业广告片、美食 TVC、AI 漫剧、短视频">
       <div class="marquee__track marquee__track--main" aria-hidden="true">
         <div class="marquee__group">
           <span>餐饮品牌</span><i>✦</i><span>包装设计</span><i>✦</i><span>菜单版式</span><i>✦</i><span>海报主视觉</span><i>✦</i><span>商业广告片</span><i>✦</i><span>美食 TVC</span><i>✦</i><span>AI 漫剧</span><i>✦</i><span>短视频</span><i>✦</i>
@@ -589,7 +593,7 @@
                 <li>开业海报 1 张 + 社媒模板 3 张</li>
               </ul>
               <p class="package__extra"><strong>不含</strong>门店空间设计、菜品摄影、印刷制作费、额外延展物料。<br><strong>可加</strong>菜品拍摄、门店导视、菜单增补、包装打样。</p>
-              <button class="btn-card package__cta" type="button" data-package="新店视觉启动包（品牌 / 包装 / 菜单）" data-magnetic>咨询这个套餐 <span aria-hidden="true">↗</span></button>
+              <button class="btn-card package__cta" type="button" data-package="新店视觉启动包（品牌 / 包装 / 菜单）" data-package-id="new-store" data-type="新店视觉启动包（品牌 / 包装 / 菜单）" data-magnetic>咨询这个套餐 <span aria-hidden="true">↗</span></button>
             </article>
 
             <article class="package package--mid reveal" style="--delay: 90ms">
@@ -611,7 +615,7 @@
                 <li>封面、投放文案与首屏 3 秒钩子建议</li>
               </ul>
               <p class="package__extra"><strong>不含</strong>实拍级 TVC 的演员 / 场地费、达人投放与媒介预算、产品包装重做。<br><strong>可加</strong>追加 15 秒切片 ×2、实拍升级、包装 / 菜单联动、AI 漫剧单集。</p>
-              <button class="btn-card package__cta" type="button" data-package="新品上市传播包（主视觉 / 社媒 / 15 秒视频）" data-magnetic>咨询这个套餐 <span aria-hidden="true">↗</span></button>
+              <button class="btn-card package__cta" type="button" data-package="新品上市传播包（主视觉 / 社媒 / 15 秒视频）" data-package-id="launch-combo" data-type="新品上市传播包（主视觉 / 社媒 / 15 秒视频）" data-magnetic>咨询这个套餐 <span aria-hidden="true">↗</span></button>
             </article>
 
             <article class="package reveal" style="--delay: 180ms">
@@ -632,7 +636,10 @@
                 <li>TVC 成片：15 / 30 秒主片 + 2 条竖版切片，含调色、配乐与字幕</li>
               </ul>
               <p class="package__extra"><strong>不含</strong>媒介投放费、超出 1 天的拍摄及演员 / 场地加项、三维动画与特效。<br><strong>可加</strong>追加拍摄日、竖版切片 ×3、AI 漫剧单集、包装 / 菜单联动。</p>
-              <button class="btn-card package__cta" type="button" data-package="品牌焕新（诊断 + 识别升级）" data-magnetic>咨询焕新 / TVC <span aria-hidden="true">↗</span></button>
+              <div class="package__actions">
+                <button class="btn-card package__cta" type="button" data-package="品牌焕新（诊断 + 识别升级）" data-package-id="brand-refresh" data-type="品牌焕新（诊断 + 识别升级）" data-magnetic>咨询品牌焕新 <span aria-hidden="true">↗</span></button>
+                <button class="btn-card package__cta package__cta--alt" type="button" data-package="单条美食 TVC / 广告片" data-package-id="food-tvc" data-type="单条美食 TVC / 广告片" data-magnetic>咨询美食 TVC <span aria-hidden="true">↗</span></button>
+              </div>
             </article>
           </div>
           <p class="packages__foot">以上均为参考起价，不含超出约定工作范围的加项；正式报价单会写明交付清单、排期、修改轮次与付款节点。</p>
@@ -811,7 +818,7 @@
           <!-- 09 -->
           <article class="project reveal" data-category="graphic" data-featured="false" data-project-id="festival-poster">
             <div class="project__media">
-              <img src="assets/images/festival-poster.webp" alt="浮光艺术节主视觉海报：橙色太阳、钴蓝圆弧与几何图形" width="1600" height="1168" loading="lazy" decoding="async">
+              <img src="assets/images/festival-poster-opt.webp" alt="浮光艺术节主视觉海报：橙色太阳、钴蓝圆弧与几何图形" width="1200" height="1644" loading="lazy" decoding="async">
               <span class="project__cat project__cat--graphic">平面设计</span>
               <span class="project__year">2026</span>
               
@@ -1205,9 +1212,9 @@
         <div class="contact__cta reveal" style="--delay: 120ms">
           <p class="contact__cta-label">WECHAT / 微信咨询 · 扫码或复制</p>
           <div class="qr-card">
-            <img class="qr-card__img" src="assets/contact/wechat-qr.png" alt="白泽视觉微信二维码：扫码识别微信号 BaiZeVisualStudio" width="480" height="480" loading="lazy">
+            <img class="qr-card__img" src="assets/contact/wechat-qr.png" alt="白泽视觉微信号文本二维码：扫码显示 BaiZeVisualStudio，非官方名片码，可复制后在微信搜索添加" width="480" height="480" loading="lazy">
             <div class="qr-card__body">
-              <p class="qr-card__eyebrow">微信扫码识别 ID</p>
+              <p class="qr-card__eyebrow">扫码识别 ID · 复制后搜索添加</p>
               <strong class="qr-card__id">BaiZeVisualStudio</strong>
               <p class="qr-card__hint">微信扫一扫可识别微信号；也可以直接复制，在微信「添加朋友」里搜索。</p>
               <div class="qr-card__actions">
@@ -1231,7 +1238,7 @@
             <img class="brand__mark" src="assets/logo/baize-symbol.png" alt="" width="202" height="236">
             <span class="brand__text">
               <strong>白泽视觉</strong>
-              <span>BAIZE VISUAL®</span>
+              <span>BAIZE VISUAL</span>
             </span>
           </a>
           <p>平面设计 × 视频制作。<br>一个团队，两种语言，把品牌想法做成能被看见、也被记住的作品。</p>
@@ -1260,7 +1267,7 @@
       </div>
 
       <div class="footer__giant" aria-hidden="true" data-parallax-x="-0.05">
-        <span>BAIZE</span><span class="outline">VISUAL</span><span class="reg">®</span>
+        <span>BAIZE</span><span class="outline">VISUAL</span>
       </div>
 
       <div class="footer__bottom">
@@ -1402,6 +1409,7 @@
 
       <form class="contact-form inquiry-form" id="contact-form" novalidate>
         <input type="hidden" name="reference" id="cf-reference" value="">
+        <input type="hidden" name="package_id" id="cf-package-id" value="">
         <input class="hp-field" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
         <p class="inquiry-form__hint">带 <span class="req">*</span> 为必填 · 提交后会立即显示咨询编号</p>
         <div class="form-grid">
@@ -1466,12 +1474,16 @@
         </div>
 
         <button class="btn btn--ink btn--submit" type="submit">提交需求 <span aria-hidden="true">↗</span></button>
-        <p class="form-note">提交后会显示咨询编号，我们会在 <strong>1–2 个工作日内</strong>通过你留下的联系方式回复；信息仅用于本次项目沟通。</p>
+        <p class="form-note">提交后会显示咨询编号，我们会在 <strong>1–2 个工作日内</strong>通过你留下的联系方式回复。</p>
+        <details class="form-privacy">
+          <summary>隐私说明</summary>
+          <p>我们收集你填写的称呼、联系方式、项目类型、预算与需求说明，仅用于项目沟通与报价，不用于营销或出售；信息经第三方表单服务 Web3Forms 转发至主理人邮箱，用于接收咨询通知。除履约必需外不向其他方提供。如需查看、更正或删除已提交的信息，请发邮件至 <a href="mailto:1466623341@qq.com">1466623341@qq.com</a>。提交即表示你已阅读并同意上述用途。</p>
+        </details>
         <div class="form-status" id="form-status" role="status" aria-live="polite" hidden></div>
       </form>
 
       <div class="inquiry-widget__contact">
-        <img src="assets/contact/wechat-qr.png" alt="白泽视觉微信二维码：扫码识别微信号 BaiZeVisualStudio" width="480" height="480" loading="lazy">
+        <img src="assets/contact/wechat-qr.png" alt="白泽视觉微信号文本二维码：扫码显示 BaiZeVisualStudio，非官方名片码，可复制后在微信搜索添加" width="480" height="480" loading="lazy">
         <div>
           <span>加微信直接聊</span>
           <strong>BaiZeVisualStudio</strong>

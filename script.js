@@ -1147,15 +1147,18 @@
       modalVideo.pause();
       if (project.video) {
         modalVideoWrap.hidden = false;
+        modalVideo.muted = true;
+        modalVideo.dataset.autoplay = '1';
         modalVideo.poster = project.videoPoster || '';
         modalVideo.src = project.video;
         modalVideo.load();
         const videoNote = $('#modal-video-note');
         if (videoNote) {
-          videoNote.textContent = `15 秒概念片段 · ${project.badge} · 非商业客户成片；完整提案版约 ${project.sub.match(/\d{2}'\d{2}"/)?.[0] || '30 秒'}，支持 9:16 竖版切片。`;
+          videoNote.textContent = `已静音自动播放 · 点右下角喇叭开声音｜15 秒概念片段 · ${project.badge} · 非商业客户成片；完整提案版约 ${project.sub.match(/\d{2}'\d{2}"/)?.[0] || '30 秒'}，支持 9:16 竖版切片。`;
         }
       } else {
         modalVideoWrap.hidden = true;
+        delete modalVideo.dataset.autoplay;
         modalVideo.removeAttribute('src');
         modalVideo.removeAttribute('poster');
         modalVideo.load();
@@ -1308,6 +1311,12 @@
     } else {
       animateModalContent();
     }
+    const autoVideo = $('#modal-video');
+    if (autoVideo && autoVideo.dataset.autoplay === '1') {
+      autoVideo.muted = true;
+      const playPromise = autoVideo.play();
+      if (playPromise && playPromise.catch) playPromise.catch(() => {});
+    }
   }
 
   function closeProjectModal() {
@@ -1325,6 +1334,69 @@
     const index = order.indexOf(currentProjectId);
     const nextIndex = index === -1 ? 0 : (index + direction + order.length) % order.length;
     openProject(order[nextIndex]);
+  }
+
+  /* 套餐索引：用固定 ID 保存选择，避免仅靠项目类型文本误判 */
+  const PACKAGE_INDEX = {
+    'new-store': { type: '新店视觉启动包（品牌 / 包装 / 菜单）', label: '新店视觉启动包' },
+    'launch-combo': { type: '新品上市传播包（主视觉 / 社媒 / 15 秒视频）', label: '新品上市传播包' },
+    'brand-refresh': { type: '品牌焕新（诊断 + 识别升级）', label: '品牌焕新' },
+    'food-tvc': { type: '单条美食 TVC / 广告片', label: '单条美食 TVC / 广告片' },
+    'short-video': { type: '视频制作 / 商业广告片', label: '15 秒竖版短视频' },
+    'brand-film': { type: '视频制作 / 商业广告片', label: '品牌传播片 / 多平台成片包' },
+    'ai-pilot': { type: 'AI 漫剧 / 剧情短片', label: 'AI 漫剧单集样片' },
+    'ai-trial': { type: 'AI 漫剧 / 剧情短片', label: 'AI 漫剧试播集（2–3 集）' },
+    'ai-series': { type: 'AI 漫剧 / 剧情短片', label: 'AI 漫剧整季 / 连载定制' },
+    '品牌焕新 / 单条美食 TVC': { type: '品牌焕新（诊断 + 识别升级）', label: '品牌焕新 / 单条美食 TVC' }
+  };
+
+  function findPackage(id, name) {
+    if (id && PACKAGE_INDEX[id]) return { id, ...PACKAGE_INDEX[id] };
+    if (name && PACKAGE_INDEX[name]) return { id: '', ...PACKAGE_INDEX[name] };
+    if (name) {
+      const found = Object.keys(PACKAGE_INDEX).find((key) => PACKAGE_INDEX[key].label === name);
+      if (found) return { id: found, ...PACKAGE_INDEX[found] };
+    }
+    return null;
+  }
+
+  function applyPackageSelection({ id = '', name = '', type = '', label = '' }) {
+    const known = findPackage(id, name);
+    const resolved = known || { id, type, label: label || name || type };
+    const pkgId = $('#cf-package-id');
+    if (pkgId) pkgId.value = resolved.id || '';
+
+    const typeSelect = $('#cf-type');
+    const wantedType = resolved.type || type;
+    if (typeSelect && wantedType) {
+      Array.from(typeSelect.options).forEach((opt) => {
+        if (opt.value === wantedType) typeSelect.value = wantedType;
+      });
+      const wrap = typeSelect.closest('.field');
+      if (wrap) wrap.classList.remove('has-error');
+      const err = $('#err-type');
+      if (err) err.textContent = '';
+    }
+
+    const message = $('#cf-message');
+    if (message) {
+      const labelText = resolved.label || label || name || type;
+      if (message.dataset.userEdited !== '1') {
+        message.value = `想了解「${labelText}」，请把交付清单、周期与报价发我。`;
+      }
+      const wrap = message.closest('.field');
+      if (wrap) wrap.classList.remove('has-error');
+      const err = $('#err-message');
+      if (err) err.textContent = '';
+    }
+    return resolved;
+  }
+
+  const initialMessage = $('#cf-message');
+  if (initialMessage) {
+    initialMessage.addEventListener('input', () => {
+      initialMessage.dataset.userEdited = '1';
+    });
   }
 
   function prefillInquiryFromCase(id, options = {}) {
@@ -1351,7 +1423,7 @@
     }
 
     const message = $('#cf-message');
-    if (message) {
+    if (message && message.dataset.userEdited !== '1') {
       const reference = `参考案例：《${project.title} · ${project.sub}》，想了解类似项目的方案、周期与报价。`;
       const existing = message.value.trim();
       if (!existing) {
@@ -1364,6 +1436,8 @@
       const err = $('#err-message');
       if (err) err.textContent = '';
     }
+    const pkgId = $('#cf-package-id');
+    if (pkgId) pkgId.value = '';
 
     const contactSection = document.getElementById('contact');
     if (contactSection && smooth) {
@@ -1664,6 +1738,7 @@
         launch: String(formData.get('launch') || '').trim(),
         budget: String(formData.get('budget') || '先聊再定').trim(),
         reference: String(formData.get('reference') || '').trim(),
+        packageId: String(formData.get('package_id') || '').trim(),
         message: String(formData.get('message') || '').trim(),
         honey: String(formData.get('_honey') || '').trim(),
         page: window.location.href
@@ -1776,6 +1851,7 @@
         launch: lead.launch,
         budget: lead.budget,
         reference: lead.reference || '未指定',
+        package_id: lead.packageId || '未指定',
         message: lead.message,
         page: lead.page,
         lead_id: ticket,
@@ -1838,6 +1914,20 @@
         return;
       }
 
+      // 轻量频率限制：减少误触与批量刷单，保护表单免费额度
+      const COOLDOWN_MS = 20000;
+      const lastSubmitKey = 'bz_last_submit_at';
+      try {
+        const last = Number(window.localStorage.getItem(lastSubmitKey) || 0);
+        if (last && Date.now() - last < COOLDOWN_MS) {
+          showStatus('warn', '提交太频繁，请稍后再试', '刚才已经收到一条需求，请等 20 秒后再提交；着急可直接复制微信联系。');
+          return;
+        }
+        window.localStorage.setItem(lastSubmitKey, String(Date.now()));
+      } catch (error) {
+        // localStorage unavailable: continue without throttling.
+      }
+
       const ticket = makeTicket();
       if (submitBtn) {
         submitBtn.disabled = true;
@@ -1850,6 +1940,8 @@
         contactForm.reset();
         const referenceInput = $('#cf-reference');
         if (referenceInput) referenceInput.value = '';
+        const messageInput = $('#cf-message');
+        if (messageInput) delete messageInput.dataset.userEdited;
         const box = showStatus(
           'success',
           `已收到你的需求 ✓ 咨询编号 ${ticket}`,
@@ -1871,6 +1963,7 @@
         }
         showToast(`需求已提交，咨询编号 ${ticket}`);
       } catch (error) {
+        try { window.localStorage.removeItem(lastSubmitKey); } catch (e) { /* ignore */ }
         showFallback(lead, '表单服务暂时不可用');
       } finally {
         if (submitBtn) {
@@ -1894,22 +1987,7 @@
 
     const packageName = params.get('package');
     if (!packageName) return;
-    const packageMap = {
-      '新店视觉启动包': '新店视觉启动包（品牌 / 包装 / 菜单）',
-      '新品上市传播包': '新品上市传播包（主视觉 / 社媒 / 15 秒视频）',
-      '品牌焕新 / 单条美食 TVC': '品牌焕新（诊断 + 识别升级）'
-    };
-    const wanted = packageMap[packageName] || packageName;
-    const typeSelect = $('#cf-type');
-    if (typeSelect) {
-      Array.from(typeSelect.options).forEach((opt) => {
-        if (opt.value === wanted) typeSelect.value = wanted;
-      });
-    }
-    const message = $('#cf-message');
-    if (message && !message.value.trim()) {
-      message.value = `想了解「${packageName}」，请把交付清单、周期与报价发我。`;
-    }
+    applyPackageSelection({ id: params.get('id') || '', name: packageName });
     setInquiryPanel(true);
     showToast('已选好套餐，填好称呼和联系方式即可提交');
   })();
@@ -1917,24 +1995,13 @@
   /* 套餐卡片：选中套餐 → 打开咨询卡并预选项目类型 */
   $$('[data-package]').forEach((btn) => {
     btn.addEventListener('click', () => {
-      const value = btn.dataset.package || '';
-      const typeSelect = $('#cf-type');
-      if (typeSelect) {
-        Array.from(typeSelect.options).forEach((opt) => {
-          if (opt.value === value) typeSelect.value = value;
-        });
-        const wrap = typeSelect.closest('.field');
-        if (wrap) wrap.classList.remove('has-error');
-        const err = $('#err-type');
-        if (err) err.textContent = '';
-      }
+      applyPackageSelection({
+        id: btn.dataset.packageId || '',
+        name: btn.dataset.package || '',
+        type: btn.dataset.type || ''
+      });
 
       setInquiryPanel(true);
-
-      const message = $('#cf-message');
-      if (message && !message.value.trim()) {
-        message.value = `想了解「${value}」，请把交付清单、周期与报价发我。`;
-      }
 
       const contact = document.getElementById('contact');
       if (contact) {
