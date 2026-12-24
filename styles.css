@@ -1416,10 +1416,35 @@ html.js .reveal.is-visible {
 
 .service-card__desc {
   max-width: 540px;
-  margin-bottom: 22px;
+  margin-bottom: 16px;
   color: var(--card-sub);
   font-size: 15px;
   line-height: 1.88;
+}
+
+.service-card__desc strong {
+  color: inherit;
+  font-weight: 800;
+}
+
+.service-card__stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0 0 20px;
+}
+
+.service-card__stack span {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border: 1.5px solid currentColor;
+  border-radius: 999px;
+  font-size: 10.5px;
+  font-weight: 800;
+  line-height: 1.5;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
 }
 
 .service-list {

@@ -253,7 +253,8 @@ Cloudflare DNS 记录（从 DigitalPlat DNS 导入，权威解析已生效）：
 ### 搜索引擎收录与 SEO 维护
 
 - **站内基础**：全站 26 个可索引页面（首页 + 20 案例档案 + 案例目录 + 3 服务页 + FAQ），每页均有独立 `title`、`description`、`canonical`、Open Graph、`BreadcrumbList` 与业务对应的结构化数据（`AdvertisingAgency` / `FAQPage` / `Service` / `CreativeWork` / `CollectionPage`）；首页 32 张图片均补齐了内容 `alt`；`robots.txt`（显式允许 Baiduspider / Sogou / 360Spider / YisouSpider / Bytespider）、`sitemap.xml`（26 条 URL）与 `llms.txt` 均已上线。
-- **主体与关键词定位**：公司主体统一为「广告传媒公司」（品牌名「白泽视觉 BAIZE VISUAL」，别名「白泽设计」）；精准词「白泽设计 / 白泽视觉」与泛词「找设计 / 找设计公司 / 餐饮品牌设计 / 商业广告视频制作」已自然布局在首页 TDK、首屏、FAQ（共 10 条并同步 FAQPage 结构化数据）、服务页与 `llms.txt` 中。
+- **主体与关键词定位**：公司主体统一为「广告传媒公司」（品牌名「白泽视觉 BAIZE VISUAL」，别名「白泽设计」）；精准词「白泽设计 / 白泽视觉」与泛词「找设计 / 找设计公司 / 餐饮品牌设计 / 商业广告视频制作」已自然布局在首页 TDK、首屏、FAQ（共 12 条并同步 FAQPage 结构化数据）、服务页与 `llms.txt` 中。
+- **卖点与噱头口径（缓存版本 `20261224f`）**：视频线统一以 **Seedance 2.6 影视级 AI 视频模型** 为核心卖点（30 秒一镜到底、最高 4K 10-bit、原生多语言对白与拟音、最多 50 路参考素材、批量可切 Seedance 2.6 Flash），全 AI 制作、无需出镜与实拍；平面线统一为「**超级符号 + 模块化 VI + 货架思维**、货架级包装、会卖货的菜单、Pantone 专色 / 烫金 UV / 击凸工艺」。这些均为方法与工具口径，未虚构奖项、客户或销量；若实际项目使用的模型 / 工艺不同，需同步修改首页服务卡、套餐、FAQ 12、3 个服务页与 `llms.txt`。
 - **内容生成器**：修改 `script.js` 中的 `PROJECTS` / `DETAIL_EXTRAS` 或首页 FAQ 后，在项目根目录运行 `node build-seo-pages.js`，即可自动重建全部案例页、服务页、FAQ 页、`sitemap.xml` 与 `llms.txt`，并同步首页 `FAQPage` 结构化数据；随后把变动文件同步到 `deploy/` 并上传 GitHub。
 - **主动提交（需登录账号）**：
   1. Google Search Console → 添加「网址前缀资源」`https://baizevisual.dpdns.org/` → DNS 记录验证（Cloudflare 添加 TXT）→ 站点地图提交 `sitemap.xml` → 用「网址检查」请求收录首页与服务页
