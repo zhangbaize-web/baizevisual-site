@@ -12,7 +12,7 @@
 ## 套餐与参考起价（按服务类型区分，按范围报价）
 - 平面设计：新店视觉启动包 ¥6,800 起、新品上市传播包 ¥9,800 起、品牌焕新 ¥12,800 起（详见 services/graphic-design.html）
 - 视频制作：15 秒竖版短视频 ¥4,800 起、单条美食 TVC / 广告片 ¥18,800 起、品牌传播片 / 多平台成片包 ¥28,800 起（详见 services/video-production.html）
-- AI 漫剧：单集样片 ¥6,800 起、试播集（2–3 集）¥16,800 起、整季 / 连载定制按集数与规格报价（详见 services/ai-comic.html）
+- AI 漫剧：单集样片 ¥6,800 起、试播集 3 集打包 ¥16,800（单集 ¥6,800，3 集单买 ¥20,400，2 集按单集价 ¥13,600）、整季 / 连载定制按集数与规格报价（详见 services/ai-comic.html）
 
 ## 首页精选 6 个案例
 - 鼎沸火锅 品牌视觉与包装系统（火锅开店 · 品牌全案）：社区街边店要开进商场：门店、外卖与零售底料各说各话，新客只当它是「又一家火锅」。 → 一枚「沸腾」火纹徽章 + 朱红 / 米白 / 炭黑系统，一套语言覆盖菜单、门头、围裙与可带走的底料零售装。｜https://baizevisual.dpdns.org/cases/hotpot-brand.html
@@ -51,12 +51,13 @@
 - 脆响炸鸡 新品概念短视频 · 00'15"（视频制作，自研概念短片 · AI 辅助创作）：https://baizevisual.dpdns.org/cases/fried-chicken-film.html
 - 长安夜市 AI 漫剧 · 写实动画风格（AI 漫剧，自研概念样片 · AI 辅助创作）：https://baizevisual.dpdns.org/cases/ai-anime-2.html
 - 最后一班地铁 AI 漫剧 · 纯真人写实风格（AI 漫剧，自研概念样片 · AI 辅助创作）：https://baizevisual.dpdns.org/cases/ai-live-2.html
+- 注：炙夜烧烤（夜场）与 NOVA 耳机（3D）样片含实拍 / 三维合成，不在全 AI 标准套餐内，同类需求可单独评估。
 
 ## Showreel
 - 39 秒概念混剪（含原创合成配乐，无声可通过画面字幕理解）：https://baizevisual.dpdns.org/assets/video/showreel.mp4
 - 12 条视频与 AI 案例各附 15 秒概念片段，例如：https://baizevisual.dpdns.org/assets/video/cases/hotpot-film.mp4
 
 ## 合作与联系
-流程：聊清楚 → 定方向 → 做出来 → 交到手。提交需求单后立即显示咨询编号，1–2 个工作日内回复；着急可加微信并备注「官网咨询」。
+流程：聊清楚 → 定方向 → 做出来 → 交到手；方向确认后再进入制作。提交需求单后立即显示咨询编号；主创会在 1–2 个工作日内先回方向与范围，再给报价，凭编号加微信可追进度。可签合同、可开票、分阶段付款。着急可加微信并备注「官网咨询」。
 需求单字段：称呼、联系方式、项目类型、期望上线时间、预算范围、简单说明（从案例页进入会自动带上案例名）。
 邮箱 1466623341@qq.com，微信 BaiZeVisualStudio。

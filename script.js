@@ -483,14 +483,14 @@
       sub: '夜宵季概念广告 · 00\'20"',
       image: 'assets/images/bbq-film.webp',
       alt: '烧烤商业广告片画面：牛肉串与青葱在炭火上滋滋作响，火星与火焰在夜色中升起',
-      services: ['创意脚本', '夜拍执行', '剪辑调色'],
+      services: ['创意脚本', '夜场氛围合成', '剪辑调色'],
       challenge:
-        '夜宵季只有 20 秒，要在划手机的瞬间把人看饿，还要讲清「炭火现烤」这块招牌。客户希望这条片子既能投信息流，也能剪成门店大屏的循环素材。',
+        '夜宵季只有 20 秒，要在划手机的瞬间把人看饿，还要讲清「炭火现烤」这块招牌。这条片子既要能投信息流，也要能剪成门店大屏的循环素材。',
       approach:
         '全片让火来做节拍器：炭火明灭、油脂滴落爆起火星、撒料的手、举杯的碰撞，快切与慢动作交替推进。冷调的蓝调夜空把炭火橙衬得更烫，最后 3 秒落到门店灯箱与套餐信息，把「馋」推向「现在就去」。',
       deliverables: [
         '20 秒商业广告脚本与分镜',
-        '炭火微距 + 门店夜拍',
+        '炭火微距 + 门店夜场画面（样片含实拍 / 合成素材）',
         '主片 00\'20" + 6" 竖版 × 3',
         '拟音设计与节奏剪辑',
         '外卖平台 / 社媒 / 大屏循环版'
@@ -811,7 +811,7 @@
     'bbq-film': {
       specs: [['行业', '餐饮 · 夜宵烧烤'], ['成片时长', '00\'20" + 6" × 3'], ['项目周期', '2 周'], ['投放场景', '信息流 / 门店大屏 / 外卖']],
       highlights: ['让炭火做节拍器：明灭、滴油爆火星、撒料与举杯快切交替', '蓝调夜空把炭火橙衬得更烫，20 秒里把「馋」推到「现在就去」', '最后 3 秒落门店灯箱与套餐信息，兼顾氛围与转化'],
-      deliveryNote: '含大屏循环版与竖版强钩子版，附封面与投放文案建议。',
+      deliveryNote: '含大屏循环版与竖版强钩子版，附封面与投放文案建议。注：本样片含夜拍合成，不在全 AI 标准套餐内，同类夜场需求可单独评估。',
       related: ['bbq-brand', 'hotpot-film']
     },
     'festival-poster': {
@@ -823,7 +823,7 @@
     'nova-headphones': {
       specs: [['行业', '消费电子'], ['成片时长', '00\'45" + 15" × 2'], ['项目周期', '3 周'], ['交付规格', '发布会 / 社媒投放']],
       highlights: ['用一圈钴蓝光环把「降噪与声场」转译为直觉视觉', '橙色轮廓光勾出耳罩体量，极简场景让产品成为唯一主角', '45 秒只讲一件事：戴上它，世界安静下来'],
-      deliveryNote: '交付主片、竖版切条与发布会暖场循环版，含无损音频母版。',
+      deliveryNote: '交付主片、竖版切条与发布会暖场循环版，含无损音频母版。注：本样片为 3D / CG 概念样片，不在全 AI 标准套餐内，同类三维 / CG 需求可单独评估。',
       related: ['lake-film', 'festival-poster']
     },
     'fragrance-brand': {
@@ -896,7 +896,7 @@
      - scenario: 买家场景，用于首页推荐与案例页说明
      - before / after: 从什么状态到什么结果（自研概念案例的设定起点与产出）
      - featured: 首页默认只展示 6 个最强精选，其余可展开或按业务筛选
-     站内案例均为自研概念案例 / AI 辅助创作样片，不冒用真实客户名称、评价或销量数据。 */
+     站内案例均为自研概念案例 / AI 辅助创作样片，用于展示方法与交付标准。 */
   const CASE_META = {
     'hotpot-brand': {
       featured: true,
@@ -1342,10 +1342,10 @@
     'launch-combo': { type: '新品上市传播包（主视觉 / 社媒 / 15 秒视频）', label: '新品上市传播包' },
     'brand-refresh': { type: '品牌焕新（诊断 + 识别升级）', label: '品牌焕新' },
     'food-tvc': { type: '单条美食 TVC / 广告片', label: '单条美食 TVC / 广告片' },
-    'short-video': { type: '视频制作 / 商业广告片', label: '15 秒竖版短视频' },
-    'brand-film': { type: '视频制作 / 商业广告片', label: '品牌传播片 / 多平台成片包' },
-    'ai-pilot': { type: 'AI 漫剧 / 剧情短片', label: 'AI 漫剧单集样片' },
-    'ai-trial': { type: 'AI 漫剧 / 剧情短片', label: 'AI 漫剧试播集（2–3 集）' },
+    'short-video': { type: '15 秒竖版短视频（社媒 / 门店屏）', label: '15 秒竖版短视频' },
+    'brand-film': { type: '品牌传播片 / 多平台成片包', label: '品牌传播片 / 多平台成片包' },
+    'ai-pilot': { type: 'AI 漫剧单集样片', label: 'AI 漫剧单集样片' },
+    'ai-trial': { type: 'AI 漫剧试播集（3 集）', label: 'AI 漫剧试播集（3 集）' },
     'ai-series': { type: 'AI 漫剧 / 剧情短片', label: 'AI 漫剧整季 / 连载定制' },
     '品牌焕新 / 单条美食 TVC': { type: '品牌焕新（诊断 + 识别升级）', label: '品牌焕新 / 单条美食 TVC' }
   };
@@ -1627,7 +1627,7 @@
     }
 
     // Default collapsed so the floating card never blocks the hero poster / Showreel card.
-    // Any「聊个项目」/「填写需求单」/「咨询类似项目」入口都会把它展开。
+    // Any「提交需求」/「填写需求单」/「咨询类似项目」入口都会把它展开。
     setInquiryOpen(false);
 
     $$('[data-inquiry-open]').forEach((trigger) => {
@@ -1910,7 +1910,7 @@
       const lead = collectLead();
       // Honeypot: bots fill hidden fields; accept silently without sending.
       if (lead.honey) {
-        showStatus('success', '已收到你的需求 ✓', '我们会在 1–2 个工作日内回复你。');
+        showStatus('success', '已收到你的需求 ✓', '主创会在 1–2 个工作日内先回方向与范围，再给报价。');
         return;
       }
 
@@ -1945,7 +1945,7 @@
         const box = showStatus(
           'success',
           `已收到你的需求 ✓ 咨询编号 ${ticket}`,
-          `需求已发给主理人，我们会在 1–2 个工作日内回复你。如果着急，点下面按钮复制微信 ${FORM_CONFIG.wechat} 添加，备注「官网咨询」会更快。`
+          `主创会亲自看这份需求，1–2 个工作日内按你留的微信或邮箱先回方向与范围，再给报价。凭编号加微信可追进度；着急可点下面按钮复制微信 ${FORM_CONFIG.wechat} 添加，备注「官网咨询」会更快。`
         );
         if (box) {
           const actions = document.createElement('div');

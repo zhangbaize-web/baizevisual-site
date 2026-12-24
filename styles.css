@@ -6560,3 +6560,130 @@ body.is-locked .inquiry-widget {
     align-items: start;
   }
 }
+
+/* ---------- 19. Copy audit refinements (20261225a) ---------- */
+.packages__grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.packages__entry {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 18px;
+  margin: 0 0 18px;
+  padding: 13px 16px;
+  border: 1.5px dashed var(--line-strong);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.5);
+}
+
+.packages__entry p {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 12.5px;
+  line-height: 1.75;
+}
+
+.packages__entry strong {
+  color: var(--ink);
+}
+
+.packages__entry-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.service-card__note {
+  max-width: 540px;
+  margin: -6px 0 14px;
+  padding-left: 11px;
+  border-left: 2px solid currentColor;
+  color: var(--card-sub);
+  font-size: 12px;
+  line-height: 1.75;
+  opacity: 0.86;
+}
+
+.work__sample-note {
+  margin: 14px 0 0;
+  color: var(--muted);
+  font-size: 11.5px;
+  line-height: 1.75;
+}
+
+.assure {
+  margin: clamp(22px, 3vw, 34px) 0 0;
+  padding: clamp(18px, 2.4vw, 26px);
+  border: 1.5px solid var(--ink);
+  border-radius: 18px;
+  background: #FBF8F1;
+  box-shadow: 5px 5px 0 var(--ink);
+}
+
+.assure__title {
+  margin: 0 0 14px;
+  font-family: var(--font-display);
+  font-size: clamp(1.1rem, 1.8vw, 1.4rem);
+  font-weight: 900;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.assure__grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.assure__item {
+  padding: 12px 12px 13px;
+  border: 1.5px solid var(--line-strong);
+  border-radius: 12px;
+  background: var(--paper);
+}
+
+.assure__item span {
+  display: inline-block;
+  color: var(--flame-deep);
+  font-family: var(--font-display);
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+}
+
+.assure__item h4 {
+  margin: 2px 0 5px;
+  font-size: 13px;
+  font-weight: 900;
+  line-height: 1.45;
+}
+
+.assure__item p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 11.5px;
+  line-height: 1.7;
+}
+
+@media (max-width: 1080px) {
+  .packages__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .assure__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .packages__entry {
+    align-items: flex-start;
+  }
+
+  .assure__grid {
+    grid-template-columns: 1fr;
+  }
+}

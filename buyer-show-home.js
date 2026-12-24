@@ -64,6 +64,8 @@
       var latest = reviews.slice(0, 3);
       wrap.innerHTML = latest.map(cardHtml).join('');
       wrap.classList.remove('buyer-show__grid--empty');
+      var notice = document.getElementById('buyer-show-notice');
+      if (notice) notice.hidden = false;
     } catch (e) {
       // 本地存储不可用时不打扰首页浏览，保留空状态
     }
