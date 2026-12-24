@@ -1,17 +1,15 @@
 /*!
  * 白泽视觉 BAIZE VISUAL — 客户买家秀 · 本地存储适配层
  * ---------------------------------------------------------------------------
- * 当前站点未接入云端，所有账号与买家秀仅保存在当前浏览器 IndexedDB，
- * 不会上传服务器，其他访客不可见。
- * 所有读写都收敛在这里；后续接入云端服务时，只需替换本文件内部实现为云端 SDK，
- * 上层 community-ui.js / buyer-show-home.js 的调用方式保持不变。
+ * 当前站点未接入云端，买家秀仅保存在当前浏览器 IndexedDB，不会上传服务器，其他访客不可见。
+ * 登录账号统一使用 account.js 提供的手机号本地账号（window.BaizeAccount）。
+ * 后续接入云端服务时，只需替换本文件内部实现为云端 SDK，上层调用方式保持不变。
  */
 (function (global) {
   'use strict';
 
   var DB_NAME = 'baize-community';
   var DB_VERSION = 1;
-  var SESSION_KEY = 'baize-community-session';
   var MAX_IMAGES = 3;
   var MAX_VIDEO_BYTES = 20 * 1024 * 1024;
   var dbPromise = null;
@@ -20,7 +18,7 @@
     if (dbPromise) return dbPromise;
     dbPromise = new Promise(function (resolve, reject) {
       if (!('indexedDB' in global)) {
-        reject(new Error('当前浏览器不支持本地存储，无法上传买家秀'));
+        reject(new Error('当前浏览器不支持本地存储，无法使用买家秀'));
         return;
       }
       var req;
@@ -32,10 +30,6 @@
       }
       req.onupgradeneeded = function () {
         var db = req.result;
-        if (!db.objectStoreNames.contains('users')) {
-          var users = db.createObjectStore('users', { keyPath: 'id' });
-          users.createIndex('email', 'email', { unique: true });
-        }
         if (!db.objectStoreNames.contains('reviews')) {
           var reviews = db.createObjectStore('reviews', { keyPath: 'id' });
           reviews.createIndex('createdAt', 'createdAt');
@@ -93,106 +87,12 @@
     return (prefix || 'id') + '_' + rand;
   }
 
-  function getSessionId() {
-    try { return global.localStorage.getItem(SESSION_KEY); } catch (e) { return null; }
-  }
-  function setSessionId(id) {
-    try { global.localStorage.setItem(SESSION_KEY, id); } catch (e) {}
-  }
-  function clearSessionId() {
-    try { global.localStorage.removeItem(SESSION_KEY); } catch (e) {}
-  }
-
-  async function sha256Hex(text) {
-    if (global.crypto && global.crypto.subtle && global.TextEncoder) {
-      var data = new global.TextEncoder().encode(text);
-      var digest = await global.crypto.subtle.digest('SHA-256', data);
-      return Array.prototype.map.call(new Uint8Array(digest), function (b) {
-        return b.toString(16).padStart(2, '0');
-      }).join('');
+  function getCurrentUser() {
+    var account = global.BaizeAccount;
+    if (!account || typeof account.getCurrentUser !== 'function') {
+      return Promise.reject(new Error('账号模块未加载，请刷新页面重试'));
     }
-    // 仅当浏览器缺少 Web Crypto 时的退路；本地演示仍不保存明文密码
-    var h1 = 0xdeadbeef, h2 = 0x41c6ce57;
-    for (var i = 0; i < text.length; i++) {
-      var ch = text.charCodeAt(i);
-      h1 = Math.imul(h1 ^ ch, 2654435761);
-      h2 = Math.imul(h2 ^ ch, 1597334677);
-    }
-    return (h1 >>> 0).toString(16).padStart(8, '0') + (h2 >>> 0).toString(16).padStart(8, '0');
-  }
-
-  function randomSalt() {
-    var arr = new Uint8Array(16);
-    if (global.crypto && global.crypto.getRandomValues) global.crypto.getRandomValues(arr);
-    else for (var i = 0; i < arr.length; i++) arr[i] = Math.floor(Math.random() * 256);
-    return Array.prototype.map.call(arr, function (b) { return b.toString(16).padStart(2, '0'); }).join('');
-  }
-
-  function normalizeEmail(email) {
-    return String(email || '').trim().toLowerCase();
-  }
-  function assertEmail(email) {
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) throw new Error('请填写有效的邮箱地址');
-  }
-  function publicUser(user) {
-    if (!user) return null;
-    return { id: user.id, nickname: user.nickname, email: user.email, createdAt: user.createdAt };
-  }
-
-  async function findUserByEmail(email) {
-    var all = await withStore('users', 'readonly', function (store) { return store.getAll(); });
-    var target = normalizeEmail(email);
-    return (all || []).find(function (u) { return u.email === target; }) || null;
-  }
-
-  async function register(payload) {
-    var nickname = String(payload.nickname || '').trim();
-    var email = normalizeEmail(payload.email);
-    var password = String(payload.password || '');
-    if (nickname.length < 2 || nickname.length > 20) throw new Error('昵称请控制在 2–20 个字符');
-    assertEmail(email);
-    if (password.length < 6) throw new Error('密码至少 6 位');
-    if (await findUserByEmail(email)) throw new Error('该邮箱已注册，请直接登录');
-
-    var salt = randomSalt();
-    var hash = await sha256Hex(salt + ':' + password);
-    var user = {
-      id: uid('usr'),
-      nickname: nickname,
-      email: email,
-      salt: salt,
-      hash: hash,
-      createdAt: Date.now()
-    };
-    await withStore('users', 'readwrite', function (store) { return store.add(user); });
-    setSessionId(user.id);
-    return publicUser(user);
-  }
-
-  async function login(payload) {
-    var email = normalizeEmail(payload.email);
-    var password = String(payload.password || '');
-    assertEmail(email);
-    if (!password) throw new Error('请输入密码');
-    var user = await findUserByEmail(email);
-    if (!user) throw new Error('该邮箱尚未注册，请先注册');
-    var hash = await sha256Hex(user.salt + ':' + password);
-    if (hash !== user.hash) throw new Error('密码不正确，请重试');
-    setSessionId(user.id);
-    return publicUser(user);
-  }
-
-  function logout() {
-    clearSessionId();
-    return Promise.resolve(true);
-  }
-
-  async function getCurrentUser() {
-    var id = getSessionId();
-    if (!id) return null;
-    var user = await withStore('users', 'readonly', function (store) { return store.get(id); });
-    if (!user) { clearSessionId(); return null; }
-    return publicUser(user);
+    return account.getCurrentUser();
   }
 
   /* ---------------- 买家秀 ---------------- */
@@ -236,6 +136,7 @@
       id: uid('rev'),
       userId: me.id,
       authorName: me.nickname,
+      authorAvatar: me.avatar || '',
       shopName: shop,
       rating: rating,
       content: content,
@@ -310,9 +211,6 @@
     ready: true,
     MAX_IMAGES: MAX_IMAGES,
     MAX_VIDEO_BYTES: MAX_VIDEO_BYTES,
-    register: register,
-    login: login,
-    logout: logout,
     getCurrentUser: getCurrentUser,
     listReviews: listReviews,
     addReview: addReview,

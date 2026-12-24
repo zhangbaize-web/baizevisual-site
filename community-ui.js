@@ -1,13 +1,14 @@
 /*!
  * 白泽视觉 BAIZE VISUAL — 客户买家秀 · 页面交互
- * 依赖 community-store.js（window.BaizeCommunity）。
+ * 依赖 account.js（window.BaizeAccount，手机号本地验证码账号）与 community-store.js。
  * 仅支持登录用户上传合作成品（图片或短视频）并写评价，不含发帖 / 评论功能。
- * 所有用户内容均通过 DOM 转义后渲染，避免脚本注入。
+ * 所有用户内容均经转义后渲染，避免脚本注入。
  */
 (function () {
   'use strict';
 
   var store = window.BaizeCommunity;
+  var account = window.BaizeAccount;
   var state = {
     user: null,
     reviews: [],
@@ -55,7 +56,12 @@
     return '<span class="cm-rating" aria-label="' + n + ' 星">' + out + '</span>';
   }
 
-  /* ---------------- 登录态 ---------------- */
+  function openAuth(mode) {
+    if (account && typeof account.openAuth === 'function') account.openAuth(mode || 'login');
+    else toast('账号模块未加载，请刷新页面重试');
+  }
+
+  /* ---------------- 登录态（使用全站手机号账号） ---------------- */
   function applyGate() {
     var on = !!state.user;
     var fs = $('#review-fieldset');
@@ -74,9 +80,9 @@
   }
 
   async function refreshSession() {
-    try {
-      state.user = await store.getCurrentUser();
-    } catch (e) {
+    if (account && typeof account.getCurrentUser === 'function') {
+      try { state.user = await account.getCurrentUser(); } catch (e) { state.user = null; }
+    } else {
       state.user = null;
     }
     var guest = $('#auth-guest');
@@ -85,9 +91,12 @@
       if (state.user) {
         guest.hidden = true;
         userBox.hidden = false;
-        $('#user-nickname').textContent = state.user.nickname;
-        $('#user-email').textContent = state.user.email;
-        $('#user-avatar').textContent = state.user.nickname.slice(0, 1);
+        var nickEl = $('#user-nickname');
+        var phoneEl = $('#user-phone');
+        if (nickEl) nickEl.textContent = state.user.nickname;
+        if (phoneEl) phoneEl.textContent = account ? account.maskPhone(state.user.phone) : '';
+        var av = $('.cm-user .ac-avatar');
+        if (av && account) av.outerHTML = account.avatarHtml(state.user, 'ac-avatar--md');
       } else {
         guest.hidden = false;
         userBox.hidden = true;
@@ -95,34 +104,6 @@
     }
     applyGate();
     updateCounts();
-  }
-
-  function setAuthMode(mode) {
-    $$('.cm-auth-tab').forEach(function (btn) {
-      var on = btn.dataset.authTab === mode;
-      btn.classList.toggle('is-active', on);
-      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
-    });
-    var loginForm = $('#login-form');
-    var registerForm = $('#register-form');
-    if (loginForm) loginForm.hidden = mode !== 'login';
-    if (registerForm) registerForm.hidden = mode !== 'register';
-    setMsg($('#login-msg'), '');
-    setMsg($('#register-msg'), '');
-  }
-
-  function openAuth(mode) {
-    if (state.user) {
-      var card = $('#auth-card');
-      if (card) card.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      toast('你已登录，可以直接上传买家秀');
-      return;
-    }
-    setAuthMode(mode || 'login');
-    var anchor = $('#auth-card');
-    if (anchor) anchor.scrollIntoView({ behavior: 'smooth', block: 'center' });
-    var input = mode === 'register' ? $('#register-email') : $('#login-email');
-    if (input) setTimeout(function () { try { input.focus({ preventScroll: true }); } catch (e) {} }, 380);
   }
 
   /* ---------------- 买家秀渲染 ---------------- */
@@ -153,11 +134,12 @@
     revokeReviewVideoUrls();
     var list = state.reviews || [];
     if (!list.length) {
-      wrap.innerHTML = '<div class="cm-empty"><strong>还没有买家秀。</strong><p>第一条真实买家秀虚位以待——注册后上传你收到的菜单、包装、海报、门店物料或成片（图片 / 短视频均可），写下真实体验。</p></div>';
+      wrap.innerHTML = '<div class="cm-empty"><strong>还没有买家秀。</strong><p>第一条真实买家秀虚位以待——用手机号登录后，上传你收到的菜单、包装、海报、门店物料或成片（图片 / 短视频均可），写下真实体验。</p></div>';
       return;
     }
     wrap.innerHTML = list.map(function (r) {
       var canDel = state.user && state.user.id === r.userId;
+      var authorName = (canDel && state.user.nickname) ? state.user.nickname : r.authorName;
       var kind = (r.video && r.video.blob) ? '<span class="cm-chip">短视频</span>' : '';
       return '<article class="cm-review" data-review-id="' + esc(r.id) + '">' +
         reviewMediaHtml(r) +
@@ -168,7 +150,7 @@
           '</header>' +
           '<p class="cm-review__text">' + esc(r.content) + '</p>' +
           '<footer class="cm-review__foot">' +
-            '<span>' + esc(r.authorName) + ' · ' + fmtDate(r.createdAt) + '</span>' +
+            '<span>' + esc(authorName) + ' · ' + fmtDate(r.createdAt) + '</span>' +
             (canDel ? '<button type="button" class="cm-textbtn" data-delete-review="' + esc(r.id) + '">删除</button>' : '') +
           '</footer>' +
         '</div>' +
@@ -233,7 +215,6 @@
     var msg = $('#review-msg');
     setMsg(msg, '');
 
-    // 只要选择了视频，就按「短视频单条」处理，并替换已选图片
     var video = files.find(function (f) { return /^video\//i.test(f.type || ''); });
     if (video) {
       if (!/^video\/(mp4|webm)$/i.test(video.type)) {
@@ -259,7 +240,6 @@
       return;
     }
 
-    // 图片：最多 3 张，选择图片会替换已选视频
     var images = files.filter(function (f) { return /^image\//i.test(f.type || ''); });
     if (!images.length) {
       setMsg(msg, '请选择 JPG / PNG / WebP 图片，或 MP4 / WebM 短视频', 'error');
@@ -312,16 +292,7 @@
   function bindEvents() {
     document.addEventListener('click', function (e) {
       var target = e.target;
-      var authBtn = target.closest('[data-open-auth]');
-      if (authBtn) {
-        openAuth(authBtn.dataset.openAuth);
-        return;
-      }
-      var authTab = target.closest('[data-auth-tab]');
-      if (authTab) {
-        setAuthMode(authTab.dataset.authTab);
-        return;
-      }
+      if (!target || !target.closest) return;
       var starBtn = target.closest('.cm-star');
       if (starBtn) {
         setRating(starBtn.dataset.rating);
@@ -372,64 +343,11 @@
       });
     }
 
-    var loginForm = $('#login-form');
-    if (loginForm) {
-      loginForm.addEventListener('submit', async function (e) {
-        e.preventDefault();
-        var msg = $('#login-msg');
-        setMsg(msg, '');
-        var btn = loginForm.querySelector('button[type="submit"]');
-        btn.disabled = true;
-        try {
-          await store.login({ email: $('#login-email').value, password: $('#login-password').value });
-          loginForm.reset();
-          await refreshSession();
-          await loadData();
-          toast('已登录，欢迎回来');
-        } catch (err) {
-          setMsg(msg, err.message || '登录失败，请重试', 'error');
-        } finally {
-          btn.disabled = false;
-        }
-      });
-    }
-
-    var registerForm = $('#register-form');
-    if (registerForm) {
-      registerForm.addEventListener('submit', async function (e) {
-        e.preventDefault();
-        var msg = $('#register-msg');
-        setMsg(msg, '');
-        var pw = $('#register-password').value;
-        var confirmPw = $('#register-confirm').value;
-        if (pw !== confirmPw) {
-          setMsg(msg, '两次输入的密码不一致', 'error');
-          return;
-        }
-        var btn = registerForm.querySelector('button[type="submit"]');
-        btn.disabled = true;
-        try {
-          await store.register({
-            nickname: $('#register-nickname').value,
-            email: $('#register-email').value,
-            password: pw
-          });
-          registerForm.reset();
-          await refreshSession();
-          await loadData();
-          toast('注册成功，已自动登录');
-        } catch (err) {
-          setMsg(msg, err.message || '注册失败，请重试', 'error');
-        } finally {
-          btn.disabled = false;
-        }
-      });
-    }
-
     var logoutBtn = $('#logout-btn');
     if (logoutBtn) {
       logoutBtn.addEventListener('click', async function () {
-        await store.logout();
+        if (!account) { toast('账号模块未加载，请刷新页面重试'); return; }
+        await account.logout();
         await refreshSession();
         await loadData();
         toast('已退出登录');
@@ -479,6 +397,10 @@
         if (e.target === lightbox) lightbox.close();
       });
     }
+
+    window.addEventListener('baize:authchange', function () {
+      refreshSession().then(loadData);
+    });
 
     window.addEventListener('pagehide', function () {
       revokeReviewVideoUrls();

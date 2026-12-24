@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>个人主页｜白泽视觉 BAIZE VISUAL</title>
+  <meta name="description" content="白泽视觉站内个人主页：登录后可修改显示名称、头像与个人简介。">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#F3EFE6">
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="styles.css?v=20261224i">
+  <link rel="stylesheet" href="seo-pages.css?v=20261224i">
+  <script src="account.js?v=20261224i" defer></script>
+  <script src="community-store.js?v=20261224i" defer></script>
+  <script src="profile.js?v=20261224i" defer></script>
+</head>
+<body class="seo-page profile-page">
+  <a class="skip-link" href="#main">跳到主要内容</a>
+
+  <header class="seo-topbar">
+    <a class="seo-topbar__brand" href="index.html">
+      <img src="assets/logo/baize-symbol.png" alt="" width="30" height="36">
+      <span><strong>白泽视觉</strong><small>BAIZE VISUAL</small></span>
+    </a>
+    <nav class="seo-topbar__nav" aria-label="页面导航">
+      <a href="index.html">首页</a>
+      <a href="services/graphic-design.html">平面设计</a>
+      <a href="services/video-production.html">视频制作</a>
+      <a href="services/ai-comic.html">AI 漫剧</a>
+      <a href="cases/index.html">案例档案</a>
+      <a href="faq.html">常见问题</a>
+      <a href="community.html">客户买家秀</a>
+      <a class="seo-topbar__cta" href="index.html#contact">聊个项目 ↗</a>
+    </nav>
+  </header>
+
+  <main id="main" class="profile-main">
+    <div class="profile-wrap">
+      <div class="profile-head">
+        <p class="profile-head__kicker">MY PROFILE / 个人主页</p>
+        <h1>你的站内主页，<em>自己定义。</em></h1>
+        <p class="profile-head__lead">登录后可以修改站内显示名称、头像与个人简介。保存后会立即更新网站右上角的账号入口，也会显示在你自己发布的买家秀署名上。</p>
+      </div>
+
+      <p class="profile-notice"><strong>本地体验模式：</strong>当前未接入云端与短信通道，验证码只在登录弹窗内显示、不会真实发送短信；账号、头像与简介只保存在当前浏览器，不会上传服务器，换设备或清理浏览器数据后需重新注册。</p>
+
+      <section class="profile-guest" id="profile-guest" aria-labelledby="profile-guest-title">
+        <span class="profile-guest__icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21a8 8 0 0 0-16 0"/><circle cx="12" cy="7" r="4"/></svg>
+        </span>
+        <h2 id="profile-guest-title">登录后，建立你的站内主页。</h2>
+        <p>使用手机号 + 验证码登录或注册，即可设置自己的显示名称、头像和简介。未登录时这里不会展示任何人的资料。</p>
+        <div class="profile-guest__actions">
+          <button class="pf-btn pf-btn--ink" type="button" data-ac-open="login" aria-haspopup="dialog">手机号登录 / 注册</button>
+          <a class="pf-btn" href="index.html">先回首页看看</a>
+        </div>
+        <p class="profile-guest__fine">本地体验模式：验证码显示在弹窗内，不会真实发送短信。</p>
+      </section>
+
+      <div class="profile-grid" id="profile-member" hidden>
+        <aside class="profile-preview" aria-label="个人主页预览">
+          <div class="profile-preview__top">
+            <span class="profile-preview__label">个人主页预览</span>
+            <span class="profile-preview__badge">本地账号</span>
+          </div>
+          <div class="profile-preview__avatar" id="pf-preview-avatar"></div>
+          <h2 class="profile-preview__name" id="pf-preview-name">—</h2>
+          <p class="profile-preview__bio is-placeholder" id="pf-preview-bio">还没有填写简介，写一句让大家认识你。</p>
+          <dl class="profile-preview__meta">
+            <div>
+              <dt>登录手机号</dt>
+              <dd id="pf-preview-phone">—</dd>
+            </div>
+            <div>
+              <dt>加入时间</dt>
+              <dd id="pf-preview-date">—</dd>
+            </div>
+          </dl>
+          <div class="profile-preview__foot">
+            <a href="community.html#buyer-show" id="pf-review-link">我的买家秀 ↗</a>
+            <span id="pf-preview-count">已发布 0 条买家秀</span>
+          </div>
+        </aside>
+
+        <section class="profile-card" aria-labelledby="pf-form-title">
+          <h2 class="profile-card__title" id="pf-form-title">编辑个人资料</h2>
+          <p class="profile-card__sub">显示名称 2–16 个字符，简介最多 120 字。头像会在浏览器里裁成正方形并压缩后保存在本机。</p>
+          <form class="pf-form" id="profile-form" novalidate>
+            <div class="pf-block">
+              <span class="pf-label">头像 <small>JPG / PNG / WebP，≤5MB</small></span>
+              <div class="pf-avatar-row">
+                <span class="pf-avatar-box" id="pf-avatar-box"></span>
+                <div class="pf-avatar-actions">
+                  <label class="pf-file" for="pf-avatar-input">＋ 更换头像
+                    <input type="file" id="pf-avatar-input" accept="image/jpeg,image/png,image/webp">
+                  </label>
+                  <button type="button" class="pf-btn pf-btn--ghost" id="pf-avatar-remove" hidden>移除头像</button>
+                </div>
+              </div>
+              <p class="pf-hint">不设头像时用显示名称首字代替；选择新头像后需点击「保存修改」才生效。</p>
+            </div>
+
+            <label class="pf-block" for="pf-nickname">
+              <span class="pf-label">显示名称 <small id="pf-nickname-count">0 / 16</small></span>
+              <input class="pf-input" id="pf-nickname" type="text" maxlength="16" autocomplete="nickname" placeholder="2–16 个字符，例如：阿白 / 某某店主">
+            </label>
+
+            <label class="pf-block" for="pf-bio">
+              <span class="pf-label">个人简介 <small id="pf-bio-count">0 / 120</small></span>
+              <textarea class="pf-textarea" id="pf-bio" maxlength="120" rows="4" placeholder="一句话介绍自己，例如：经营一家社区火锅店，关注菜单与门店视觉。"></textarea>
+            </label>
+
+            <div class="pf-block">
+              <span class="pf-label">登录手机号 <small>本地体验模式暂不支持换绑</small></span>
+              <div class="pf-readonly"><strong id="pf-phone">—</strong><span>手机号不公开展示</span></div>
+            </div>
+
+            <p class="pf-msg" id="pf-msg" role="alert"></p>
+            <div class="pf-actions">
+              <button type="submit" class="pf-btn pf-btn--ink" id="pf-save">保存修改</button>
+              <button type="button" class="pf-btn pf-btn--ghost pf-logout" id="pf-logout">退出登录</button>
+            </div>
+          </form>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="seo-footer">
+    <div class="seo-footer__inner">
+      <span>© 2026 白泽设计·白泽视觉 BAIZE VISUAL · 广告传媒工作室 · 平面设计 × 视频制作 × AI 漫剧</span>
+      <span><a href="index.html">返回首页</a> · <a href="community.html">客户买家秀</a> · <a href="faq.html">常见问题</a> · <a href="index.html#contact">聊个项目</a></span>
+    </div>
+  </footer>
+</body>
+</html>

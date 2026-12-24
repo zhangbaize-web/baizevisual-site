@@ -69,13 +69,13 @@
       <div class="community-hero__inner">
         <p class="seo-kicker">BUYER SHOW / 客户买家秀</p>
         <h1 class="community-hero__title" id="community-title">用过的说好，<em>才算真的好。</em></h1>
-        <p class="community-hero__lead">这里是白泽视觉的客户买家秀：注册后可以上传合作成品的图片或短视频，并写下真实评价——菜单、包装、海报、门店物料、商业广告片或 AI 漫剧成片都可以。真实反馈不分好评差评，我们都保留。</p>
+        <p class="community-hero__lead">这里是白泽视觉的客户买家秀：用手机号验证码登录后，可以上传合作成品的图片或短视频，并写下真实评价——菜单、包装、海报、门店物料、商业广告片或 AI 漫剧成片都可以。真实反馈不分好评差评，我们都保留。</p>
         <div class="community-hero__actions">
-          <button class="cm-btn cm-btn--acid" type="button" data-open-auth="register">注册上传买家秀</button>
-          <button class="cm-btn cm-btn--ghost" type="button" data-open-auth="login">已有账号，去登录</button>
+          <button class="cm-btn cm-btn--acid" type="button" data-open-auth="login">手机号登录 / 注册</button>
+          <a class="cm-btn cm-btn--ghost" href="profile.html">进入个人主页</a>
           <a class="cm-btn cm-btn--line" href="index.html#contact">有项目要聊 ↗</a>
         </div>
-        <p class="cm-mode-banner" role="note"><strong>本地体验模式：</strong>当前未接入云端，账号与买家秀只保存在你正在使用的这台设备的浏览器里，其他访客看不到，清理浏览器数据会丢失。开通云服务后可升级为全员可见的公开买家秀。</p>
+        <p class="cm-mode-banner" role="note"><strong>本地体验模式：</strong>当前未接入云端与短信通道，登录验证码只会在弹窗内显示、不会真实发送到手机；账号、头像、简介与买家秀只保存在你正在使用的这台设备的浏览器里，其他访客看不到，清理浏览器数据会丢失。后续接入云服务与短信通道后可升级为全员可见的公开买家秀。</p>
       </div>
     </section>
 
@@ -84,43 +84,29 @@
         <aside class="community-side" id="auth-anchor">
           <section class="cm-card cm-auth" id="auth-card" aria-labelledby="auth-title">
             <div id="auth-guest">
-              <p class="cm-card__kicker">MEMBER / 注册与登录</p>
+              <p class="cm-card__kicker">MEMBER / 手机号登录</p>
               <h2 class="cm-card__title" id="auth-title">登录后上传买家秀</h2>
-              <p class="cm-card__desc">登录后可上传合作成品的图片或短视频，并写下真实评价。</p>
-              <div class="cm-auth-tabs" role="group" aria-label="登录或注册">
-                <button class="cm-auth-tab is-active" type="button" aria-pressed="true" data-auth-tab="login">登录</button>
-                <button class="cm-auth-tab" type="button" aria-pressed="false" data-auth-tab="register">注册</button>
-              </div>
-              <form class="cm-form" id="login-form" novalidate>
-                <label class="cm-field"><span>邮箱</span><input type="email" id="login-email" autocomplete="email" placeholder="name@example.com" required></label>
-                <label class="cm-field"><span>密码</span><input type="password" id="login-password" autocomplete="current-password" placeholder="至少 6 位" required></label>
-                <p class="cm-form__msg" id="login-msg" role="alert"></p>
-                <button class="cm-btn cm-btn--ink cm-btn--full" type="submit">登录</button>
-              </form>
-              <form class="cm-form" id="register-form" novalidate hidden>
-                <label class="cm-field"><span>昵称</span><input type="text" id="register-nickname" autocomplete="nickname" maxlength="20" placeholder="2–20 个字符，展示在评价旁" required></label>
-                <label class="cm-field"><span>邮箱</span><input type="email" id="register-email" autocomplete="email" placeholder="name@example.com" required></label>
-                <label class="cm-field"><span>密码</span><input type="password" id="register-password" autocomplete="new-password" placeholder="至少 6 位" required></label>
-                <label class="cm-field"><span>确认密码</span><input type="password" id="register-confirm" autocomplete="new-password" placeholder="再输一次密码" required></label>
-                <p class="cm-form__msg" id="register-msg" role="alert"></p>
-                <button class="cm-btn cm-btn--ink cm-btn--full" type="submit">注册并登录</button>
-                <p class="cm-fineprint">密码只以加盐哈希形式保存在当前浏览器，不会上传服务器。</p>
-              </form>
+              <p class="cm-card__desc">使用手机号 + 短信验证码登录；未注册的手机号验证通过后会自动创建账号。</p>
+              <button class="cm-btn cm-btn--ink cm-btn--full" type="button" data-open-auth="login" aria-haspopup="dialog">手机号登录 / 注册</button>
+              <p class="cm-fineprint cm-auth-note">本地体验模式：验证码显示在弹窗内，不会真实发送短信；账号只保存在当前浏览器，换设备需重新注册。</p>
             </div>
             <div id="auth-user" hidden>
               <p class="cm-card__kicker">MEMBER / 当前账号</p>
               <div class="cm-user">
-                <span class="cm-avatar" id="user-avatar" aria-hidden="true">白</span>
+                <span class="ac-avatar ac-avatar--md" id="user-avatar" aria-hidden="true">白</span>
                 <div>
                   <strong id="user-nickname"></strong>
-                  <span id="user-email"></span>
+                  <span id="user-phone"></span>
                 </div>
               </div>
               <div class="cm-user-stats">
                 <div><span>我上传的买家秀</span><strong id="my-review-count">0</strong></div>
               </div>
-              <button class="cm-btn cm-btn--ghost cm-btn--full" type="button" id="logout-btn">退出登录</button>
-              <p class="cm-fineprint">本地账号：换设备或换浏览器需要重新注册。</p>
+              <div class="cm-account-actions">
+                <a class="cm-btn cm-btn--ink cm-btn--full" href="profile.html">编辑个人主页</a>
+                <button class="cm-btn cm-btn--ghost cm-btn--full" type="button" id="logout-btn">退出登录</button>
+              </div>
+              <p class="cm-fineprint">本地账号：换设备或换浏览器需要重新注册；可直接在个人主页修改显示名称、头像与简介。</p>
             </div>
           </section>
 
@@ -212,7 +198,8 @@
 
   <div class="toast" id="community-toast" role="status" aria-live="polite"></div>
 
-  <script src="community-store.js?v=20261224h" defer></script>
-  <script src="community-ui.js?v=20261224h" defer></script>
+  <script src="account.js?v=20261224i" defer></script>
+  <script src="community-store.js?v=20261224i" defer></script>
+  <script src="community-ui.js?v=20261224i" defer></script>
 </body>
 </html>
