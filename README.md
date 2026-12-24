@@ -1,6 +1,6 @@
-# 白泽视觉 BAIZE VISUAL · 广告传媒公司官网
+# 白泽视觉 BAIZE VISUAL · 广告传媒工作室官网
 
-一个以「平面设计 × 视频制作」为双业务模块的广告传媒公司官网，纯静态单页，无构建步骤，直接打开 `index.html` 即可预览。
+一个以「平面设计 × 视频制作」为双业务模块的广告传媒工作室官网，纯静态单页，无构建步骤，直接打开 `index.html` 即可预览。
 
 > 当前品牌为 **白泽视觉 BAIZE VISUAL**；20 个案例与文案为示例内容（覆盖火锅、烧烤、咖啡、新茶饮、烘焙、面馆、海鲜、炸鸡等餐饮品类，以及 4 个 AI 漫剧示例），上线前请按下方清单核对；联系方式已更新为真实信息：邮箱 `1466623341@qq.com`、微信 `BaiZeVisualStudio`。
 
@@ -243,6 +243,13 @@ Cloudflare DNS 记录（从 DigitalPlat DNS 导入，权威解析已生效）：
 
 > 站点源文件在根目录（`index.html`、`styles.css`、`script.js`、`assets/` 等），`deploy/` 是与之对应的发布副本，同时也是一个已初始化的 git 仓库（`main` 分支）。
 
+### 客户买家秀与预留席位（当前本地体验模式）
+
+- 首页已预留「主理人档案」与「设计师席位」两个模块：主理人模块保留姓名、照片、所在城市、团队构成、可签合同 / 开票状态等占位位；设计师模块预留 3 个方向席位，等后续邀请认识的设计师入驻后逐位替换真实姓名、城市、作品与署名。入驻确认前不虚构任何身份、履历、奖项或项目。
+- `community.html` 是**纯买家秀**页面，不做论坛、不提供发帖 / 点赞 / 评论：注册 / 登录后可上传合作成品（图片最多 3 张并自动压缩，或短视频 1 条，MP4 / WebM ≤20MB），填写店铺 / 品牌名、满意度星级与 10 字以上真实评价，并可删除自己的买家秀；`community-store.js` 使用 IndexedDB 保存，当前只在本机可见。
+- `buyer-show-home.js` 会把当前浏览器已有的买家秀最多预览 3 条到首页（图片或短视频均可）；首次使用时显示投稿入口和本地模式说明。
+- 云端服务开通未确认，本版本没有宣称「公开买家秀」或跨设备同步。后续开通云端后，替换 `community-store.js` 的适配层，并补充审核、举报、删除、隐私政策、视频大小限制与公开内容权限后再上线公开买家秀。
+
 ### 以后怎么更新线上网站
 
 - **方式一（网页上传）**：打开 GitHub 仓库 → Add file → Upload files → 拖入修改后的文件 → Commit changes（上传到子目录时先进入对应目录再上传，例如 `assets/images`）。改完源文件后记得先同步到 `deploy/`。
@@ -252,9 +259,9 @@ Cloudflare DNS 记录（从 DigitalPlat DNS 导入，权威解析已生效）：
 
 ### 搜索引擎收录与 SEO 维护
 
-- **站内基础**：全站 26 个可索引页面（首页 + 20 案例档案 + 案例目录 + 3 服务页 + FAQ），每页均有独立 `title`、`description`、`canonical`、Open Graph、`BreadcrumbList` 与业务对应的结构化数据（`AdvertisingAgency` / `FAQPage` / `Service` / `CreativeWork` / `CollectionPage`）；首页 32 张图片均补齐了内容 `alt`；`robots.txt`（显式允许 Baiduspider / Sogou / 360Spider / YisouSpider / Bytespider）、`sitemap.xml`（26 条 URL）与 `llms.txt` 均已上线。
-- **主体与关键词定位**：公司主体统一为「广告传媒公司」（品牌名「白泽视觉 BAIZE VISUAL」，别名「白泽设计」）；精准词「白泽设计 / 白泽视觉」与泛词「找设计 / 找设计公司 / 餐饮品牌设计 / 商业广告视频制作」已自然布局在首页 TDK、首屏、FAQ（共 12 条并同步 FAQPage 结构化数据）、服务页与 `llms.txt` 中。
-- **卖点与噱头口径（缓存版本 `20261224f`）**：视频线统一以 **Seedance 2.6 影视级 AI 视频模型** 为核心卖点（30 秒一镜到底、最高 4K 10-bit、原生多语言对白与拟音、最多 50 路参考素材、批量可切 Seedance 2.6 Flash），全 AI 制作、无需出镜与实拍；平面线统一为「**超级符号 + 模块化 VI + 货架思维**、货架级包装、会卖货的菜单、Pantone 专色 / 烫金 UV / 击凸工艺」。这些均为方法与工具口径，未虚构奖项、客户或销量；若实际项目使用的模型 / 工艺不同，需同步修改首页服务卡、套餐、FAQ 12、3 个服务页与 `llms.txt`。
+- **站内基础**：全站 27 个可索引页面（首页 + 20 案例档案 + 案例目录 + 3 服务页 + FAQ + 客户买家秀），每页均有独立 `title`、`description`、`canonical`、Open Graph、`BreadcrumbList` 与业务对应的结构化数据（`AdvertisingAgency` / `FAQPage` / `Service` / `CreativeWork` / `CollectionPage`）；首页图片均补齐了内容 `alt`；`robots.txt`（显式允许 Baiduspider / Sogou / 360Spider / YisouSpider / Bytespider）、`sitemap.xml`（27 条 URL）与 `llms.txt` 均已上线。
+- **主体与关键词定位**：公司主体统一为「广告传媒工作室」（品牌名「白泽视觉 BAIZE VISUAL」，别名「白泽设计」）；精准词「白泽设计 / 白泽视觉」与泛词「找设计 / 找设计公司 / 餐饮品牌设计 / 商业广告视频制作」已自然布局在首页 TDK、首屏、FAQ（共 12 条并同步 FAQPage 结构化数据）、服务页与 `llms.txt` 中。
+- **卖点与噱头口径（缓存版本 `20261224h`）**：视频线统一以 **Seedance 2.6 影视级 AI 视频模型** 为核心卖点（30 秒一镜到底、最高 4K 10-bit、原生多语言对白与拟音、最多 50 路参考素材、批量可切 Seedance 2.6 Flash），全 AI 制作、无需出镜与实拍；平面线统一为「**超级符号 + 模块化 VI + 货架思维**、货架级包装、会卖货的菜单、Pantone 专色 / 烫金 UV / 击凸工艺」。这些均为方法与工具口径，未虚构奖项、客户或销量；若实际项目使用的模型 / 工艺不同，需同步修改首页服务卡、套餐、FAQ 12、3 个服务页与 `llms.txt`。
 - **内容生成器**：修改 `script.js` 中的 `PROJECTS` / `DETAIL_EXTRAS` 或首页 FAQ 后，在项目根目录运行 `node build-seo-pages.js`，即可自动重建全部案例页、服务页、FAQ 页、`sitemap.xml` 与 `llms.txt`，并同步首页 `FAQPage` 结构化数据；随后把变动文件同步到 `deploy/` 并上传 GitHub。
 - **主动提交（需登录账号）**：
   1. Google Search Console → 添加「网址前缀资源」`https://baizevisual.dpdns.org/` → DNS 记录验证（Cloudflare 添加 TXT）→ 站点地图提交 `sitemap.xml` → 用「网址检查」请求收录首页与服务页
@@ -262,7 +269,7 @@ Cloudflare DNS 记录（从 DigitalPlat DNS 导入，权威解析已生效）：
   3. 百度搜索资源平台（`ziyuan.baidu.com`）→ 注册并添加「网站」`https://baizevisual.dpdns.org/` → 选择「HTML 标签验证」，把拿到的 `<meta name="baidu-site-verification" content="...">` 粘贴到 `index.html` 中 `canonical` 下方的注释位置 → 验证通过后：普通收录提交 `sitemap.xml` + 「手动提交」首页与核心服务页；拿到 API 推送 token 后可调用百度「API 提交」主动推送新页面
   4. 搜狗站长平台（`zhanzhang.sogou.com`）、360 搜索资源平台（`zhanzhang.so.com`）→ 同样验证站点并提交 `sitemap.xml`
   5. 必应 / 搜狗 / 360 也支持从百度或 Google 资源平台导入部分数据，可先完成百度再逐一提交
-- **排名预期（务必了解）**：「白泽设计 / 白泽视觉」这类品牌精准词在收录后较容易争取首页第一，但全网已有其他同名「白泽」广告传媒公司，需要持续发布同名内容、挂官网外链来强化品牌归属；「找设计」这类泛词竞争极大，任何人都无法保证排第一，可争取的是「找设计公司 + 餐饮品牌设计 / 商业广告视频 / 火锅品牌设计」等长尾词曝光。免费子域名（`*.dpdns.org`）在百度信任度与收录速度弱于自有付费域名，且 GitHub Pages 在大陆访问偶有波动，会拖慢抓取；若长期主攻国内搜索，建议换自有已备案域名 + 国内静态托管。
+- **排名预期（务必了解）**：「白泽设计 / 白泽视觉」这类品牌精准词在收录后较容易争取首页第一，但全网已有其他同名「白泽」广告传媒工作室，需要持续发布同名内容、挂官网外链来强化品牌归属；「找设计」这类泛词竞争极大，任何人都无法保证排第一，可争取的是「找设计公司 + 餐饮品牌设计 / 商业广告视频 / 火锅品牌设计」等长尾词曝光。免费子域名（`*.dpdns.org`）在百度信任度与收录速度弱于自有付费域名，且 GitHub Pages 在大陆访问偶有波动，会拖慢抓取；若长期主攻国内搜索，建议换自有已备案域名 + 国内静态托管。
 - **权重提升建议**：用真实项目与可公开的客户信息替换示例案例，在微信 / 公众号 / 名片 / 社媒简介 / 知乎 / 小红书 / 百家号挂上官网链接，持续发布真实案例或行业文章，获得自然外部链接；不要购买低质外链或堆砌关键词。
 - 若将来更换为付费域名，需要同步修改 `index.html`（`canonical`、`og:url`、`og:image`、JSON-LD 里的 `https://baizevisual.dpdns.org/`）、`build-seo-pages.js` 的 `SITE` 常量、`robots.txt`、`sitemap.xml` 与 `CNAME`，再重新运行生成器。
 

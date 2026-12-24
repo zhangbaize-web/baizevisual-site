@@ -1,6 +1,6 @@
 # 白泽设计 · 白泽视觉 BAIZE VISUAL
 
-> 广告传媒公司（亦称「白泽设计」），主营平面设计 × 视频制作 × AI 漫剧，服务全国客户，支持远程协作。平面端以超级符号 + 模块化 VI + 货架思维打造货架级包装与会卖货的菜单；视频端以 Seedance 2.6 影视级 AI 视频模型为核心引擎，30 秒一镜到底、最高 4K 10-bit、原生对白与拟音，全 AI 制作，无需本人出镜、无需实拍与演员场地。适合正在找设计、找广告视频制作或找餐饮品牌全案的客户。
+> 广告传媒工作室（亦称「白泽设计」），主营平面设计 × 视频制作 × AI 漫剧，服务全国客户，支持远程协作。平面端以超级符号 + 模块化 VI + 货架思维打造货架级包装与会卖货的菜单；视频端以 Seedance 2.6 影视级 AI 视频模型为核心引擎，30 秒一镜到底、最高 4K 10-bit、原生对白与拟音，全 AI 制作，无需本人出镜、无需实拍与演员场地。适合正在找设计、找广告视频制作或找餐饮品牌全案的客户。
 > 官网：https://baizevisual.dpdns.org｜邮箱：1466623341@qq.com｜微信：BaiZeVisualStudio
 > 说明：站内 20 个案例均为团队自研概念案例与 AI 辅助创作样片，不代表已交付的商业客户项目；不包含真实客户名称、评价或销量数据。
 
@@ -27,6 +27,7 @@
 - 商业广告片与视频制作：https://baizevisual.dpdns.org/services/video-production.html
 - AI 漫剧制作：https://baizevisual.dpdns.org/services/ai-comic.html
 - 常见问题（周期 / 报价 / 套餐 / 交付）：https://baizevisual.dpdns.org/faq.html
+- 客户买家秀（注册后上传合作成品的图片或短视频，并写评价）：https://baizevisual.dpdns.org/community.html
 - 全部案例档案：https://baizevisual.dpdns.org/cases/index.html
 
 ## 案例档案（20，均为自研概念案例）
