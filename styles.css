@@ -6410,7 +6410,7 @@ body.is-locked .inquiry-widget {
 
 .designers__head {
   display: grid;
-  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  grid-template-columns: minmax(0, 1fr);
   gap: 16px 40px;
   align-items: end;
   margin-bottom: clamp(18px, 2.4vw, 26px);
@@ -6502,7 +6502,7 @@ body.is-locked .inquiry-widget {
 }
 
 .designer-slot__body h4 {
-  margin: 8px 0 6px;
+  margin: 0 0 6px;
   font-size: 14.5px;
   font-weight: 900;
   line-height: 1.4;
@@ -6561,7 +6561,7 @@ body.is-locked .inquiry-widget {
   }
 }
 
-/* ---------- 19. Copy audit refinements (20261225b) ---------- */
+/* ---------- 19. Copy audit refinements (20261225c) ---------- */
 .packages__grid {
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
