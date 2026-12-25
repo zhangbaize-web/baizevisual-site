@@ -3827,14 +3827,14 @@ html.js .reveal.is-visible .reveal-line > span {
 }
 
 .marquee__track--main {
-  animation: marquee 38s linear infinite;
+  animation: marquee 50s linear infinite;
 }
 
 .marquee__track--sub {
   margin-top: 12px;
   padding-top: 11px;
   border-top: 1px solid rgba(243, 239, 230, 0.14);
-  animation: marqueeReverse 54s linear infinite;
+  animation: marqueeReverse 68s linear infinite;
 }
 
 .marquee__track--sub .marquee__group {
@@ -6561,7 +6561,7 @@ body.is-locked .inquiry-widget {
   }
 }
 
-/* ---------- 19. Copy audit refinements (20261225a) ---------- */
+/* ---------- 19. Copy audit refinements (20261225b) ---------- */
 .packages__grid {
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
