@@ -69,4 +69,46 @@
       target.textContent = original;
     }, 1600);
   });
+
+  /* ---------- 平面设计成品图集：点击放大查看 ---------- */
+  const kitTriggers = Array.from(document.querySelectorAll('[data-lightbox]'));
+  if (kitTriggers.length) {
+    let dialog = document.getElementById('seo-lightbox');
+    if (!dialog) {
+      dialog = document.createElement('dialog');
+      dialog.id = 'seo-lightbox';
+      dialog.className = 'seo-lightbox';
+      dialog.setAttribute('aria-label', '平面设计成品图放大查看');
+      dialog.innerHTML = `<div class="seo-lightbox__inner">
+        <button class="seo-lightbox__close" type="button" aria-label="关闭大图">×</button>
+        <img class="seo-lightbox__img" alt="">
+        <div class="seo-lightbox__bar"><span class="seo-lightbox__caption"></span><div class="seo-lightbox__nav"><button class="seo-lightbox__btn" type="button" data-lb-prev aria-label="上一张">← 上一张</button><button class="seo-lightbox__btn" type="button" data-lb-next aria-label="下一张">下一张 →</button></div></div>
+      </div>`;
+      document.body.appendChild(dialog);
+    }
+    let idx = 0;
+    const bigImg = dialog.querySelector('.seo-lightbox__img');
+    const caption = dialog.querySelector('.seo-lightbox__caption');
+    function showShot(i) {
+      idx = (i + kitTriggers.length) % kitTriggers.length;
+      const source = kitTriggers[idx].querySelector('img');
+      bigImg.src = source.src;
+      bigImg.alt = source.alt;
+      caption.textContent = `${String(idx + 1).padStart(2, '0')} / ${String(kitTriggers.length).padStart(2, '0')} · ${kitTriggers[idx].getAttribute('data-lightbox-caption') || source.alt}`;
+    }
+    kitTriggers.forEach((btn, i) => {
+      btn.addEventListener('click', () => {
+        showShot(i);
+        if (!dialog.open) dialog.showModal();
+      });
+    });
+    dialog.querySelector('[data-lb-prev]').addEventListener('click', () => showShot(idx - 1));
+    dialog.querySelector('[data-lb-next]').addEventListener('click', () => showShot(idx + 1));
+    dialog.querySelector('.seo-lightbox__close').addEventListener('click', () => dialog.close());
+    dialog.addEventListener('click', (e) => { if (e.target === dialog) dialog.close(); });
+    dialog.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft') { e.preventDefault(); showShot(idx - 1); }
+      if (e.key === 'ArrowRight') { e.preventDefault(); showShot(idx + 1); }
+    });
+  }
 })();
