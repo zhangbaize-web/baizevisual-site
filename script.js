@@ -91,7 +91,7 @@
       { rootMargin: '-42% 0px -52% 0px', threshold: 0 }
     );
 
-    ['about', 'services', 'work', 'process', 'contact'].forEach((id) => {
+    ['about', 'services', 'work', 'packages', 'process', 'contact'].forEach((id) => {
       const section = document.getElementById(id);
       if (section) sectionObserver.observe(section);
     });
@@ -1922,6 +1922,11 @@
     'ai-pilot': { type: 'AI 漫剧单集样片', label: 'AI 漫剧单集样片' },
     'ai-trial': { type: 'AI 漫剧试播集（3 集）', label: 'AI 漫剧试播集（3 集）' },
     'ai-series': { type: 'AI 漫剧 / 剧情短片', label: 'AI 漫剧整季 / 连载定制' },
+    'interior-room': { type: '室内设计 / 单空间改造方案', label: '单空间改造方案' },
+    'interior-home': { type: '室内设计 / 全屋住宅方案', label: '全屋住宅方案' },
+    'interior-visual': { type: '室内设计 / 效果图与软装清单', label: '效果图与软装清单' },
+    'retail-store': { type: '工装空间 / 门店空间方案', label: '门店空间方案' },
+    'retail-brand': { type: '工装空间 / 品牌空间一体化', label: '品牌空间一体化' },
     '品牌焕新 / 单条美食 TVC': { type: '品牌焕新（诊断 + 识别升级）', label: '品牌焕新 / 单条美食 TVC' }
   };
 
@@ -1986,7 +1991,7 @@
 
     const typeSelect = $('#cf-type');
     if (typeSelect) {
-      const wantedMap = { graphic: '平面设计 / 品牌视觉', video: '视频制作 / 商业广告片', ai: 'AI 漫剧 / 剧情短片' };
+      const wantedMap = { graphic: '平面设计 / 品牌视觉', video: '视频制作 / 商业广告片', ai: 'AI 漫剧 / 剧情短片', interior: '室内设计 / 全屋住宅方案', retail: '工装空间 / 门店空间方案' };
       const wanted = wantedMap[project.category];
       Array.from(typeSelect.options).forEach((opt) => {
         if (opt.value === wanted) typeSelect.value = wanted;
