@@ -330,6 +330,56 @@
     });
   });
 
+  /* 顶部导航「精选案例」下拉子目录 */
+  const navDrop = $('#nav-work-drop');
+  const navDropLink = navDrop ? $('.nav__link--drop', navDrop) : null;
+  const closeNavDrop = () => {
+    if (!navDrop) return;
+    navDrop.classList.remove('is-open');
+    if (navDropLink) navDropLink.setAttribute('aria-expanded', 'false');
+  };
+  if (navDrop && navDropLink) {
+    navDropLink.addEventListener('click', (e) => {
+      e.preventDefault();
+      const willOpen = !navDrop.classList.contains('is-open');
+      navDrop.classList.toggle('is-open', willOpen);
+      navDropLink.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+    });
+    navDrop.addEventListener('mouseleave', closeNavDrop);
+    document.addEventListener('click', (e) => {
+      if (!navDrop.contains(e.target)) closeNavDrop();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeNavDrop();
+    });
+  }
+
+  $$('[data-drop-filter]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const cat = btn.dataset.dropFilter || 'all';
+      closeNavDrop();
+      const menu = $('#menu-dialog');
+      if (menu && menu.open) menu.close();
+      if (cat === 'all') workExpanded = true;
+      applyFilter(cat, { scroll: true });
+    });
+  });
+
+  $$('[data-open-project]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      closeNavDrop();
+      const menu = $('#menu-dialog');
+      if (menu && menu.open) menu.close();
+      applyFilter('interior', { animate: false });
+      openProject(btn.dataset.openProject);
+    });
+  });
+
+  const initialCat = new URLSearchParams(window.location.search).get('cat');
+  if (initialCat && WORK_GROUPS.some((g) => g[0] === initialCat)) {
+    applyFilter(initialCat, { animate: false });
+  }
+
   const workToggle = $('#work-toggle');
   if (workToggle) {
     workToggle.addEventListener('click', () => {
@@ -878,7 +928,7 @@
       ],
       services: ['老房焕新', '通顶收纳', '采光优化'],
       challenge:
-        '一线城市中心区的老公房，常见层高低、采光被阳台隔断吃掉、收纳不足且水电老化。业主是一对有孩子的年轻夫妻，希望在不牺牲预算的前提下，把家做得亮、好打理、够收纳。',
+        '中心区的老公房，常见层高低、采光被阳台隔断吃掉、收纳不足且水电老化。业主是一对有孩子的年轻夫妻，希望在不牺牲预算的前提下，把家做得亮、好打理、够收纳。',
       approach:
         '先处理水电与防水等隐蔽工程，再拆掉客厅与阳台之间的隔墙让南向自然光贯通；用奶白与浅橡木建立温和底色，玄关与客厅整墙做通顶收纳，藤编柜门透气遮乱。家具选可拆洗棉麻与细腿小体量，让 89㎡ 住出接近 100㎡ 的松弛感。',
       deliverables: [
@@ -947,8 +997,182 @@
         '小体量家具尺寸建议'
       ]
     },
-    'retail-hotpot': {
+    'interior-esports': {
       index: 24,
+      category: 'interior',
+      categoryLabel: '室内设计',
+      year: '2026',
+      title: '暗夜光域 · 独立电竞房',
+      sub: '28㎡ 一室 · 电竞 + 临时客卧',
+      image: 'assets/images/interior-esports.webp',
+      alt: '28㎡ 独立电竞房效果图：深灰微水泥、胡桃木吸音格栅、L 型双屏电竞桌与折叠沙发床',
+      gallery: [
+        { image: 'assets/images/interior-esports.webp', alt: '28㎡ 独立电竞房效果图：深灰微水泥、胡桃木吸音格栅、L 型双屏电竞桌与折叠沙发床', caption: '01 · 电竞工作区效果图' },
+        { image: 'assets/images/interior-esports-room.webp', alt: '电竞房休息区效果图：木质吸音格栅、折叠沙发床、洞洞板收纳与通顶展示柜', caption: '02 · 休息与客卧区效果图' },
+        { image: 'assets/images/interior-esports-plan.webp', alt: '暗夜光域 · 独立电竞房 平面布置与动线图', caption: '03 · 平面布置与动线' },
+        { image: 'assets/images/interior-esports-mood.webp', alt: '暗夜光域 · 独立电竞房 材质色彩与灯光方案', caption: '04 · 材质色彩与灯光' },
+        { image: 'assets/images/interior-esports-storage.webp', alt: '暗夜光域 · 独立电竞房 收纳清单与预算结构', caption: '05 · 收纳清单与预算结构' }
+      ],
+      services: ["电竞房","声学吸音","理线与散热"],
+      challenge:
+        '普通卧室改电竞房，常出现屏幕正对窗户反光、开黑回声大、线材与设备堆在桌面、偶尔留宿又没地方睡的问题；全屋做暗色又容易压抑。',
+      approach:
+        '背墙用竖向木质吸音格栅压住回声，深灰微水泥哑光墙避免屏幕反光；L 型胡桃木桌先按双屏、主机与机箱风道定尺寸，再排插座与网口，设备全部上墙或入槽。窗侧放折叠沙发床兼顾客卧，用 2700K 背光与 4000K 任务光分层，暗调但细腻耐看。',
+      deliverables: [
+        '设备清单与桌面点位深化图',
+        '平面布置与通行尺寸图',
+        '吸音与遮光材料选型表',
+        '三层色温灯光点位图',
+        '洞洞板与柜体收纳清单'
+      ]
+    },
+    'interior-loft': {
+      index: 25,
+      category: 'interior',
+      categoryLabel: '室内设计',
+      year: '2026',
+      title: '轻氧 Loft · 新式青年公寓',
+      sub: '45㎡ 挑高夹层 · 开放餐厨',
+      image: 'assets/images/interior-loft.webp',
+      alt: '45㎡ 挑高 Loft 新式青年公寓效果图：黑色细钢框玻璃夹层、开放岛台与落地窗',
+      gallery: [
+        { image: 'assets/images/interior-loft.webp', alt: '45㎡ 挑高 Loft 新式青年公寓效果图：黑色细钢框玻璃夹层、开放岛台与落地窗', caption: '01 · 下层客厅与餐厨效果图' },
+        { image: 'assets/images/interior-loft-room.webp', alt: 'Loft 夹层卧室效果图：钢框玻璃栏杆、奶油白软包床、悬浮床头柜与开放衣柜', caption: '02 · 夹层卧室效果图' },
+        { image: 'assets/images/interior-loft-plan.webp', alt: '轻氧 Loft · 新式青年公寓 平面布置与动线图', caption: '03 · 平面布置与动线' },
+        { image: 'assets/images/interior-loft-mood.webp', alt: '轻氧 Loft · 新式青年公寓 材质色彩与灯光方案', caption: '04 · 材质色彩与灯光' },
+        { image: 'assets/images/interior-loft-storage.webp', alt: '轻氧 Loft · 新式青年公寓 收纳清单与预算结构', caption: '05 · 收纳清单与预算结构' }
+      ],
+      services: ["新式公寓","钢结构夹层","可变家具"],
+      challenge:
+        '挑高公寓面积不大，却要同时满足独居、居家办公与朋友小聚；夹层做满显压抑，开放厨房又要面对排烟与收纳不足。',
+      approach:
+        '夹层只放睡眠与开放衣柜，活动与待客全部留在下层；黑色细钢框玻璃栏杆让挑高与落地窗光线贯通。下层以奶油白与浅橡木为底，岛台把餐厨合二为一，沙发、边几与书架都选轻量可移动款，楼梯下方做抽屉与鞋柜，把每一平米留给生活。',
+      deliverables: [
+        '夹层与下层平面布置图',
+        '钢梯与玻璃栏杆尺寸建议',
+        '开放厨房排烟与插座点位',
+        '材质色卡与灯光分层方案',
+        '楼梯下与夹层收纳清单'
+      ]
+    },
+    'interior-wabi': {
+      index: 26,
+      category: 'interior',
+      categoryLabel: '室内设计',
+      year: '2026',
+      title: '静屿 · 侘寂奶油两居',
+      sub: '62㎡ 两室一厅 · 无主灯',
+      image: 'assets/images/interior-wabi.webp',
+      alt: '62㎡ 侘寂奶油风两居效果图：微水泥肌理、弧形门洞、隐形通顶柜与米白模块沙发',
+      gallery: [
+        { image: 'assets/images/interior-wabi.webp', alt: '62㎡ 侘寂奶油风两居效果图：微水泥肌理、弧形门洞、隐形通顶柜与米白模块沙发', caption: '01 · 客厅空间效果图' },
+        { image: 'assets/images/interior-wabi-room.webp', alt: '侘寂奶油风餐厨效果图：奶油色一体岛台、弧形门洞、原木圆桌与藤编餐椅', caption: '02 · 餐厨与过道效果图' },
+        { image: 'assets/images/interior-wabi-plan.webp', alt: '静屿 · 侘寂奶油两居 平面布置与动线图', caption: '03 · 平面布置与动线' },
+        { image: 'assets/images/interior-wabi-mood.webp', alt: '静屿 · 侘寂奶油两居 材质色彩与灯光方案', caption: '04 · 材质色彩与灯光' },
+        { image: 'assets/images/interior-wabi-storage.webp', alt: '静屿 · 侘寂奶油两居 收纳清单与预算结构', caption: '05 · 收纳清单与预算结构' }
+      ],
+      services: ["侘寂风","微水泥","无主灯","隐形收纳"],
+      challenge:
+        '两居日常杂物不少，但想要安静、留白、有光影的家；零散柜体容易显乱，复杂吊顶又压低层高。',
+      approach:
+        '用整面同色隐形通顶柜把杂物收进墙里，门洞与岛台转角做圆弧柔化边界；墙面与顶面延续燕麦色微水泥肌理，无主灯以暗藏灯带和防眩射灯为主，白天靠自然光在肌理上出层次，陶器与干枝只留少量，让留白本身成为设计。',
+      deliverables: [
+        '两居平面与隐形柜深化图',
+        '圆弧门洞与岛台收口建议',
+        '微水泥基层验收要点',
+        '无主灯分层与色温方案',
+        '全屋分区收纳与软装清单'
+      ]
+    },
+    'interior-vintage': {
+      index: 27,
+      category: 'interior',
+      categoryLabel: '室内设计',
+      year: '2026',
+      title: '旧时光 · 中古复古一居',
+      sub: '58㎡ 一室一厅 · 胡桃木基调',
+      image: 'assets/images/interior-vintage.webp',
+      alt: '58㎡ 中古复古一居效果图：胡桃木人字拼、焦糖皮沙发、藤编单椅与墨绿背景墙',
+      gallery: [
+        { image: 'assets/images/interior-vintage.webp', alt: '58㎡ 中古复古一居效果图：胡桃木人字拼、焦糖皮沙发、藤编单椅与墨绿背景墙', caption: '01 · 客厅空间效果图' },
+        { image: 'assets/images/interior-vintage-room.webp', alt: '中古复古卧室效果图：胡桃木床架、藤编床头屏风、黄铜壁灯与墨绿墙面', caption: '02 · 卧室空间效果图' },
+        { image: 'assets/images/interior-vintage-plan.webp', alt: '旧时光 · 中古复古一居 平面布置与动线图', caption: '03 · 平面布置与动线' },
+        { image: 'assets/images/interior-vintage-mood.webp', alt: '旧时光 · 中古复古一居 材质色彩与灯光方案', caption: '04 · 材质色彩与灯光' },
+        { image: 'assets/images/interior-vintage-storage.webp', alt: '旧时光 · 中古复古一居 收纳清单与预算结构', caption: '05 · 收纳清单与预算结构' }
+      ],
+      services: ["中古风","胡桃木","藤编","复古灯光"],
+      challenge:
+        '喜欢老家具的温润与故事感，又怕深木色加复古元素堆在一起显沉、显旧，收纳和现代电器也得藏得体面。',
+      approach:
+        '把深胡桃木控制在人字拼地板、边柜与床架约三成比例，墙面留暖白并只用一面墨绿做背景；焦糖皮沙发与藤编单椅定调，黄铜灯具和拉手只做细节点缀。全屋色温压在 2400–3000K，午后斜阳与暖灯带出老电影般的质感，老物件与现代化收纳各得其所。',
+      deliverables: [
+        '一居平面与家具尺度图',
+        '地板拼法与墙面分色方案',
+        '实木 / 藤编 / 黄铜材质清单',
+        '暖调灯光与开关回路建议',
+        '展示型与隐藏型收纳分区表'
+      ]
+    },
+    'interior-french': {
+      index: 28,
+      category: 'interior',
+      categoryLabel: '室内设计',
+      year: '2026',
+      title: '柔光 · 轻法式奶油两居',
+      sub: '86㎡ 两室一厅 · 弧形门洞',
+      image: 'assets/images/interior-french.webp',
+      alt: '86㎡ 轻法式奶油两居效果图：弧形门洞、极细 PU 线条、圆角通顶柜与拱形壁龛',
+      gallery: [
+        { image: 'assets/images/interior-french.webp', alt: '86㎡ 轻法式奶油两居效果图：弧形门洞、极细 PU 线条、圆角通顶柜与拱形壁龛', caption: '01 · 客厅空间效果图' },
+        { image: 'assets/images/interior-french-room.webp', alt: '轻法式奶油风餐厅效果图：弧形门洞、圆润岛台、藤编餐椅与拱形壁龛灯带', caption: '02 · 餐厅与过渡空间效果图' },
+        { image: 'assets/images/interior-french-plan.webp', alt: '柔光 · 轻法式奶油两居 平面布置与动线图', caption: '03 · 平面布置与动线' },
+        { image: 'assets/images/interior-french-mood.webp', alt: '柔光 · 轻法式奶油两居 材质色彩与灯光方案', caption: '04 · 材质色彩与灯光' },
+        { image: 'assets/images/interior-french-storage.webp', alt: '柔光 · 轻法式奶油两居 收纳清单与预算结构', caption: '05 · 收纳清单与预算结构' }
+      ],
+      services: ["轻法式","弧形门洞","无拉手圆角柜","3000K 暖光"],
+      challenge:
+        '想要法式的温柔氛围，又怕厚重雕花、水晶灯和复杂背景墙让 86㎡ 显拥挤；墙漆、柜门与瓷砖三个白还容易打架。',
+      approach:
+        '硬装做减法，只保留弧形门洞、拱形壁龛与 8–15mm 极细 PU 线条勾轮廓；整墙圆角无拉手通顶柜把杂物藏进墙里，墙漆、柜门与砖统一同一色系色号。浅橡木人字拼地板通铺，棉麻弧形沙发与羊羔绒单椅承托氛围，3000K 暖光从壁龛灯带与黄铜壁灯里漫出来。',
+      deliverables: [
+        '两居平面与弧形门洞尺寸图',
+        'PU 细线与圆角柜体收口建议',
+        '墙漆 / 柜门 / 砖同色色卡',
+        '3000K 暖光分层点位图',
+        '全屋分区收纳与软装清单'
+      ]
+    },
+    'interior-italian': {
+      index: 29,
+      category: 'interior',
+      categoryLabel: '室内设计',
+      year: '2026',
+      title: '沉境 · 意式深色横厅',
+      sub: '128㎡ 三室两厅 · LDK 横厅',
+      image: 'assets/images/interior-italian.webp',
+      alt: '128㎡ 意式深色极简横厅效果图：黑岩板悬浮电视墙、胡桃木通顶柜与黑框玻璃厨房',
+      gallery: [
+        { image: 'assets/images/interior-italian.webp', alt: '128㎡ 意式深色极简横厅效果图：黑岩板悬浮电视墙、胡桃木通顶柜与黑框玻璃厨房', caption: '01 · 横厅空间效果图' },
+        { image: 'assets/images/interior-italian-room.webp', alt: '意式深色主卧与开放衣帽间效果图：胡桃木墙板、悬浮床箱与玻璃金属层板灯带', caption: '02 · 主卧与衣帽间效果图' },
+        { image: 'assets/images/interior-italian-plan.webp', alt: '沉境 · 意式深色横厅 平面布置与动线图', caption: '03 · 平面布置与动线' },
+        { image: 'assets/images/interior-italian-mood.webp', alt: '沉境 · 意式深色横厅 材质色彩与灯光方案', caption: '04 · 材质色彩与灯光' },
+        { image: 'assets/images/interior-italian-storage.webp', alt: '沉境 · 意式深色横厅 收纳清单与预算结构', caption: '05 · 收纳清单与预算结构' }
+      ],
+      services: ["意式极简","LDK 横厅","悬浮电视墙","隐形门"],
+      challenge:
+        '深色意式很容易只靠「全屋刷黑」做出压抑感；电视墙堆满岩板、格栅与灯槽后，几年看腻又难拆改。',
+      approach:
+        '用黑岩板、黑镜、胡桃木与深棕皮革四种材质交替，靠哑光与反光对比出层次；电视墙只做悬浮岩板与细长地台，保持立面安静，卧室门与通顶柜同色隐形。深色空间先保证基础照度，再用磁吸轨道和悬浮灯带勾出轮廓，暖灰地面与浅灰羊毛地毯托底，深而不闷。',
+      deliverables: [
+        '横厅与三房平面布置图',
+        '悬浮电视墙与隐形门收口图',
+        '岩板 / 黑镜 / 木饰面对花标准',
+        '基础 + 重点 + 氛围三层灯光方案',
+        '衣帽间与全屋隐形收纳清单'
+      ]
+    },
+    'retail-hotpot': {
+      index: 30,
       category: 'retail',
       categoryLabel: '工装空间',
       year: '2026',
@@ -977,7 +1201,7 @@
       ]
     },
     'retail-coffee': {
-      index: 25,
+      index: 31,
       category: 'retail',
       categoryLabel: '工装空间',
       year: '2026',
@@ -1006,7 +1230,7 @@
       ]
     },
     'retail-tea': {
-      index: 26,
+      index: 32,
       category: 'retail',
       categoryLabel: '工装空间',
       year: '2026',
@@ -1162,7 +1386,7 @@
       related: ['ai-live', 'ai-anime-2']
     },
     'interior-shanghai': {
-      specs: [['城市 / 面积', '上海静安 · 89㎡'], ['户型', '两室一厅 · 老公房'], ['面向人群', '一线城市中产年轻家庭'], ['方案范围', '平面 / 材质 / 收纳 / 软装']],
+      specs: [['城市 / 面积', '上海静安 · 89㎡'], ['户型', '两室一厅 · 老公房'], ['居住需求', '年轻家庭自住改善'], ['方案范围', '平面 / 材质 / 收纳 / 软装']],
       highlights: ['拆掉阳台隔墙让南向采光直接进客厅，老房白天基本不用开灯', '玄关与客厅整墙通顶收纳，鞋、外套、玩具、行李一次收完', '奶白 + 浅橡木 + 藤编的低饱和语言，耐看也好打理'],
       deliveryNote: '含现场复尺、平面布置、材质色卡、柜体分格与软装清单；施工报价以现场复尺与本地工长报价为准。',
       related: ['interior-shenzhen', 'interior-beijing']
@@ -1178,6 +1402,42 @@
       highlights: ['先定柜体再定家具，通顶收纳墙把电视嵌进柜体，视觉多出一间房', '窗边抽屉卡座替代占地餐桌椅，坐人与储物二合一', '书房做书桌 + 榻榻米地箱，一房两用应对学习与来客'],
       deliveryNote: '含紧凑三居平面、柜体深化与护眼灯光方案，附小体量家具尺寸清单。',
       related: ['interior-shanghai', 'interior-shenzhen']
+    },
+    'interior-esports': {
+      specs: [['空间 / 面积', '独立房间 · 28㎡'], ['用途', '电竞工作 + 临时客卧'], ['风格', '暗调现代 · 木质吸音'], ['方案范围', '平面 / 材质 / 灯光 / 收纳']],
+      highlights: ['先定桌面设备再排插座网口，桌面无外露线材', '吸音格栅与双层遮光帘同时解决回声与控光', '折叠沙发床收起是休息角，展开即变临时客卧'],
+      deliveryNote: '含平面布置、桌面与电路点位、材质灯光及收纳清单；主机散热与独立回路须由现场电工复核。',
+      related: ["interior-loft","interior-shanghai"]
+    },
+    'interior-loft': {
+      specs: [['空间 / 面积', '挑高公寓 · 45㎡'], ['层高', '约 4.2m · 夹层一室'], ['风格', '轻盈现代 · 奶油白 + 浅橡木'], ['方案范围', '平面 / 夹层 / 材质 / 收纳']],
+      highlights: ['夹层只安排睡眠，玻璃栏杆让挑高光线贯通不压抑', '岛台一体化餐厨，独居与聚会两种模式随时切换', '楼梯下做抽屉与鞋柜，开放书架兼作隔断'],
+      deliveryNote: '含双层平面、钢梯与玻璃栏杆尺寸、厨房排烟及收纳清单；钢结构与夹层须先确认物业规定并由专业结构方复核。',
+      related: ["interior-esports","interior-wabi"]
+    },
+    'interior-wabi': {
+      specs: [['空间 / 面积', '改善两居 · 62㎡'], ['户型', '两室一厅 · 无主灯'], ['风格', '侘寂奶油 · 低饱和'], ['方案范围', '平面 / 材质 / 灯光 / 收纳']],
+      highlights: ['整墙隐形通顶柜与墙面齐平，客厅保持完整留白', '弧形门洞与暗藏灯带柔化边界，见光不见灯', '统一燕麦色微水泥与原木，靠材质肌理而非造型出质感'],
+      deliveryNote: '含两居平面、隐形柜收口、微水泥基层要求与无主灯点位；微水泥施工对基层平整度要求较高，需现场验收。',
+      related: ["interior-vintage","interior-shenzhen"]
+    },
+    'interior-vintage': {
+      specs: [['空间 / 面积', '一室一厅 · 58㎡'], ['户型', '客厅 + 卧室 + 餐厨'], ['风格', '中古复古 · 胡桃木基调'], ['方案范围', '平面 / 材质 / 灯光 / 收纳']],
+      highlights: ['深胡桃木只占三成，暖白留白避免整屋发沉', '真材实料优先：人字拼、藤编、焦糖皮与做旧黄铜', '2400–3000K 暖调分层，配合斜阳出复古电影感'],
+      deliveryNote: '含一居平面、墙面分色、木质与五金选型及灯光收纳清单；老房电路与地板基层须现场复尺后确认。',
+      related: ["interior-wabi","interior-shanghai"]
+    },
+    'interior-french': {
+      specs: [['空间 / 面积', '改善两居 · 86㎡'], ['户型', '两室一厅 · 弧形门洞'], ['风格', '轻法式奶油 · 低饱和暖调'], ['方案范围', '平面 / 材质 / 灯光 / 收纳']],
+      highlights: ['弧形门洞、壁龛与柜体圆角统一半径，避免一处圆一处方', 'PU 线条压在 8–15mm，只勾轮廓不堆厚重雕花', '墙漆、柜门与砖同批比对色号，避免「三种白打架」'],
+      deliveryNote: '含两居平面、弧线收口、同色色卡与暖光点位；弧形门洞须确认墙体非承重后再改造。',
+      related: ["interior-wabi","interior-vintage"]
+    },
+    'interior-italian': {
+      specs: [['空间 / 面积', '改善三居 · 128㎡'], ['户型', '三室两厅 · LDK 横厅'], ['风格', '意式深色极简 · 材质碰撞'], ['方案范围', '平面 / 材质 / 灯光 / 收纳']],
+      highlights: ['黑岩板、黑镜、胡桃木与皮革交替，用反光与纹理避免整屋发闷', '电视墙保持安静，不做满墙岩板加格栅灯槽的固化造型', '深色空间先定基础照度，再叠加重点与氛围光'],
+      deliveryNote: '含横厅平面、悬浮电视墙与隐形门收口、木饰面对花标准及三层灯光方案；深色墙板建议先做样板段验收。',
+      related: ["interior-vintage","interior-shenzhen"]
     },
     'retail-hotpot': {
       specs: [['城市 / 面积', '上海静安 · 94㎡'], ['业态', '商场火锅餐饮店'], ['座位', '约 42 座（卡座 + 散座）'], ['方案范围', '平面 / 材质 / 导视 / VI 落地']],

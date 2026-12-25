@@ -14,7 +14,7 @@ const path = require('path');
 
 const BASE = __dirname;
 const SITE = 'https://baizevisual.dpdns.org';
-const VER = '20261225i';
+const VER = '20261226b';
 const DATE = '2026-12-25';
 
 const read = (p) => fs.readFileSync(path.join(BASE, p), 'utf8');
@@ -506,7 +506,7 @@ for (const p of ALL) {
 {
   const canonical = `${SITE}/cases/index.html`;
   const title = '全部案例档案｜平面设计、视频制作、AI 漫剧、室内设计与工装空间 - 白泽视觉';
-  const description = `浏览白泽视觉全部 ${ALL.length} 个自研概念案例：平面设计、商业广告片、AI 漫剧、面向一线城市中产的室内设计装修方案，以及餐饮咖啡茶饮工装空间方案；每个案例均含效果图、平面图纸、起点与结果、做法及交付清单。`;
+  const description = `浏览白泽视觉全部 ${ALL.length} 个自研概念案例：平面设计、商业广告片、AI 漫剧、不同风格的室内设计装修方案，以及餐饮咖啡茶饮工装空间方案；每个案例均含效果图、平面图纸、起点与结果、做法及交付清单。`;
   const jsonld = {
     '@context': 'https://schema.org',
     '@graph': [
@@ -690,14 +690,14 @@ const SERVICES = [
   {
     file: 'services/interior-design.html',
     kicker: 'SERVICE 04 / INTERIOR DESIGN',
-    h1: '室内设计｜<em>面向一线城市中产的改善型住宅装修方案</em>',
-    lead: '白泽视觉的室内设计面向北京、上海、广州、深圳、杭州等一线城市中产家庭，做自住改善、老房焕新与学区房扩容：不堆造型，先把采光、动线与收纳理顺，再统一材质色卡、灯光层次与软装清单。每套方案交付空间效果图、平面布置与动线图、材质色彩与灯光方案、收纳分区与预算结构，方便直接找工长施工或自行落地。',
-    tags: ['室内设计', '一线城市中产装修', '改善型住宅', '老房焕新', '学区房改造', '通顶收纳', '平面布置图', '软装清单'],
+    h1: '室内设计｜<em>小红书高赞风格的住宅方案与落地图纸</em>',
+    lead: '白泽视觉的室内设计按生活方式定制：老房焕新、改善三居、电竞房、新式公寓、侘寂奶油、轻法式奶油、中古复古与意式深色等风格都能做。先理顺采光、动线与收纳，再统一材质色卡、灯光层次与软装清单；每套方案交付空间效果图、平面布置与动线图、材质色彩与灯光方案、收纳分区与预算结构，方便直接找工长施工或自行落地。',
+    tags: ['室内设计', '电竞房设计', '新式公寓', '侘寂奶油风', '轻法式奶油', '中古复古风', '意式深色极简', '老房焕新', '改善型住宅', '平面布置图', '软装清单'],
     ghost: 'INTERIOR',
-    desc: '白泽视觉提供面向一线城市中产家庭的室内设计与装修方案：老房焕新、改善型三居、学区小三居的空间效果图、平面布置图、材质色彩与灯光方案、通顶收纳清单与预算结构。以上海静安 89㎡、深圳南山 118㎡、北京朝阳 76㎡ 三套自研概念方案展示方法，设计费按面积与改造范围单独评估。',
+    desc: '白泽视觉提供多风格室内设计与装修方案：老房焕新、改善三居、电竞房、新式公寓、侘寂奶油、轻法式奶油、中古复古与意式深色的空间效果图、平面布置图、材质色彩与灯光方案、通顶收纳清单与预算结构。站内 9 套自研概念方案展示方法，设计费按面积与改造范围单独评估。',
     cat: 'interior',
     table: [
-      ['改善型住宅方案', '面向一线城市中产自住需求：老房焕新、改善型三居、学区房紧凑改造，先解决采光、动线与收纳'],
+      ['多风格住宅方案', '按生活方式定制：老房焕新、改善三居、电竞房、新式公寓、侘寂奶油、轻法式奶油、中古复古与意式深色，先解决采光、动线与收纳'],
       ['平面布置与动线', '现场复尺、墙体与门窗调整建议、家具与柜体尺寸、入户到各功能区日常动线'],
       ['空间效果图', '客厅、主卧、餐厨、书房等关键空间的效果图，用于确认材质、颜色与整体氛围'],
       ['材质色彩与灯光', '全屋色卡与面积占比、地面墙面与柜门材质选型、基础 / 重点 / 氛围三层灯光色温'],
@@ -719,7 +719,7 @@ const SERVICES = [
     faqIds: [0, 2, 4, 5, 6],
     customPricing: true,
     pricingNote: '室内设计按建筑面积、房龄与改造范围单独评估',
-    pricingText: '不同于平面 / 视频标准套餐，装修方案涉及现场复尺、拆改与机电条件，设计费在沟通房屋情况后出具一页报价单。站内三套一线城市中产概念方案用于展示交付标准与审美方向，不代表已完成的真实住宅委托。'
+    pricingText: '不同于平面 / 视频标准套餐，装修方案涉及现场复尺、拆改与机电条件，设计费在沟通房屋情况后出具一页报价单。站内九套不同风格概念方案用于展示交付标准与审美方向，不代表已完成的真实住宅委托。'
   },
   {
     file: 'services/retail-design.html',
@@ -827,7 +827,7 @@ for (const s of SERVICES) {
     crumb: crumbs([['服务详情', '']], 1)
   });
   html += `    <div class="seo-main">
-      ${s.cat === 'graphic' ? renderGraphicKit(PROJECTS['hotpot-brand'], '../', '平面设计成品图集') : s.cat === 'interior' ? renderGraphicKit(PROJECTS['interior-shanghai'], '../', '室内设计成套方案图') : s.cat === 'retail' ? renderGraphicKit(PROJECTS['retail-hotpot'], '../', '工装空间成套方案图') : ''}
+      ${s.cat === 'graphic' ? renderGraphicKit(PROJECTS['hotpot-brand'], '../', '平面设计成品图集') : s.cat === 'interior' ? renderGraphicKit(PROJECTS['interior-esports'], '../', '室内设计成套方案图') : s.cat === 'retail' ? renderGraphicKit(PROJECTS['retail-hotpot'], '../', '工装空间成套方案图') : ''}
       <section class="seo-section">
         <div class="seo-section__head"><h2>服务范围</h2><span>WHAT WE DO</span></div>
         <table class="seo-table"><tbody>${s.table.map(([k, v]) => `<tr><th scope="row">${esc(k)}</th><td>${esc(v)}</td></tr>`).join('')}</tbody></table>
@@ -909,7 +909,7 @@ write('llms.txt', `# 白泽设计 · 白泽视觉 BAIZE VISUAL
 - 平面设计：超级符号与品牌定位、模块化 VI / LOGO 视觉识别、餐饮品牌全案、货架级包装设计、会卖货的菜单与海报版式、门店物料、电商与社媒视觉，含 Pantone 专色 / 烫金 UV / 击凸等印刷工艺落地
 - 视频制作（Seedance 2.6 影视级全 AI 制作、无需出镜与实拍）：商业广告片、美食 TVC、产品创意片、品牌形象片、抖音 / 视频号信息流短视频；30 秒连续镜头、4K 10-bit、原生多语言对白与环境拟音、最多 50 路参考锁定一致性，批量版本可切 Seedance 2.6 Flash
 - AI 漫剧：写实动画风格与纯真人写实风格，剧本、角色三视图、场景规范、分镜、Seedance 2.6 画面生成精修、配音配乐与竖版成片
-- 室内设计：面向一线城市中产改善型住宅，效果图、平面布置与动线、材质色彩与灯光、收纳清单与预算结构（详见 services/interior-design.html）
+- 室内设计：老房焕新、改善三居、电竞房、新式公寓、侘寂奶油、轻法式奶油、中古复古、意式深色等风格，效果图、平面布置与动线、材质色彩与灯光、收纳清单与预算结构（详见 services/interior-design.html）
 - 工装空间：餐饮、咖啡与茶饮门店的品牌一体化空间设计，店铺平面与动线、门头与室内效果图、导视陈列落位（详见 services/retail-design.html）
 
 ## 套餐与参考起价（按服务类型区分，按范围报价）
@@ -925,7 +925,7 @@ ${ALL.filter((p) => ['hotpot-brand', 'bbq-brand', 'coffee-film', 'ai-anime', 'in
 - 平面设计与餐饮品牌全案：${SITE}/services/graphic-design.html
 - 商业广告片与视频制作：${SITE}/services/video-production.html
 - AI 漫剧制作：${SITE}/services/ai-comic.html
-- 室内设计（一线城市中产装修方案）：${SITE}/services/interior-design.html
+- 室内设计（多风格住宅装修方案）：${SITE}/services/interior-design.html
 - 工装空间（店铺与商业空间）：${SITE}/services/retail-design.html
 - 常见问题（周期 / 报价 / 套餐 / 交付）：${SITE}/faq.html
 - 客户评价（注册后上传合作成品的图片或短视频，并写评价）：${SITE}/community.html

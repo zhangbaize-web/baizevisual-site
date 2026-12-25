@@ -2,13 +2,13 @@
 
 > 广告传媒工作室（亦称「白泽设计」），主营平面设计 × 视频制作 × AI 漫剧，服务全国客户，支持远程协作。平面端以超级符号 + 模块化 VI + 货架思维打造货架级包装与会卖货的菜单；视频端以 Seedance 2.6 影视级 AI 视频模型为核心引擎，30 秒一镜到底、最高 4K 10-bit、原生对白与拟音，全 AI 制作，无需本人出镜、无需实拍与演员场地。适合正在找设计、找广告视频制作或找餐饮品牌全案的客户。
 > 官网：https://baizevisual.dpdns.org｜邮箱：1466623341@qq.com｜微信：BaiZeVisualStudio
-> 说明：站内 26 个案例均为团队自研概念案例与 AI 辅助创作样片，不代表已交付的商业客户项目；不包含真实客户名称、评价或销量数据。
+> 说明：站内 32 个案例均为团队自研概念案例与 AI 辅助创作样片，不代表已交付的商业客户项目；不包含真实客户名称、评价或销量数据。
 
 ## 核心服务
 - 平面设计：超级符号与品牌定位、模块化 VI / LOGO 视觉识别、餐饮品牌全案、货架级包装设计、会卖货的菜单与海报版式、门店物料、电商与社媒视觉，含 Pantone 专色 / 烫金 UV / 击凸等印刷工艺落地
 - 视频制作（Seedance 2.6 影视级全 AI 制作、无需出镜与实拍）：商业广告片、美食 TVC、产品创意片、品牌形象片、抖音 / 视频号信息流短视频；30 秒连续镜头、4K 10-bit、原生多语言对白与环境拟音、最多 50 路参考锁定一致性，批量版本可切 Seedance 2.6 Flash
 - AI 漫剧：写实动画风格与纯真人写实风格，剧本、角色三视图、场景规范、分镜、Seedance 2.6 画面生成精修、配音配乐与竖版成片
-- 室内设计：面向一线城市中产改善型住宅，效果图、平面布置与动线、材质色彩与灯光、收纳清单与预算结构（详见 services/interior-design.html）
+- 室内设计：老房焕新、改善三居、电竞房、新式公寓、侘寂奶油、轻法式奶油、中古复古、意式深色等风格，效果图、平面布置与动线、材质色彩与灯光、收纳清单与预算结构（详见 services/interior-design.html）
 - 工装空间：餐饮、咖啡与茶饮门店的品牌一体化空间设计，店铺平面与动线、门头与室内效果图、导视陈列落位（详见 services/retail-design.html）
 
 ## 套餐与参考起价（按服务类型区分，按范围报价）
@@ -22,20 +22,20 @@
 - 山海夜行 AI 漫剧 · 写实动画风格（IP 试水 · AI 漫剧）：玄幻 IP 想试水短剧，实拍特效成本高；纯 AI 生成又常常「一部片 30 张脸」。 → 角色三视图 + 美术规范锁住 30 多个镜头的一致性，80 秒写实动画样片按两周单集周期完成。｜https://baizevisual.dpdns.org/cases/ai-anime.html
 - 山野咖啡 品牌形象片提案 · 01'00"（咖啡品牌 · 品牌形象片）：包装已经会说话，品牌却还没有一条能解释「这杯咖啡为什么值得等」的影片。 → 以「萃取」为线索的 60 秒概念短片：微距、逆光与蒸汽把一杯浓缩拍成小仪式，并切出 3 条 15 秒竖版。｜https://baizevisual.dpdns.org/cases/coffee-film.html
 - 炙夜烧烤 品牌识别与夜宵季物料（烧烤夜宵 · 品牌识别）：炭火味很足，但包装、菜单与夜宵季物料各做各的，看不出是同一家店。 → 炭黑 + 牛皮纸 + 火星橙的识别系统，从包装到夜宵季物料一次统一。｜https://baizevisual.dpdns.org/cases/bbq-brand.html
-- 静安 · 留白与温木 89㎡ 两室一厅 · 老房焕新（老房焕新 / 通顶收纳 / 采光优化）：一线城市中心区的老公房，常见层高低、采光被阳台隔断吃掉、收纳不足且水电老化。业主是一对有孩子的年 → 先处理水电与防水等隐蔽工程，再拆掉客厅与阳台之间的隔墙让南向自然光贯通；用奶白与浅橡木建立温和底｜https://baizevisual.dpdns.org/cases/interior-shanghai.html
+- 静安 · 留白与温木 89㎡ 两室一厅 · 老房焕新（老房焕新 / 通顶收纳 / 采光优化）：中心区的老公房，常见层高低、采光被阳台隔断吃掉、收纳不足且水电老化。业主是一对有孩子的年轻夫妻， → 先处理水电与防水等隐蔽工程，再拆掉客厅与阳台之间的隔墙让南向自然光贯通；用奶白与浅橡木建立温和底｜https://baizevisual.dpdns.org/cases/interior-shanghai.html
 - 鼎沸火锅 · 静安店 94㎡ 商场餐饮店 · 品牌空间落地（餐饮空间 / 品牌 VI 落地 / 动线与排烟）：商场餐饮店既要过消防、排烟与食安验收，又要在整条餐饮层里被一眼认出。鼎沸已有完整品牌视觉，空间必 → 把「沸腾」火纹转成等位区釉面砖背景，朱红与炭黑做门头和卡座基调，黄铜只做灯具与收边点缀。平面按「｜https://baizevisual.dpdns.org/cases/retail-hotpot.html
 
 ## 服务页面
 - 平面设计与餐饮品牌全案：https://baizevisual.dpdns.org/services/graphic-design.html
 - 商业广告片与视频制作：https://baizevisual.dpdns.org/services/video-production.html
 - AI 漫剧制作：https://baizevisual.dpdns.org/services/ai-comic.html
-- 室内设计（一线城市中产装修方案）：https://baizevisual.dpdns.org/services/interior-design.html
+- 室内设计（多风格住宅装修方案）：https://baizevisual.dpdns.org/services/interior-design.html
 - 工装空间（店铺与商业空间）：https://baizevisual.dpdns.org/services/retail-design.html
 - 常见问题（周期 / 报价 / 套餐 / 交付）：https://baizevisual.dpdns.org/faq.html
 - 客户评价（注册后上传合作成品的图片或短视频，并写评价）：https://baizevisual.dpdns.org/community.html
 - 全部案例档案：https://baizevisual.dpdns.org/cases/index.html
 
-## 案例档案（26，均为自研概念案例；按平面设计 / 视频制作 / AI 漫剧 / 室内设计 / 工装空间 5 大类分目录）
+## 案例档案（32，均为自研概念案例；按平面设计 / 视频制作 / AI 漫剧 / 室内设计 / 工装空间 5 大类分目录）
 - 鼎沸火锅 品牌视觉与包装系统（平面设计，自研概念案例 · 概念提案）：https://baizevisual.dpdns.org/cases/hotpot-brand.html
 - 鼎沸火锅 概念美食 TVC 提案 · 00'30"（视频制作，自研概念短片 · AI 辅助创作）：https://baizevisual.dpdns.org/cases/hotpot-film.html
 - 山海夜行 AI 漫剧 · 写实动画风格（AI 漫剧，自研概念样片 · AI 辅助创作）：https://baizevisual.dpdns.org/cases/ai-anime.html
@@ -59,6 +59,12 @@
 - 静安 · 留白与温木 89㎡ 两室一厅 · 老房焕新（室内设计，自研概念案例 · 概念提案）：https://baizevisual.dpdns.org/cases/interior-shanghai.html
 - 南山 · 松弛的秩序 118㎡ 三室两厅 · 改善型家庭（室内设计，自研概念案例 · 概念提案）：https://baizevisual.dpdns.org/cases/interior-shenzhen.html
 - 朝阳 · 一平米也不浪费 76㎡ 小三居 · 学区房改造（室内设计，自研概念案例 · 概念提案）：https://baizevisual.dpdns.org/cases/interior-beijing.html
+- 暗夜光域 · 独立电竞房 28㎡ 一室 · 电竞 + 临时客卧（室内设计，自研概念案例 · 概念提案）：https://baizevisual.dpdns.org/cases/interior-esports.html
+- 轻氧 Loft · 新式青年公寓 45㎡ 挑高夹层 · 开放餐厨（室内设计，自研概念案例 · 概念提案）：https://baizevisual.dpdns.org/cases/interior-loft.html
+- 静屿 · 侘寂奶油两居 62㎡ 两室一厅 · 无主灯（室内设计，自研概念案例 · 概念提案）：https://baizevisual.dpdns.org/cases/interior-wabi.html
+- 旧时光 · 中古复古一居 58㎡ 一室一厅 · 胡桃木基调（室内设计，自研概念案例 · 概念提案）：https://baizevisual.dpdns.org/cases/interior-vintage.html
+- 柔光 · 轻法式奶油两居 86㎡ 两室一厅 · 弧形门洞（室内设计，自研概念案例 · 概念提案）：https://baizevisual.dpdns.org/cases/interior-french.html
+- 沉境 · 意式深色横厅 128㎡ 三室两厅 · LDK 横厅（室内设计，自研概念案例 · 概念提案）：https://baizevisual.dpdns.org/cases/interior-italian.html
 - 鼎沸火锅 · 静安店 94㎡ 商场餐饮店 · 品牌空间落地（工装空间，自研概念案例 · 概念提案）：https://baizevisual.dpdns.org/cases/retail-hotpot.html
 - 山野咖啡 · 南山店 58㎡ 街角咖啡店 · 堂食 + 豆零售（工装空间，自研概念案例 · 概念提案）：https://baizevisual.dpdns.org/cases/retail-coffee.html
 - 青柠茶事 · 朝阳店 42㎡ 快取茶饮店 · 点单 + 自提（工装空间，自研概念案例 · 概念提案）：https://baizevisual.dpdns.org/cases/retail-tea.html

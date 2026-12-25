@@ -487,6 +487,233 @@ html.js .reveal.is-visible {
   transform: scaleX(1);
 }
 
+/* 顶部导航「精选案例」下拉子目录 */
+.nav__item--drop {
+  position: relative;
+}
+
+.nav__link--drop {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+}
+
+.nav__caret {
+  display: inline-block;
+  font-size: 10px;
+  line-height: 1;
+  transform: translateY(1px);
+  transition: transform 0.24s ease;
+}
+
+.nav__item--drop:hover .nav__caret,
+.nav__item--drop.is-open .nav__caret {
+  transform: translateY(1px) rotate(180deg);
+}
+
+.nav__drop {
+  position: absolute;
+  top: calc(100% + 14px);
+  left: 50%;
+  z-index: 120;
+  width: 396px;
+  padding: 14px;
+  background: var(--paper);
+  color: var(--ink);
+  border: 1px solid rgba(24, 24, 21, 0.14);
+  border-radius: 8px;
+  box-shadow: 0 24px 60px rgba(14, 14, 12, 0.28);
+  opacity: 0;
+  visibility: hidden;
+  transform: translate(-50%, -8px);
+  transition: opacity 0.2s ease, transform 0.24s var(--ease), visibility 0.2s;
+}
+
+.nav__drop::before {
+  content: "";
+  position: absolute;
+  top: -14px;
+  left: 0;
+  right: 0;
+  height: 14px;
+}
+
+.nav__item--drop:hover .nav__drop,
+.nav__item--drop:focus-within .nav__drop,
+.nav__item--drop.is-open .nav__drop {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, 0);
+}
+
+.nav__drop__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 4px 8px 12px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 6px;
+}
+
+.nav__drop__head span {
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+
+.nav__drop__head small {
+  color: #7A7266;
+  font-size: 10px;
+  letter-spacing: 0.1em;
+}
+
+.nav__drop__item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 8px;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.nav__drop__item:hover,
+.nav__drop__item:focus-visible {
+  background: rgba(184, 58, 43, 0.08);
+}
+
+.nav__drop__item img {
+  flex: none;
+  width: 52px;
+  height: 40px;
+  object-fit: cover;
+  border-radius: 3px;
+  background: #EDE4D4;
+}
+
+.nav__drop__text {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.nav__drop__text b {
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.nav__drop__text em {
+  overflow: hidden;
+  color: #7A7266;
+  font-size: 11px;
+  font-style: normal;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.nav__drop__num {
+  margin-left: auto;
+  color: var(--flame);
+  font-family: var(--font-serif);
+  font-size: 14px;
+  font-style: italic;
+}
+
+.nav__drop__styles {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 10px 10px 72px;
+  border-bottom: 1px dashed var(--line);
+  margin: 0 8px 6px;
+}
+
+.nav__drop__styles-label {
+  color: #7A7266;
+  font-size: 10px;
+  letter-spacing: 0.08em;
+}
+
+.nav__drop__styles button {
+  padding: 3px 8px;
+  border: 1px solid rgba(24, 24, 21, 0.16);
+  border-radius: 99px;
+  background: transparent;
+  color: var(--ink);
+  font-size: 11px;
+  cursor: pointer;
+  transition: background-color 0.18s ease, border-color 0.18s ease;
+}
+
+.nav__drop__styles button:hover {
+  border-color: var(--flame);
+  background: rgba(184, 58, 43, 0.08);
+}
+
+.nav__drop__all {
+  display: block;
+  width: 100%;
+  margin-top: 6px;
+  padding: 10px 8px 4px;
+  border: 0;
+  border-top: 1px solid var(--line);
+  background: transparent;
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 700;
+  text-align: right;
+  cursor: pointer;
+}
+
+.nav__drop__all:hover {
+  color: var(--flame);
+}
+
+@media (max-width: 1120px) and (min-width: 901px) {
+  .nav__drop {
+    left: auto;
+    right: -24px;
+    transform: translate(0, -8px);
+  }
+  .nav__item--drop:hover .nav__drop,
+  .nav__item--drop:focus-within .nav__drop,
+  .nav__item--drop.is-open .nav__drop {
+    transform: translate(0, 0);
+  }
+}
+
+.menu-dialog__sub {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 16px 0 20px;
+  border-bottom: 1px solid rgba(243, 239, 230, 0.14);
+}
+
+.menu-dialog__sub button {
+  padding: 7px 12px;
+  border: 1px solid rgba(243, 239, 230, 0.22);
+  border-radius: 99px;
+  background: transparent;
+  color: var(--paper);
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.menu-dialog__sub button:hover {
+  border-color: var(--acid);
+  color: var(--acid);
+}
+
 .site-header__actions {
   display: flex;
   align-items: center;
@@ -6600,7 +6827,7 @@ body.is-locked .inquiry-widget {
   }
 }
 
-/* ---------- 19. Copy audit refinements (20261225i) ---------- */
+/* ---------- 19. Copy audit refinements (20261226b) ---------- */
 .packages__grid {
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
@@ -6727,7 +6954,7 @@ body.is-locked .inquiry-widget {
   }
 }
 
-/* ---------- 20. Poster tile in graphic service card (20261225i) ---------- */
+/* ---------- 20. Poster tile in graphic service card (20261226b) ---------- */
 .mosaic__item--poster {
   display: flex;
   align-items: center;
@@ -6749,7 +6976,7 @@ body.is-locked .inquiry-widget {
   transform: scale(1.035);
 }
 
-/* ---------- 21. Interior / retail categories & work subdirectories (20261225i) ---------- */
+/* ---------- 21. Interior / retail categories & work subdirectories (20261226b) ---------- */
 .project__cat--interior {
   background: #C9A87E;
   color: #241F19;
