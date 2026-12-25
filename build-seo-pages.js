@@ -3,7 +3,7 @@
  * 白泽视觉 SEO 静态页面生成器
  * 从 index.html（FAQ 区块）与 script.js（PROJECTS / DETAIL_EXTRAS）生成：
  *   - cases/index.html 与 cases/<id>.html（按 5 大设计类别分目录的可索引案例档案页）
- *   - services/graphic-design.html、video-production.html、ai-comic.html、interior-design.html、retail-design.html
+ *   - services/graphic-design.html、video-production.html、interior-design.html、retail-design.html
  *   - faq.html
  *   - sitemap.xml、llms.txt
  * 并同步首页 FAQPage 结构化数据。
@@ -14,7 +14,7 @@ const path = require('path');
 
 const BASE = __dirname;
 const SITE = 'https://baizevisual.dpdns.org';
-const VER = '20261226c';
+const VER = '20261226d';
 const DATE = '2026-12-25';
 
 const read = (p) => fs.readFileSync(path.join(BASE, p), 'utf8');
@@ -72,9 +72,9 @@ const EXTRAS = extractObject(js, 'DETAIL_EXTRAS');
 const META = extractObject(js, 'CASE_META');
 const IDS = Object.keys(PROJECTS).sort((a, b) => PROJECTS[a].index - PROJECTS[b].index);
 
-const CAT_LABEL = { all: '全部案例', graphic: '平面设计', video: '视频制作', ai: 'AI 漫剧', interior: '室内设计', retail: '工装空间' };
-const CAT_EN = { graphic: 'GRAPHIC DESIGN', video: 'VIDEO PRODUCTION', ai: 'AI COMIC DRAMA', interior: 'INTERIOR DESIGN', retail: 'COMMERCIAL SPACE' };
-const CAT_ORDER = ['graphic', 'video', 'ai', 'interior', 'retail'];
+const CAT_LABEL = { all: '全部案例', graphic: '平面设计', video: '视频制作', interior: '室内设计', retail: '工装空间' };
+const CAT_EN = { graphic: 'GRAPHIC DESIGN', video: 'VIDEO PRODUCTION', interior: 'INTERIOR DESIGN', retail: 'COMMERCIAL SPACE' };
+const CAT_ORDER = ['graphic', 'video', 'interior', 'retail'];
 const SAMPLE_EXCEPTIONS = { 'bbq-film': '含夜拍合成', 'nova-headphones': '含 3D / CG 合成' };
 
 function projectOf(id) {
@@ -87,12 +87,10 @@ function projectOf(id) {
   p.page = `cases/${id}.html`;
   p.concept = true;
   p.badge =
-    p.category === 'ai'
-      ? '自研概念样片 · AI 辅助创作'
-      : p.category === 'video'
-        ? '自研概念短片 · AI 辅助创作'
-        : '自研概念案例 · 概念提案';
-  if (p.category === 'video' || p.category === 'ai') {
+    p.category === 'video'
+      ? '自研概念短片 · AI 辅助创作'
+      : '自研概念案例 · 概念提案';
+  if (p.category === 'video') {
     p.video = `assets/video/cases/${id}.mp4`;
     p.videoPoster = `assets/video/cases/${id}.jpg`;
   }
@@ -123,7 +121,7 @@ const PACKAGES = [
     revision: '2 轮（主视觉确认后 1 轮集中修改 + 成片交付前 1 轮细节微调）',
     includes: ['新品主视觉 1 套：超级符号延展的横版 + 竖版，适配门店屏与线上', '社媒图 6–9 张：方图 / 竖图按平台裁切', '15 秒竖版短视频 1 条：Seedance 2.6 影视级全 AI 制作，分镜、AI 影像生成、电影感调色、字幕与原生音效，无需出镜', '封面、投放文案与首屏 3 秒钩子建议'],
     excludes: '达人投放与媒介预算、产品包装重做、真人实拍与出镜',
-    adds: '追加 15 秒切片 ×2、包装 / 菜单联动、AI 漫剧单集'
+    adds: '追加 15 秒切片 ×2、包装 / 菜单联动'
   },
   {
     no: '03',
@@ -134,10 +132,10 @@ const PACKAGES = [
     revision: '2 轮（方向 / 分镜确认后 1 轮集中修改 + 交付前 1 轮细节微调）',
     includes: ['品牌焕新：品牌诊断（现有视觉与触点梳理）+ 超级符号与核心识别焕新（LOGO / 色彩 / 字体 / 版式整体或局部）+ 高频物料 3–5 件', '单条美食 TVC：创意脚本与分镜 + Seedance 2.6 影视级 AI 影像（美食微距、蒸汽与慢镜氛围，4K 10-bit，无需出镜与实拍）', 'TVC 成片：15 / 30 秒主片 + 2 条竖版切片，含电影感调色、原生拟音配乐与字幕'],
     excludes: '媒介投放费、真人实拍与出镜、三维动画与复杂特效',
-    adds: '追加竖版切片 ×3、AI 漫剧单集、包装 / 菜单联动'
+    adds: '追加竖版切片 ×3、包装 / 菜单联动'
   }
 ];
-/* 按服务类型区分套餐，避免 AI 漫剧 / 视频页出现餐饮 VI 套餐 */
+/* 按服务类型区分套餐，避免服务页出现不相关的套餐 */
 const SERVICE_PACKAGES = {
   graphic: [
     PACKAGES[0],
@@ -169,7 +167,7 @@ const SERVICE_PACKAGES = {
       revision: '2 轮（方向 / 分镜确认后 1 轮集中修改 + 交付前 1 轮细节微调）',
       includes: ['创意脚本与分镜 + Seedance 2.6 影视级 AI 影像（美食微距、蒸汽与慢镜氛围，4K 10-bit，无需本人出镜、无需实拍）', '15 / 30 秒主片 1 条，含剪辑、电影感调色、原生拟音配乐与字幕', '竖版切片 2 条，适配社媒与门店屏'],
       excludes: '媒介投放费、真人实拍与出镜、三维动画与复杂特效',
-      adds: '追加竖版切片 ×3、AI 漫剧单集、包装 / 菜单联动'
+      adds: '追加竖版切片 ×3、包装 / 菜单联动'
     },
     {
       id: 'brand-film', no: '03', name: '品牌传播片 / 多平台成片包', type: '视频制作 / 商业广告片',
@@ -178,36 +176,7 @@ const SERVICE_PACKAGES = {
       revision: '2 轮（脚本与分镜确认后 1 轮集中修改 + 交付前 1 轮细节微调）',
       includes: ['品牌脚本、分镜与 Seedance 2.6 影视级 AI 影像（门店场景、产品微距与氛围画面，单段最长 30 秒，无需出镜与实拍）', '30 秒主片 1 条 + 30 秒延展版（由两段 30 秒镜头组接，最长 60 秒），含电影感调色、原生音效配乐、字幕与基础动效', '多平台竖版切片 4 条 + 封面模板'],
       excludes: '媒介投放费、真人实拍与出镜、三维动画与复杂特效',
-      adds: '多语种配音、AI 漫剧单集、平面主视觉联动'
-    }
-  ],
-  ai: [
-    {
-      id: 'ai-pilot', no: '01', name: 'AI 漫剧单集样片', type: 'AI 漫剧 / 剧情短片',
-      fit: '先验证风格、角色与节奏，再决定连载',
-      price: '¥6,800 起', cycle: '1–2 周',
-      revision: '2 轮（角色设定 / 分镜确认后 1 轮 + 成片交付前 1 轮细节微调）',
-      includes: ['60–90 秒竖屏成片 1 集，约 25–40 个镜头', '剧本改编与分镜、主角 1–2 位角色设定与场景资产', '配音 / 配乐 / 音效 / 字幕，交付可发布的成片与封面'],
-      excludes: '真人实拍、三维建模、超过 2 位主要角色的群戏、后续集数',
-      adds: '追加角色、续集单集、多语种配音、竖版切片与封面延展'
-    },
-    {
-      id: 'ai-trial', no: '02', name: 'AI 漫剧试播集（3 集）', type: 'AI 漫剧试播集（3 集）',
-      fit: '账号起号、连续剧情测试',
-      price: '¥16,800 起（3 集打包）', cycle: '2–3 周',
-      revision: '3 轮（角色与分镜确认后 1 轮集中修改 + 每集交付前 1 轮微调）',
-      includes: ['3 集 × 60–90 秒竖屏成片，约 60–120 个镜头', '统一角色与场景资产库、贯穿试播集的剧本与分镜', '统一声音风格、配音配乐字幕，附系列封面与切片', '2 集可按单集 ¥6,800 × 2 计（¥13,600）；3 集打包 ¥16,800，比单买省 ¥3,600'],
-      excludes: '真人实拍、三维建模、大群戏与复杂打斗、投放预算',
-      adds: '追加集数、角色扩展、多语种配音、宣发物料联动'
-    },
-    {
-      id: 'ai-series', no: '03', name: 'AI 漫剧整季 / 连载定制', type: 'AI 漫剧 / 剧情短片',
-      fit: '有稳定更新计划的品牌号或内容号',
-      price: '按集数与制作规格报价', cycle: '4 周起，按更新节奏排期',
-      revision: '每集 2 轮（分镜确认后 1 轮 + 成片交付前 1 轮）',
-      includes: ['整季剧本拆解、角色与场景资产库、统一视觉 / 声音规范', '按约定集数交付 60–90 秒竖屏成片，逐集校色与一致性检查', '连载封面、切片与发布节奏建议'],
-      excludes: '真人实拍、三维建模、大群戏与复杂打斗、平台投放预算',
-      adds: '追加角色与支线、多语种版本、配套平面 / 短视频宣发'
+      adds: '多语种配音、平面主视觉联动'
     }
   ],
   interior: [
@@ -338,7 +307,7 @@ function head({ title, description, canonical, ogImage = `${SITE}/assets/images/
     <nav class="seo-topbar__nav" aria-label="页面导航">
       <a href="${prefix}services/graphic-design.html">平面设计</a>
       <a href="${prefix}services/video-production.html">视频制作</a>
-      <a href="${prefix}services/ai-comic.html">AI 漫剧</a>
+      
           <a href="${prefix}cases/index.html">案例档案</a>
           <a href="${prefix}faq.html">常见问题</a>
           <a href="${prefix}community.html">客户评价</a>
@@ -390,7 +359,7 @@ function foot(depth = 1, caseId = '') {
   </section>
   <footer class="seo-footer">
     <div class="seo-footer__inner">
-      <span>© 2026 白泽设计·白泽视觉 BAIZE VISUAL · 广告传媒工作室 · 平面设计 × 视频制作 × AI 漫剧</span>
+      <span>© 2026 白泽设计·白泽视觉 BAIZE VISUAL · 广告传媒工作室 · 设计（平面 / 室内 / 工装）× 视频（商业广告片）</span>
       <span><a href="${prefix}">返回首页</a> · <a href="${prefix}cases/index.html">全部案例</a> · <a href="${prefix}index.html#packages">套餐与起价</a> · <a href="${prefix}faq.html">常见问题</a> · <a href="${prefix}community.html">客户评价</a> · <a href="${prefix}sitemap.xml">站点地图</a></span>
     </div>
   </footer>
@@ -461,7 +430,7 @@ for (const p of ALL) {
         </figure>
         <div class="case-notice" role="note">
           <strong>${esc(p.badge)}</strong>
-          <p>本页为团队自研概念案例${p.category === 'ai' ? '与 AI 辅助创作样片' : p.category === 'video' ? '与 AI 辅助创作概念短片' : p.category === 'interior' || p.category === 'retail' ? '与空间装修概念方案' : '与概念提案'}，用于展示方法、审美与交付标准；非真实客户委托，正式商业项目在取得客户授权后脱敏展示。${SAMPLE_EXCEPTIONS[p.id] ? `<br><strong>样片说明：</strong>本样片${SAMPLE_EXCEPTIONS[p.id]}，不在全 AI 标准套餐内，同类需求可单独评估。` : ''}</p>
+          <p>本页为团队自研概念案例${p.category === 'video' ? '与 AI 辅助创作概念短片' : p.category === 'interior' || p.category === 'retail' ? '与空间装修概念方案' : '与概念提案'}，用于展示方法、审美与交付标准；非真实客户委托，正式商业项目在取得客户授权后脱敏展示。${SAMPLE_EXCEPTIONS[p.id] ? `<br><strong>样片说明：</strong>本样片${SAMPLE_EXCEPTIONS[p.id]}，不在全 AI 标准套餐内，同类需求可单独评估。` : ''}</p>
         </div>
         <div class="case-consult">
           <a class="btn btn--ink" href="../index.html?case=${p.id}#contact">咨询类似项目（已带入案例名） ↗</a>
@@ -554,8 +523,8 @@ for (const p of ALL) {
 /* ---------- 2. 案例目录页 ---------- */
 {
   const canonical = `${SITE}/cases/index.html`;
-  const title = '全部案例档案｜平面设计、视频制作、AI 漫剧、室内设计与工装空间 - 白泽视觉';
-  const description = `浏览白泽视觉全部 ${ALL.length} 个自研概念案例：平面设计、商业广告片、AI 漫剧、不同风格的室内设计装修方案，以及餐饮咖啡茶饮工装空间方案；每个案例均含效果图、平面图纸、起点与结果、做法及交付清单。`;
+  const title = '全部案例档案｜平面设计、视频制作、室内设计与工装空间 - 白泽视觉';
+  const description = `浏览白泽视觉全部 ${ALL.length} 个自研概念案例：平面设计、商业广告片、不同风格的室内设计装修方案，以及餐饮咖啡茶饮工装空间方案；每个案例均含效果图、平面图纸、起点与结果、做法及交付清单。`;
   const jsonld = {
     '@context': 'https://schema.org',
     '@graph': [
@@ -579,7 +548,7 @@ for (const p of ALL) {
   html += hero({
     kicker: `SELECTED WORK / ${ALL.length} CASES`,
     title: '全部案例<em>档案</em>',
-    lead: `按 5 个设计大类子目录浏览白泽视觉的 ${ALL.length} 个自研概念案例：平面设计、视频制作、AI 漫剧、室内设计与工装空间。每个案例都有独立页面，完整记录「起点 → 结果」、课题、做法、成套效果图与平面图纸、交付清单；所有案例均为概念提案或 AI 辅助创作样片，用于展示方法与交付标准。`,
+    lead: `按 4 个设计大类子目录浏览白泽视觉的 ${ALL.length} 个自研概念案例：平面设计、视频制作、室内设计与工装空间。每个案例都有独立页面，完整记录「起点 → 结果」、课题、做法、成套效果图与平面图纸、交付清单；所有案例均为概念提案或 AI 辅助创作样片，用于展示方法与交付标准。`,
     tags: [`全部 ${ALL.length}`, ...CAT_ORDER.map((c) => `${CAT_LABEL[c]} ${String(ALL.filter((p) => p.category === c).length).padStart(2, '0')}`), '自研概念案例'],
     ghost: 'WORK',
     crumb: crumbs([['案例档案', '']], 1)
@@ -605,8 +574,8 @@ for (const p of ALL) {
 /* ---------- 3. FAQ 页 ---------- */
 {
   const canonical = `${SITE}/faq.html`;
-  const title = '常见问题｜餐饮品牌设计、广告片与 AI 漫剧的周期、报价与交付 - 白泽视觉';
-  const description = '白泽视觉常见问题：餐饮品牌设计、商业广告片与 AI 漫剧的参考起价、制作周期、修改轮次、交付清单、付款方式、合同与发票、异地协作。参考起价 ¥4,800 起，可签合同、可开票。';
+  const title = '常见问题｜餐饮品牌设计、广告片与短视频的周期、报价与交付 - 白泽视觉';
+  const description = '白泽视觉常见问题：餐饮品牌设计、商业广告片的参考起价、制作周期、修改轮次、交付清单、付款方式、合同与发票、异地协作。参考起价 ¥4,800 起，可签合同、可开票。';
   const jsonld = {
     '@context': 'https://schema.org',
     '@graph': [crumbJson([['常见问题', canonical]], 'faq.html'), FAQ_JSON]
@@ -616,7 +585,7 @@ for (const p of ALL) {
     kicker: 'FAQ / 常见问题',
     title: '合作之前，<em>你大概会问这些</em>',
     lead: '这里把服务范围、套餐与参考起价、制作周期、修改轮次、交付标准、付款与开票一次说清楚。还有具体问题，直接提交需求单、发邮件或加微信；主创会在 1–2 个工作日内先回方向与范围，再给报价。',
-    tags: ['平面设计报价', '广告片周期', '餐饮品牌设计', 'AI 漫剧'],
+    tags: ['平面设计报价', '广告片周期', '餐饮品牌设计'],
     ghost: 'FAQ',
     crumb: crumbs([['常见问题', '']], 0),
     depth: 0
@@ -632,7 +601,6 @@ for (const p of ALL) {
         <div class="seo-card-grid">
           <a class="seo-card" href="services/graphic-design.html"><div class="seo-card__body"><div class="seo-card__meta"><span>GRAPHIC</span><span>服务详情</span></div><h3>平面设计与餐饮品牌全案</h3><p>品牌识别、包装菜单、门店物料与交付清单</p></div></a>
           <a class="seo-card" href="services/video-production.html"><div class="seo-card__body"><div class="seo-card__meta"><span>VIDEO</span><span>服务详情</span></div><h3>商业广告片与短视频制作</h3><p>全 AI 视频制作、无需出镜，脚本到多平台成片</p></div></a>
-          <a class="seo-card" href="services/ai-comic.html"><div class="seo-card__body"><div class="seo-card__meta"><span>AI COMIC</span><span>服务详情</span></div><h3>AI 漫剧制作</h3><p>写实动画与纯真人写实两种风格</p></div></a>
         </div>
       </section>
     </div>
@@ -672,7 +640,7 @@ const SERVICES = [
       ['03', '系统延展', '用模块化 VI 从核心符号延展到包装、菜单、门店与线上物料，保持跨场景一致又高效复用。'],
       ['04', '印前交付', '按印刷与线上用途分文件夹整理源文件、切图与专色 / 工艺说明，协助落地。']
     ],
-    faqIds: [0, 2, 4, 5, 6]
+    faqIds: [0, 2, 3, 4, 5]
   },
   {
     file: 'services/video-production.html',
@@ -703,42 +671,11 @@ const SERVICES = [
       ['03', 'Seedance 2.6 生成与后期', '逐镜头生成并精修画面一致性，完成剪辑、电影感调色、原生音效与配乐混音。'],
       ['04', '多版本交付', '按投放平台切出横竖版本，附封面与字幕规范，协助上线。']
     ],
-    faqIds: [1, 2, 4, 5, 6, 10]
-  },
-  {
-    file: 'services/ai-comic.html',
-    kicker: 'SERVICE 03 / AI COMIC DRAMA',
-    h1: 'AI 漫剧制作｜<em>写实动画与纯真人写实风格，影视级生成</em>',
-    lead: '白泽视觉做两种风格的 AI 漫剧：写实动画风格（玄幻、古风、武侠、悬疑）与纯真人写实风格（都市情感、生活、悬疑）。先用一集样片验证风格、角色与节奏——单集样片 ¥6,800 起（1–2 周）；试播集 3 集打包 ¥16,800（单集 ¥6,800，分买 ¥20,400；2 集按单集价 ¥13,600），整季 / 连载按集数与规格报价。全流程覆盖剧本、角色三视图 / 场景资产库、分镜、Seedance 2.6 逐镜头生成与精修、配音配乐与竖版成片。',
-    tags: ['AI 漫剧制作', '写实动画', '纯真人写实', 'Seedance 2.6', 'AI 短剧', '角色设定', '竖屏连载'],
-    ghost: 'AI',
-    desc: '白泽视觉提供写实动画与纯真人写实两种风格的 AI 漫剧制作：剧本、角色三视图、场景资产、分镜、Seedance 2.6 逐镜头生成精修、配音配乐与竖版成片。适合先试一集再决定周更：单集样片 ¥6,800 起、3 集试播集打包 ¥16,800、整季按集数定制。',
-    cat: 'ai',
-    table: [
-      ['写实动画风格', '国漫电影级材质与光影，人物适度风格化，适合玄幻、古风、武侠、悬疑题材'],
-      ['纯真人写实风格', '真实皮肤、手部与光影质感，贴近实拍剧集，适合都市情感、生活与悬疑题材'],
-      ['前期设定', '剧本与分集梗概、人物小传、角色三视图与表情库、场景与光影 LUT 规范'],
-      ['画面制作', '关键帧概念图锁定 → Seedance 2.6 图生视频与多参考延展镜头（最多 50 路参考）→ 逐镜头校正朝向与一致性 → 逐帧精修'],
-      ['声音与交付', '原生对白 / 后期配音、环境音、原创配乐、EP 成片与竖版切片、追更预告与平台封面']
-    ],
-    deliverables: [
-      '世界观、人物小传与分集剧本 / 梗概',
-      '角色三视图、表情库与场景美术规范（保证连载一致性）',
-      '分镜脚本与镜头运动设计',
-      'Seedance 2.6 影视级生成 + 逐帧精修的单集成片与竖版切片 × 3',
-      '配音、环境音、配乐、字幕、追更预告与平台封面'
-    ],
-    steps: [
-      ['01', '定题材与风格', '确认写实动画或纯真人写实、受众平台与更新节奏，完成剧本与角色设定。'],
-      ['02', '锁定美术规范', '先产出角色三视图、表情库与场景概念图，作为所有镜头的统一基准。'],
-      ['03', '逐镜头生成精修', '用 Seedance 2.6 参考素材能力保持人物与场景一致，逐帧校正五官、手部、服饰与建筑。'],
-      ['04', '成片与连载包装', '完成剪辑、配音配乐、调色与封面切片，交付可发布的竖屏内容。']
-    ],
-    faqIds: [3, 4, 5, 6]
+    faqIds: [1, 2, 3, 4, 5, 9]
   },
   {
     file: 'services/interior-design.html',
-    kicker: 'SERVICE 04 / INTERIOR DESIGN',
+    kicker: 'SERVICE 03 / INTERIOR DESIGN',
     h1: '室内设计｜<em>小红书高赞风格的住宅方案与落地图纸</em>',
     lead: '白泽视觉的室内设计按生活方式定制：老房焕新、改善三居、电竞房、新式公寓、侘寂奶油、轻法式奶油、中古复古与意式深色等风格都能做。先理顺采光、动线与收纳，再统一材质色卡、灯光层次与软装清单；每套方案交付空间效果图、平面布置与动线图、材质色彩与灯光方案、收纳分区与预算结构，方便直接找工长施工或自行落地。',
     tags: ['室内设计', '电竞房设计', '新式公寓', '侘寂奶油风', '轻法式奶油', '中古复古风', '意式深色极简', '老房焕新', '改善型住宅', '平面布置图', '软装清单'],
@@ -765,14 +702,14 @@ const SERVICES = [
       ['03', '效果图与材质灯光', '统一材质色卡、灯光色温与软装基调，避免东拼西凑。'],
       ['04', '清单化交付', '交付柜体分格、收纳清单、预算结构与施工提示，方便本地工长落地。']
     ],
-    faqIds: [0, 2, 4, 5, 6],
+    faqIds: [0, 2, 3, 4, 5],
     customPricing: false,
     pricingNote: '室内设计按建筑面积、房龄与改造范围单独评估',
     pricingText: '不同于平面 / 视频标准套餐，装修方案涉及现场复尺、拆改与机电条件，设计费在沟通房屋情况后出具一页报价单。站内九套不同风格概念方案用于展示交付标准与审美方向，不代表已完成的真实住宅委托。'
   },
   {
     file: 'services/retail-design.html',
-    kicker: 'SERVICE 05 / COMMERCIAL SPACE',
+    kicker: 'SERVICE 04 / COMMERCIAL SPACE',
     h1: '工装空间｜<em>餐饮、咖啡与茶饮门店的品牌一体化设计</em>',
     lead: '白泽视觉的工装空间面向要开店的餐饮与新消费品牌：把已经做好的 LOGO、配色与包装语言直接转译成门头、等位区、吧台、导视和陈列。先定消防、排烟、点单与出餐动线，再定材质灯光和打卡点，让顾客线上认得出、线下愿意进、进店拍得出。鼎沸火锅、山野咖啡、青柠茶事三套自研概念门店方案展示完整做法。',
     tags: ['工装设计', '店铺设计', '餐饮空间设计', '咖啡店设计', '茶饮门店', '门头设计', '品牌 VI 落地', '导视陈列'],
@@ -799,7 +736,7 @@ const SERVICES = [
       ['03', '门头与空间效果图', '把品牌超级符号与配色转译成门头、等位区、吧台和打卡点。'],
       ['04', '导视落地清单', '交付材质灯光与导视陈列清单，与包装、菜单和外卖物料统一核对。']
     ],
-    faqIds: [0, 2, 4, 5, 6],
+    faqIds: [0, 2, 3, 4, 5],
     customPricing: false,
     pricingNote: '工装空间按场地条件、业态与面积单独评估',
     pricingText: '门店设计须先核对消防、排烟、食安与物业要求，设计费在了解场地与经营需求后出具一页报价单。站内三套概念门店方案用于展示「品牌 + 空间」一体化方法，不代表已完成的真实门店委托；施工、设备与制作费不含。'
@@ -931,7 +868,6 @@ const PAGES = [
   ['', '1.0', 'weekly'],
   ['services/graphic-design.html', '0.9', 'monthly'],
   ['services/video-production.html', '0.9', 'monthly'],
-  ['services/ai-comic.html', '0.8', 'monthly'],
   ['cases/index.html', '0.9', 'weekly'],
   ...ALL.map((p) => [p.page, '0.7', 'monthly']),
   ['faq.html', '0.7', 'monthly'],
@@ -950,43 +886,40 @@ ${PAGES.map(([p, pr, cf]) => `  <url>
 
 write('llms.txt', `# 白泽设计 · 白泽视觉 BAIZE VISUAL
 
-> 广告传媒工作室（亦称「白泽设计」），主营平面设计 × 视频制作 × AI 漫剧，服务全国客户，支持远程协作。平面端以超级符号 + 模块化 VI + 货架思维打造货架级包装与会卖货的菜单；视频端以 Seedance 2.6 影视级 AI 视频模型为核心引擎，30 秒一镜到底、最高 4K 10-bit、原生对白与拟音，全 AI 制作，无需本人出镜、无需实拍与演员场地。适合正在找设计、找广告视频制作或找餐饮品牌全案的客户。
+> 广告传媒工作室（亦称「白泽设计」），主营设计（平面设计 / 室内设计 / 工装空间）× 视频（商业广告片 / 美食 TVC / 品牌传播片），服务全国客户，支持远程协作。平面端以超级符号 + 模块化 VI + 货架思维打造货架级包装与会卖货的菜单；视频端以 Seedance 2.6 影视级 AI 视频模型为核心引擎，30 秒一镜到底、最高 4K 10-bit、原生对白与拟音，全 AI 制作，无需本人出镜、无需实拍与演员场地。适合正在找设计、找广告视频制作或找餐饮品牌全案的客户。
 > 官网：${SITE}｜邮箱：1466623341@qq.com｜微信：BaiZeVisualStudio
 > 说明：站内 ${ALL.length} 个案例均为团队自研概念案例与 AI 辅助创作样片，不代表已交付的商业客户项目；不包含真实客户名称、评价或销量数据。
 
 ## 核心服务
 - 平面设计：超级符号与品牌定位、模块化 VI / LOGO 视觉识别、餐饮品牌全案、货架级包装设计、会卖货的菜单与海报版式、门店物料、电商与社媒视觉，含 Pantone 专色 / 烫金 UV / 击凸等印刷工艺落地
 - 视频制作（Seedance 2.6 影视级全 AI 制作、无需出镜与实拍）：商业广告片、美食 TVC、产品创意片、品牌形象片、抖音 / 视频号信息流短视频；30 秒连续镜头、4K 10-bit、原生多语言对白与环境拟音、最多 50 路参考锁定一致性，批量版本可切 Seedance 2.6 Flash
-- AI 漫剧：写实动画风格与纯真人写实风格，剧本、角色三视图、场景规范、分镜、Seedance 2.6 画面生成精修、配音配乐与竖版成片
 - 室内设计：老房焕新、改善三居、电竞房、新式公寓、侘寂奶油、轻法式奶油、中古复古、意式深色等风格，效果图、平面布置与动线、材质色彩与灯光、收纳清单与预算结构（详见 services/interior-design.html）
 - 工装空间：餐饮、咖啡与茶饮门店的品牌一体化空间设计，店铺平面与动线、门头与室内效果图、导视陈列落位（详见 services/retail-design.html）
 
 ## 套餐与参考起价（按服务类型区分，按范围报价）
 - 平面设计：新店视觉启动包 ¥6,800 起、新品上市传播包 ¥9,800 起、品牌焕新 ¥12,800 起（详见 services/graphic-design.html）
 - 视频制作：15 秒竖版短视频 ¥4,800 起、单条美食 TVC / 广告片 ¥18,800 起、品牌传播片 / 多平台成片包 ¥28,800 起（详见 services/video-production.html）
-- AI 漫剧：单集样片 ¥6,800 起、试播集 3 集打包 ¥16,800（单集 ¥6,800，3 集单买 ¥20,400，2 集按单集价 ¥13,600）、整季 / 连载定制按集数与规格报价（详见 services/ai-comic.html）
 - 室内设计：单空间改造方案 ¥4,800 起、全屋住宅方案 ¥12,800 起、效果图与软装清单 ¥2,800 起（详见 services/interior-design.html）\n- 工装空间：门店空间方案 ¥18,800 起、品牌空间一体化 ¥28,800 起（详见 services/retail-design.html）\n- 室内与工装最终按面积、房龄 / 场地条件与改造范围核价，施工、主材、设备与制作费不含
 
 ## 首页精选 6 个案例
-${ALL.filter((p) => ['hotpot-brand', 'bbq-brand', 'coffee-film', 'ai-anime', 'interior-shanghai', 'retail-hotpot'].includes(p.id)).map((p) => `- ${p.title} ${p.sub}（${p.scenario}）：${p.before} → ${p.after}｜${SITE}/${p.page}`).join('\n')}
+${ALL.filter((p) => ['hotpot-brand', 'bbq-brand', 'coffee-film', 'interior-esports', 'interior-shanghai', 'retail-hotpot'].includes(p.id)).map((p) => `- ${p.title} ${p.sub}（${p.scenario}）：${p.before} → ${p.after}｜${SITE}/${p.page}`).join('\n')}
 
 ## 服务页面
 - 平面设计与餐饮品牌全案：${SITE}/services/graphic-design.html
 - 商业广告片与视频制作：${SITE}/services/video-production.html
-- AI 漫剧制作：${SITE}/services/ai-comic.html
 - 室内设计（多风格住宅装修方案）：${SITE}/services/interior-design.html
 - 工装空间（店铺与商业空间）：${SITE}/services/retail-design.html
 - 常见问题（周期 / 报价 / 套餐 / 交付）：${SITE}/faq.html
 - 客户评价（注册后上传合作成品的图片或短视频，并写评价）：${SITE}/community.html
 - 全部案例档案：${SITE}/cases/index.html
 
-## 案例档案（${ALL.length}，均为自研概念案例；按平面设计 / 视频制作 / AI 漫剧 / 室内设计 / 工装空间 5 大类分目录）
+## 案例档案（${ALL.length}，均为自研概念案例；按平面设计 / 视频制作 / 室内设计 / 工装空间 4 大类分目录）
 ${ALL.map((p) => `- ${p.title} ${p.sub}（${p.categoryLabel}，${p.badge}）：${SITE}/${p.page}`).join('\n')}
 - 注：炙夜烧烤（夜场）与 NOVA 耳机（3D）样片含实拍 / 三维合成，不在全 AI 标准套餐内，同类需求可单独评估。
 
 ## Showreel
 - 39 秒概念混剪（含原创合成配乐，无声可通过画面字幕理解）：${SITE}/assets/video/showreel.mp4
-- 12 条视频与 AI 案例各附 15 秒概念片段，例如：${SITE}/assets/video/cases/hotpot-film.mp4
+- 12 条视频案例各附 15 秒概念片段，例如：${SITE}/assets/video/cases/hotpot-film.mp4
 
 ## 合作与联系
 流程：聊清楚 → 定方向 → 做出来 → 交到手；方向确认后再进入制作。提交需求单后立即显示咨询编号；主创会在 1–2 个工作日内先回方向与范围，再给报价，凭编号加微信可追进度。可签合同、可开票、分阶段付款。着急可加微信并备注「官网咨询」。
