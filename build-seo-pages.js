@@ -14,7 +14,7 @@ const path = require('path');
 
 const BASE = __dirname;
 const SITE = 'https://baizevisual.dpdns.org';
-const VER = '20261226d';
+const VER = '20261226e';
 const DATE = '2026-12-25';
 
 const read = (p) => fs.readFileSync(path.join(BASE, p), 'utf8');
