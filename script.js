@@ -204,6 +204,29 @@
   /* ------------------------------------------------------------------
      Case filtering
      ------------------------------------------------------------------ */
+  const WORK_GROUPS = [
+    ['graphic', '01', '平面设计', 'GRAPHIC DESIGN'],
+    ['video', '02', '视频制作', 'VIDEO PRODUCTION'],
+    ['ai', '03', 'AI 漫剧', 'AI COMIC'],
+    ['interior', '04', '室内设计', 'INTERIOR DESIGN'],
+    ['retail', '05', '工装空间', 'COMMERCIAL SPACE']
+  ];
+  const workGrid = $('#work-grid');
+  function organizeWorkGroups() {
+    if (!workGrid) return;
+    const cards = [...workGrid.querySelectorAll('.project')];
+    workGrid.innerHTML = '';
+    WORK_GROUPS.forEach(([cat, no, zh, en]) => {
+      const head = document.createElement('div');
+      head.className = 'work__group-head';
+      head.dataset.group = cat;
+      head.innerHTML = `<span class="work__group-no">${no}</span><span class="work__group-zh">${zh}</span><span class="work__group-en">${en}</span><span class="work__group-count" data-group-count="${cat}"></span>`;
+      workGrid.appendChild(head);
+      cards.filter((c) => c.dataset.category === cat).forEach((c) => workGrid.appendChild(c));
+    });
+  }
+  organizeWorkGroups();
+
   const filterButtons = $$('.filter');
   const projectCards = $$('.project');
   let activeFilter = 'all';
@@ -215,7 +238,8 @@
     toggle.hidden = activeFilter !== 'all';
     toggle.setAttribute('aria-expanded', workExpanded ? 'true' : 'false');
     const label = $('[data-work-toggle-label]', toggle);
-    if (label) label.textContent = workExpanded ? '收起，只看 6 个精选' : `查看全部 ${projectCards.length} 个案例`;
+    const featuredCount = projectCards.filter((c) => c.dataset.featured === 'true').length;
+    if (label) label.textContent = workExpanded ? `收起，只看 ${featuredCount} 个精选` : `查看全部 ${projectCards.length} 个案例`;
   }
 
   function layoutProjectOffsets() {
@@ -232,7 +256,7 @@
 
   function applyFilter(filter, options = {}) {
     const { scroll = false, animate = true } = options;
-    const valid = filter === 'all' || filter === 'graphic' || filter === 'video' || filter === 'ai';
+    const valid = filter === 'all' || WORK_GROUPS.some((g) => g[0] === filter);
     if (!valid) return;
 
     activeFilter = filter;
@@ -269,6 +293,17 @@
         );
       }
       order += 1;
+    });
+
+    $$('.work__group-head').forEach((head) => {
+      const cat = head.dataset.group;
+      const n = projectCards.filter((c) => !c.hidden && c.dataset.category === cat).length;
+      head.hidden = n === 0;
+      const count = head.querySelector('.work__group-count');
+      if (count) count.textContent = `${String(n).padStart(2, '0')} 个案例`;
+    });
+    $$('[data-jump-filter]').forEach((el) => {
+      el.classList.toggle('is-active', el.dataset.jumpFilter === filter);
     });
 
     layoutProjectOffsets();
@@ -330,12 +365,12 @@
       image: 'assets/images/hotpot-brand.webp',
       alt: '鼎沸火锅品牌视觉：朱红底料包装袋、米白礼盒、铜锅红油锅底与鲜切牛肉置于暖色石面',
       gallery: [
-        { image: 'assets/images/hotpot-poster.webp', alt: '鼎沸火锅品牌主视觉海报：一锅沸腾，才配叫鼎沸', caption: '01 · 品牌主视觉海报' },
-        { image: 'assets/images/hotpot-logo.webp', alt: '鼎沸火锅单独 LOGO 图：旋涡火纹徽章、中英文字标与方形徽记', caption: '02 · 单独 LOGO 与标识组合' },
-        { image: 'assets/images/hotpot-vi.webp', alt: '鼎沸火锅 VI 基础规范：标准色、安全区、辅助图形与字体', caption: '03 · VI 视觉识别基础规范' },
-        { image: 'assets/images/hotpot-menu.webp', alt: '鼎沸火锅会卖货的双页菜单设计稿', caption: '04 · 菜单设计' },
-        { image: 'assets/images/hotpot-materials.webp', alt: '鼎沸火锅门店与外卖物料设计：门头灯箱、桌卡、围裙、封口贴与社媒模板', caption: '05 · 门店与外卖物料' },
-        { image: 'assets/images/hotpot-brand.webp', alt: '鼎沸火锅品牌视觉：朱红底料包装袋、米白礼盒、铜锅红油锅底与鲜切牛肉置于暖色石面', caption: '06 · 底料包装与门店应用' },
+        { image: 'assets/images/hotpot-brand.webp', alt: '鼎沸火锅品牌视觉效果图：朱红底料包装袋、米白礼盒、铜锅红油锅底与鲜切牛肉置于暖色石面', caption: '01 · 品牌视觉效果图' },
+        { image: 'assets/images/hotpot-logo.webp', alt: '鼎沸火锅单独 LOGO 图：超级符号徽章、中英文字标与方形徽记', caption: '02 · 单独 LOGO 与标识组合' },
+        { image: 'assets/images/hotpot-poster.webp', alt: '鼎沸火锅品牌主视觉海报设计', caption: '03 · 品牌主视觉海报' },
+        { image: 'assets/images/hotpot-vi.webp', alt: '鼎沸火锅 VI 视觉识别基础规范：标准色、安全区、辅助图形与字体', caption: '04 · VI 规范' },
+        { image: 'assets/images/hotpot-menu.webp', alt: '鼎沸火锅会卖货的双页菜单设计稿：锅底分级、鲜切食材与价格版式', caption: '05 · 会卖货的菜单设计' },
+        { image: 'assets/images/hotpot-materials.webp', alt: '鼎沸火锅门店与外卖物料设计：门头灯箱、桌卡、围裙、封口贴与社媒模板', caption: '06 · 门店与外卖物料' },
         { image: 'assets/images/hotpot-brand_detail.webp', alt: '鼎沸火锅配套物料与质感细节特写', caption: '07 · 配套物料细节' }
       ],
       services: ['超级符号', '模块化 VI', '底料包装', '会卖货的菜单'],
@@ -426,6 +461,14 @@
       sub: '品牌焕新与包装系统',
       image: 'assets/images/coffee-brand.webp',
       alt: '山野咖啡包装：米白色咖啡袋、橙色咖啡杯与咖啡豆置于暖色石材上',
+      gallery: [
+        { image: 'assets/images/coffee-brand.webp', alt: '山野咖啡品牌视觉效果图：米白色咖啡袋、橙色咖啡杯与咖啡豆置于暖色石材上', caption: '01 · 品牌视觉效果图' },
+        { image: 'assets/images/coffee-brand-logo.webp', alt: '山野咖啡单独 LOGO 图：超级符号徽章、中英文字标与方形徽记', caption: '02 · 单独 LOGO 与标识组合' },
+        { image: 'assets/images/coffee-brand-poster.webp', alt: '山野咖啡品牌主视觉海报设计', caption: '03 · 品牌主视觉海报' },
+        { image: 'assets/images/coffee-brand-vi.webp', alt: '山野咖啡 VI 视觉识别基础规范：标准色、安全区、辅助图形与字体', caption: '04 · VI 规范' },
+        { image: 'assets/images/coffee-brand-materials.webp', alt: '山野咖啡门店与外带物料设计：招牌、桌卡、包装贴与社媒模板', caption: '05 · 门店与外带物料' },
+        { image: 'assets/images/coffee-brand_detail.webp', alt: '山野咖啡配套物料与质感细节特写', caption: '06 · 配套物料细节' }
+      ],
       services: ['超级符号', '视觉识别', '货架级包装'],
       challenge:
         '山野咖啡原本是一个只在本地市集出现的精品咖啡摊。它需要一套能进入精品货架、也能在社交媒体被一眼认出的视觉系统，而不是另一张「山系风」的通用脸。',
@@ -470,6 +513,14 @@
       sub: '品牌识别与夜宵季物料',
       image: 'assets/images/bbq-brand.webp',
       alt: '炙夜烧烤品牌视觉：炭黑包装盒与牛皮纸菜单、搪瓷盘烤串和一杯啤酒，背景是炭火',
+      gallery: [
+        { image: 'assets/images/bbq-brand.webp', alt: '炙夜烧烤品牌视觉效果图：炭黑包装盒与牛皮纸菜单、搪瓷盘烤串和一杯啤酒，背景是炭火', caption: '01 · 品牌视觉效果图' },
+        { image: 'assets/images/bbq-brand-logo.webp', alt: '炙夜烧烤单独 LOGO 图：超级符号徽章、中英文字标与方形徽记', caption: '02 · 单独 LOGO 与标识组合' },
+        { image: 'assets/images/bbq-brand-poster.webp', alt: '炙夜烧烤品牌主视觉海报设计', caption: '03 · 品牌主视觉海报' },
+        { image: 'assets/images/bbq-brand-vi.webp', alt: '炙夜烧烤 VI 视觉识别基础规范：标准色、安全区、辅助图形与字体', caption: '04 · VI 规范' },
+        { image: 'assets/images/bbq-brand-materials.webp', alt: '炙夜烧烤门店与外带物料设计：招牌、桌卡、包装贴与社媒模板', caption: '05 · 门店与外带物料' },
+        { image: 'assets/images/bbq-brand_detail.webp', alt: '炙夜烧烤配套物料与质感细节特写', caption: '06 · 配套物料细节' }
+      ],
       services: ['品牌识别', '货架级包装', '夜宵季主视觉'],
       challenge:
         '从路边摊升级成夜宵小馆，炙夜最怕的是「贵了却还像摊」：既想甩掉油烟味的廉价感，又不能丢掉炭火现烤的江湖气。同时，它需要把烤串、精酿和夜宵套餐卖成一整套组合。',
@@ -514,6 +565,14 @@
       sub: '主视觉与海报系统',
       image: 'assets/images/festival-poster.webp',
       alt: '浮光艺术节主视觉海报：橙色太阳、钴蓝圆弧与几何图形',
+      gallery: [
+        { image: 'assets/images/festival-poster.webp', alt: '浮光艺术节主视觉效果图：橙色太阳、钴蓝圆弧与几何图形构成的海报', caption: '01 · 品牌视觉效果图' },
+        { image: 'assets/images/festival-poster-logo.webp', alt: '浮光艺术节单独 LOGO 图：超级符号徽章、中英文字标与方形徽记', caption: '02 · 单独 LOGO 与标识组合' },
+        { image: 'assets/images/festival-poster-poster.webp', alt: '浮光艺术节品牌主视觉海报设计', caption: '03 · 品牌主视觉海报' },
+        { image: 'assets/images/festival-poster-vi.webp', alt: '浮光艺术节 VI 视觉识别基础规范：标准色、安全区、辅助图形与字体', caption: '04 · VI 规范' },
+        { image: 'assets/images/festival-poster-materials.webp', alt: '浮光艺术节门店与外带物料设计：招牌、桌卡、包装贴与社媒模板', caption: '05 · 门店与外带物料' },
+        { image: 'assets/images/festival-poster_detail.webp', alt: '浮光艺术节配套物料与质感细节特写', caption: '06 · 配套物料细节' }
+      ],
       services: ['主视觉', '海报系统', '活动物料'],
       challenge:
         '一个以「光」为命题的城市艺术节，需要在信息繁杂的街头，用一张海报让人停下来。它既要足够当代，又不能显得冷漠；既要热闹，也要有秩序。',
@@ -558,6 +617,14 @@
       sub: '品牌识别与电商视觉',
       image: 'assets/images/fragrance-brand.webp',
       alt: '栖木香氛产品视觉：两瓶琥珀色与浅绿色香水置于洞石上，瓶标带抽象叶脉图形',
+      gallery: [
+        { image: 'assets/images/fragrance-brand.webp', alt: '栖木香氛品牌视觉效果图：两瓶琥珀色与浅绿色香水置于洞石上，瓶标带抽象叶脉图形', caption: '01 · 品牌视觉效果图' },
+        { image: 'assets/images/fragrance-brand-logo.webp', alt: '栖木香氛单独 LOGO 图：超级符号徽章、中英文字标与方形徽记', caption: '02 · 单独 LOGO 与标识组合' },
+        { image: 'assets/images/fragrance-brand-poster.webp', alt: '栖木香氛品牌主视觉海报设计', caption: '03 · 品牌主视觉海报' },
+        { image: 'assets/images/fragrance-brand-vi.webp', alt: '栖木香氛 VI 视觉识别基础规范：标准色、安全区、辅助图形与字体', caption: '04 · VI 规范' },
+        { image: 'assets/images/fragrance-brand-materials.webp', alt: '栖木香氛门店与外带物料设计：招牌、桌卡、包装贴与社媒模板', caption: '05 · 门店与外带物料' },
+        { image: 'assets/images/fragrance-brand_detail.webp', alt: '栖木香氛配套物料与质感细节特写', caption: '06 · 配套物料细节' }
+      ],
       services: ['品牌识别', '包装设计', '电商视觉'],
       challenge:
         '一个新晋东方香氛品牌，希望在不过度堆砌传统符号的前提下，建立安静、有质感、可被记住的品牌形象，并让产品在同质化的电商页面里脱颖而出。',
@@ -602,6 +669,14 @@
       sub: '新茶饮品牌视觉与杯型包装',
       image: 'assets/images/milk-tea-brand.webp',
       alt: '青柠茶事品牌视觉：青柠绿茶透明杯、米白杯套与牛皮纸手提袋，搭配鲜切青柠与冰块置于浅色石材上',
+      gallery: [
+        { image: 'assets/images/milk-tea-brand.webp', alt: '青柠茶事品牌视觉效果图：青柠绿茶透明杯、米白杯套与牛皮纸手提袋，搭配鲜切青柠与冰块', caption: '01 · 品牌视觉效果图' },
+        { image: 'assets/images/milk-tea-brand-logo.webp', alt: '青柠茶事单独 LOGO 图：超级符号徽章、中英文字标与方形徽记', caption: '02 · 单独 LOGO 与标识组合' },
+        { image: 'assets/images/milk-tea-brand-poster.webp', alt: '青柠茶事品牌主视觉海报设计', caption: '03 · 品牌主视觉海报' },
+        { image: 'assets/images/milk-tea-brand-vi.webp', alt: '青柠茶事 VI 视觉识别基础规范：标准色、安全区、辅助图形与字体', caption: '04 · VI 规范' },
+        { image: 'assets/images/milk-tea-brand-materials.webp', alt: '青柠茶事门店与外带物料设计：招牌、桌卡、包装贴与社媒模板', caption: '05 · 门店与外带物料' },
+        { image: 'assets/images/milk-tea-brand_detail.webp', alt: '青柠茶事配套物料与质感细节特写', caption: '06 · 配套物料细节' }
+      ],
       services: ['品牌识别', '杯型与杯套', '手提袋', '门店物料'],
       challenge:
         '新茶饮赛道里「清爽」几乎成了通用词。青柠茶事想把「真鲜果、现捣青柠」变成一眼能认出的品牌资产，而不是又一套千篇一律的小清新绿色，同时还要控制杯套、贴纸、手提袋的单件成本。',
@@ -646,6 +721,14 @@
       sub: '门店视觉与面包包装系统',
       image: 'assets/images/bakery-brand.webp',
       alt: '麦时烘焙品牌视觉：牛皮纸面包袋与麦穗图形、酸种面包与可颂置于橡木案板',
+      gallery: [
+        { image: 'assets/images/bakery-brand.webp', alt: '麦时烘焙品牌视觉效果图：牛皮纸面包袋与麦穗图形、酸种面包与可颂置于橡木案板', caption: '01 · 品牌视觉效果图' },
+        { image: 'assets/images/bakery-brand-logo.webp', alt: '麦时烘焙单独 LOGO 图：超级符号徽章、中英文字标与方形徽记', caption: '02 · 单独 LOGO 与标识组合' },
+        { image: 'assets/images/bakery-brand-poster.webp', alt: '麦时烘焙品牌主视觉海报设计', caption: '03 · 品牌主视觉海报' },
+        { image: 'assets/images/bakery-brand-vi.webp', alt: '麦时烘焙 VI 视觉识别基础规范：标准色、安全区、辅助图形与字体', caption: '04 · VI 规范' },
+        { image: 'assets/images/bakery-brand-materials.webp', alt: '麦时烘焙门店与外带物料设计：招牌、桌卡、包装贴与社媒模板', caption: '05 · 门店与外带物料' },
+        { image: 'assets/images/bakery-brand_detail.webp', alt: '麦时烘焙配套物料与质感细节特写', caption: '06 · 配套物料细节' }
+      ],
       services: ['品牌识别', '烘焙包装', '门店物料'],
       challenge:
         '社区烘焙店最怕「好看但不好用」：面包每天现烤、品类随季节变化，包装必须便宜、好折、能快速封口，还要让货架上的几十种面包看起来像同一个品牌，并带出刚出炉的手作温度。',
@@ -690,6 +773,14 @@
       sub: '面馆品牌识别与外卖物料',
       image: 'assets/images/noodle-brand.webp',
       alt: '一碗阳春品牌识别：青花瓷碗阳春面、靛蓝米白外卖袋与筷套置于浅色石面',
+      gallery: [
+        { image: 'assets/images/noodle-brand.webp', alt: '一碗阳春品牌视觉效果图：青花瓷碗阳春面、靛蓝米白外卖袋与筷套置于浅色石面', caption: '01 · 品牌视觉效果图' },
+        { image: 'assets/images/noodle-brand-logo.webp', alt: '一碗阳春单独 LOGO 图：超级符号徽章、中英文字标与方形徽记', caption: '02 · 单独 LOGO 与标识组合' },
+        { image: 'assets/images/noodle-brand-poster.webp', alt: '一碗阳春品牌主视觉海报设计', caption: '03 · 品牌主视觉海报' },
+        { image: 'assets/images/noodle-brand-vi.webp', alt: '一碗阳春 VI 视觉识别基础规范：标准色、安全区、辅助图形与字体', caption: '04 · VI 规范' },
+        { image: 'assets/images/noodle-brand-materials.webp', alt: '一碗阳春门店与外带物料设计：招牌、桌卡、包装贴与社媒模板', caption: '05 · 门店与外带物料' },
+        { image: 'assets/images/noodle-brand_detail.webp', alt: '一碗阳春配套物料与质感细节特写', caption: '06 · 配套物料细节' }
+      ],
       services: ['品牌识别', '外卖包装', '菜单版式'],
       challenge:
         '一碗清汤面讲究「简」，但简不等于随便。面馆想从街边老店做成可复制的小连锁，既要留住青花瓷碗与清汤的东方秩序，又要把外卖袋、汤面分装和菜单做得干净、耐看、方便打包。',
@@ -768,7 +859,182 @@
         'EP01 成片 01\'10" + 竖版切片 × 3',
         '配音 / 环境音 / 配乐与追更预告'
       ]
+    },
+    'interior-shanghai': {
+      index: 21,
+      category: 'interior',
+      categoryLabel: '室内设计',
+      year: '2026',
+      title: '静安 · 留白与温木',
+      sub: '89㎡ 两室一厅 · 老房焕新',
+      image: 'assets/images/interior-shanghai.webp',
+      alt: '上海静安 89㎡ 老房改造客厅效果图：奶白墙面、浅橡木人字拼地板、亚麻沙发与藤编收纳柜',
+      gallery: [
+        { image: 'assets/images/interior-shanghai.webp', alt: '上海静安 89㎡ 老房改造客厅效果图：奶白墙面、浅橡木人字拼地板、亚麻沙发与藤编收纳柜', caption: '01 · 客厅空间效果图' },
+        { image: 'assets/images/interior-shanghai-room.webp', alt: '上海静安 89㎡ 老房主卧效果图：低矮橡木地台床、嵌入式衣柜与柔和窗光', caption: '02 · 主卧空间效果图' },
+        { image: 'assets/images/interior-shanghai-plan.webp', alt: '静安 89㎡ 平面布置与动线图：采光、玄关通顶收纳与厨房 U 型台面', caption: '03 · 平面布置与动线' },
+        { image: 'assets/images/interior-shanghai-mood.webp', alt: '静安 89㎡ 材质色彩与灯光方案：奶白、浅橡木、亚麻与鼠尾草绿', caption: '04 · 材质色彩与灯光' },
+        { image: 'assets/images/interior-shanghai-storage.webp', alt: '静安 89㎡ 分区收纳清单与预算结构建议', caption: '05 · 收纳清单与预算结构' }
+      ],
+      services: ['老房焕新', '通顶收纳', '采光优化'],
+      challenge:
+        '一线城市中心区的老公房，常见层高低、采光被阳台隔断吃掉、收纳不足且水电老化。业主是一对有孩子的年轻夫妻，希望在不牺牲预算的前提下，把家做得亮、好打理、够收纳。',
+      approach:
+        '先处理水电与防水等隐蔽工程，再拆掉客厅与阳台之间的隔墙让南向自然光贯通；用奶白与浅橡木建立温和底色，玄关与客厅整墙做通顶收纳，藤编柜门透气遮乱。家具选可拆洗棉麻与细腿小体量，让 89㎡ 住出接近 100㎡ 的松弛感。',
+      deliverables: [
+        '现场复尺与平面布置图',
+        '动线与采光改造方案',
+        '全屋材质色卡与灯光分层',
+        '定制柜体尺寸与分格图',
+        '软装清单与预算结构建议'
+      ]
+    },
+    'interior-shenzhen': {
+      index: 22,
+      category: 'interior',
+      categoryLabel: '室内设计',
+      year: '2026',
+      title: '南山 · 松弛的秩序',
+      sub: '118㎡ 三室两厅 · 改善型家庭',
+      image: 'assets/images/interior-shenzhen.webp',
+      alt: '深圳南山 118㎡ 改善三居效果图：客餐厨一体横厅、暖灰微水泥地面、胡桃木岛台与落地窗',
+      gallery: [
+        { image: 'assets/images/interior-shenzhen.webp', alt: '深圳南山 118㎡ 改善三居效果图：客餐厨一体横厅、暖灰微水泥地面、胡桃木岛台与落地窗', caption: '01 · 客餐厨效果图' },
+        { image: 'assets/images/interior-shenzhen-room.webp', alt: '深圳南山 118㎡ 餐厨与岛台效果图：胡桃木餐桌、奶咖隐形柜与柔和吊灯', caption: '02 · 餐厨空间效果图' },
+        { image: 'assets/images/interior-shenzhen-plan.webp', alt: '南山 118㎡ 平面布置与动线图：岛台居中、三房错峰与独立家政区', caption: '03 · 平面布置与动线' },
+        { image: 'assets/images/interior-shenzhen-mood.webp', alt: '南山 118㎡ 材质色彩与灯光方案：暖灰微水泥、奶咖柜门与胡桃木', caption: '04 · 材质色彩与灯光' },
+        { image: 'assets/images/interior-shenzhen-storage.webp', alt: '南山 118㎡ 分区收纳清单与预算结构建议', caption: '05 · 收纳清单与预算结构' }
+      ],
+      services: ['改善型三居', '客餐厨一体', '隐形收纳'],
+      challenge:
+        '二胎加长辈同住，杂物多、动线长，又不想把家做成"满墙柜子"的收纳仓库。业主希望公共区能一起待着，私密区又各自安静。',
+      approach:
+        '打通厨房与餐厅，把岛台做成备餐、早餐与亲子互动中心；整侧做通顶隐形收纳墙，把鞋、清洁电器与囤货全部收进柜内。三间房按长辈靠公卫、儿童房靠主卧错落排布，并独立出家政区，让阳台留给景观与光线。',
+      deliverables: [
+        '横厅与三房平面布置图',
+        '岛台与隐形柜深化尺寸',
+        '材质色卡与磁吸轨道灯位图',
+        '全屋收纳分区清单',
+        '软装与家电预留清单'
+      ]
+    },
+    'interior-beijing': {
+      index: 23,
+      category: 'interior',
+      categoryLabel: '室内设计',
+      year: '2026',
+      title: '朝阳 · 一平米也不浪费',
+      sub: '76㎡ 小三居 · 学区房改造',
+      image: 'assets/images/interior-beijing.webp',
+      alt: '北京朝阳 76㎡ 学区小三居客厅效果图：通顶白橡木收纳墙、飘窗抽屉卡座与暖白墙面',
+      gallery: [
+        { image: 'assets/images/interior-beijing.webp', alt: '北京朝阳 76㎡ 学区小三居客厅效果图：通顶白橡木收纳墙、飘窗抽屉卡座与暖白墙面', caption: '01 · 客厅空间效果图' },
+        { image: 'assets/images/interior-beijing-room.webp', alt: '北京朝阳 76㎡ 书房客卧两用效果图：浅橡木书桌、通顶书柜与榻榻米地箱', caption: '02 · 书房空间效果图' },
+        { image: 'assets/images/interior-beijing-plan.webp', alt: '朝阳 76㎡ 平面布置与动线图：收纳墙、窗边卡座与一房两用', caption: '03 · 平面布置与动线' },
+        { image: 'assets/images/interior-beijing-mood.webp', alt: '朝阳 76㎡ 材质色彩与灯光方案：暖白、浅白橡木与亚麻灰蓝', caption: '04 · 材质色彩与灯光' },
+        { image: 'assets/images/interior-beijing-storage.webp', alt: '朝阳 76㎡ 分区收纳清单与预算结构建议', caption: '05 · 收纳清单与预算结构' }
+      ],
+      services: ['小户型扩容', '一房两用', '通顶收纳'],
+      challenge:
+        '学区房面积紧凑却要塞下三间房、书桌、钢琴与两代人的储物，预算又不能无限加。最怕做满柜子后更压抑，或柜子做完沙发放不下。',
+      approach:
+        '先定柜体再定家具：客厅整面通顶收纳墙把电视嵌进去，窗边改抽屉卡座替代占地方餐桌椅；书房做书桌加榻榻米地箱，平时学习、来客变客房。全屋暖白与浅白橡木、平顶无复杂吊顶，把预算集中花在隐蔽工程与定制柜上。',
+      deliverables: [
+        '紧凑三居平面与柜体深化图',
+        '窗边卡座与榻榻米结构图',
+        '材质色卡与护眼灯光方案',
+        '每平米收纳分区清单',
+        '小体量家具尺寸建议'
+      ]
+    },
+    'retail-hotpot': {
+      index: 24,
+      category: 'retail',
+      categoryLabel: '工装空间',
+      year: '2026',
+      title: '鼎沸火锅 · 静安店',
+      sub: '94㎡ 商场餐饮店 · 品牌空间落地',
+      image: 'assets/images/retail-hotpot.webp',
+      alt: '鼎沸火锅静安商场店效果图：朱红与炭黑主调、黄铜吊灯、卡座与暖色石面',
+      gallery: [
+        { image: 'assets/images/retail-hotpot.webp', alt: '鼎沸火锅静安商场店效果图：朱红与炭黑主调、黄铜吊灯、卡座与暖色石面', caption: '01 · 门店空间效果图' },
+        { image: 'assets/images/retail-hotpot-room.webp', alt: '鼎沸火锅等位区与入口效果图：火纹装饰墙、等位长凳与朱红迎宾台', caption: '02 · 等位区效果图' },
+        { image: 'assets/images/retail-hotpot-plan.webp', alt: '鼎沸火锅静安店平面布置与动线图：等位、明档、卡座与外卖分流', caption: '03 · 平面布置与动线' },
+        { image: 'assets/images/retail-hotpot-mood.webp', alt: '鼎沸火锅静安店材质色彩与灯光方案：沸腾朱红、炭黑、米白与黄铜', caption: '04 · 材质色彩与灯光' },
+        { image: 'assets/images/retail-hotpot-signage.webp', alt: '鼎沸火锅静安店空间导视陈列落位与预算结构', caption: '05 · 导视陈列与预算结构' }
+      ],
+      services: ['餐饮空间', '品牌 VI 落地', '动线与排烟'],
+      challenge:
+        '商场餐饮店既要过消防、排烟与食安验收，又要在整条餐饮层里被一眼认出。鼎沸已有完整品牌视觉，空间必须和包装、菜单、外卖贴纸说同一套语言。',
+      approach:
+        '把「沸腾」火纹转成等位区釉面砖背景，朱红与炭黑做门头和卡座基调，黄铜只做灯具与收边点缀。平面按「等位 → 入座 → 明档出餐 → 结账」单向排布，外卖取餐口贴收银不穿堂；堂食旁边设置品牌打卡墙与底料零售陈列，让过路客流直接转化为进店与带走。',
+      deliverables: [
+        '商场店平面布置与座位数规划',
+        '门头与等位区视觉深化',
+        '材质色卡与灯光分层',
+        '空间导视与陈列落位图',
+        '与包装、菜单统一的 VI 落地清单'
+      ]
+    },
+    'retail-coffee': {
+      index: 25,
+      category: 'retail',
+      categoryLabel: '工装空间',
+      year: '2026',
+      title: '山野咖啡 · 南山店',
+      sub: '58㎡ 街角咖啡店 · 堂食 + 豆零售',
+      image: 'assets/images/retail-coffee.webp',
+      alt: '山野咖啡南山街角店效果图：米白墙面、朱橙吧台、浅橡木货架与临街外摆',
+      gallery: [
+        { image: 'assets/images/retail-coffee.webp', alt: '山野咖啡南山街角店效果图：米白墙面、朱橙吧台、浅橡木货架与临街外摆', caption: '01 · 门店空间效果图' },
+        { image: 'assets/images/retail-coffee-room.webp', alt: '山野咖啡吧台与零售豆货架效果图：浅橡木层架、米白豆袋与朱橙杯具', caption: '02 · 吧台陈列效果图' },
+        { image: 'assets/images/retail-coffee-plan.webp', alt: '山野咖啡南山店平面布置与动线图：点单出品分流、豆货架与外摆', caption: '03 · 平面布置与动线' },
+        { image: 'assets/images/retail-coffee-mood.webp', alt: '山野咖啡南山店材质色彩与灯光方案：燕麦纸白、山野朱橙与浅橡木', caption: '04 · 材质色彩与灯光' },
+        { image: 'assets/images/retail-coffee-signage.webp', alt: '山野咖啡南山店空间导视陈列落位与预算结构', caption: '05 · 导视陈列与预算结构' }
+      ],
+      services: ['咖啡门店', '零售陈列', '外摆与立面'],
+      challenge:
+        '街角店的自然客流靠立面和光线，但 58㎡ 同时要放吧台、手冲、座位、豆零售与外摆，很容易变成拥挤的"咖啡仓库"。',
+      approach:
+        '两面临街都保留大窗与外摆，用米白墙和浅橡木把自然光留足，只用朱橙在吧台立面与杯具上点缀。点单与出品分走内外两侧，豆货架正对入口把零售变成体验，菜单板用模块化磁吸标签，换季上新不重做立面。',
+      deliverables: [
+        '街角店平面与外摆布置图',
+        '吧台设备与手冲区尺寸',
+        '豆货架陈列与标签系统',
+        '材质色卡与灯光方案',
+        '与包装同版式的门店导视清单'
+      ]
+    },
+    'retail-tea': {
+      index: 26,
+      category: 'retail',
+      categoryLabel: '工装空间',
+      year: '2026',
+      title: '青柠茶事 · 朝阳店',
+      sub: '42㎡ 快取茶饮店 · 点单 + 自提',
+      image: 'assets/images/retail-tea.webp',
+      alt: '青柠茶事朝阳快取店效果图：青柠绿与米白主调、不锈钢取餐台与等候凳',
+      gallery: [
+        { image: 'assets/images/retail-tea.webp', alt: '青柠茶事朝阳快取店效果图：青柠绿与米白主调、不锈钢取餐台与等候凳', caption: '01 · 门店空间效果图' },
+        { image: 'assets/images/retail-tea-room.webp', alt: '青柠茶事门头效果图：米白立面、青柠切片发光圆标与临街点单窗', caption: '02 · 门头立面效果图' },
+        { image: 'assets/images/retail-tea-plan.webp', alt: '青柠茶事朝阳店平面布置与动线图：点单、制作、取餐单向不回头', caption: '03 · 平面布置与动线' },
+        { image: 'assets/images/retail-tea-mood.webp', alt: '青柠茶事朝阳店材质色彩与灯光方案：茶汤米白、青柠绿与牛皮纸', caption: '04 · 材质色彩与灯光' },
+        { image: 'assets/images/retail-tea-signage.webp', alt: '青柠茶事朝阳店空间导视陈列落位与预算结构', caption: '05 · 导视陈列与预算结构' }
+      ],
+      services: ['新茶饮门店', '快取动线', '门头超级符号'],
+      challenge:
+        '商圈快取店面积只有 42㎡，高峰期要接住外卖与自提两股人流，门口一堵就直接影响成交；同时门头必须在十几米外就能被认出来。',
+      approach:
+        '门头只保留一枚青柠八瓣放射圆标与四个字，用背发光在商圈里抢眼；室内按「点单 → 制作 → 取餐」单向排布，取餐口贴门侧，外卖骑手不必进店。后场做足原料与杯材仓储，前场不鼓励久坐，把面积让给出杯效率。',
+      deliverables: [
+        '快取店平面与单向动线图',
+        '制冰净水与设备产能预留',
+        '门头标识与点单取餐导视',
+        '材质色卡与操作区照明',
+        '与杯套、手提袋统一的门店视觉'
+      ]
     }
+
   };
 
   /* ------------------------------------------------------------------
@@ -894,7 +1160,44 @@
       highlights: ['先定妆、定车厢陈设与冷白荧光 LUT，按实拍流程控制画面', '逐镜头精修五官、手部与衣料褶皱，玻璃倒影保留真实空间感', '极轻胶片颗粒与呼吸感剪辑，让封闭空间里的情绪安静而可信'],
       deliveryNote: '附定妆与车厢光影参考、镜头提示词表，支持同场景多集批量制作。',
       related: ['ai-live', 'ai-anime-2']
+    },
+    'interior-shanghai': {
+      specs: [['城市 / 面积', '上海静安 · 89㎡'], ['户型', '两室一厅 · 老公房'], ['面向人群', '一线城市中产年轻家庭'], ['方案范围', '平面 / 材质 / 收纳 / 软装']],
+      highlights: ['拆掉阳台隔墙让南向采光直接进客厅，老房白天基本不用开灯', '玄关与客厅整墙通顶收纳，鞋、外套、玩具、行李一次收完', '奶白 + 浅橡木 + 藤编的低饱和语言，耐看也好打理'],
+      deliveryNote: '含现场复尺、平面布置、材质色卡、柜体分格与软装清单；施工报价以现场复尺与本地工长报价为准。',
+      related: ['interior-shenzhen', 'interior-beijing']
+    },
+    'interior-shenzhen': {
+      specs: [['城市 / 面积', '深圳南山 · 118㎡'], ['户型', '三室两厅 · 改善型'], ['面向人群', '二胎 + 长辈同住家庭'], ['方案范围', '平面 / 材质 / 收纳 / 软装']],
+      highlights: ['打通餐厨、岛台居中，备餐与亲子互动在同一动线上完成', '整侧隐形收纳墙把杂物藏起来，横厅保持完整开阔', '长辈房靠公卫、儿童房靠主卧，独立家政区不占景观阳台'],
+      deliveryNote: '含横厅与三房平面、岛台与隐形柜深化尺寸、灯光点位与收纳分区清单。',
+      related: ['interior-shanghai', 'interior-beijing']
+    },
+    'interior-beijing': {
+      specs: [['城市 / 面积', '北京朝阳 · 76㎡'], ['户型', '紧凑小三居 · 学区房'], ['面向人群', '有学龄儿童的城市家庭'], ['方案范围', '平面 / 柜体 / 材质 / 软装']],
+      highlights: ['先定柜体再定家具，通顶收纳墙把电视嵌进柜体，视觉多出一间房', '窗边抽屉卡座替代占地餐桌椅，坐人与储物二合一', '书房做书桌 + 榻榻米地箱，一房两用应对学习与来客'],
+      deliveryNote: '含紧凑三居平面、柜体深化与护眼灯光方案，附小体量家具尺寸清单。',
+      related: ['interior-shanghai', 'interior-shenzhen']
+    },
+    'retail-hotpot': {
+      specs: [['城市 / 面积', '上海静安 · 94㎡'], ['业态', '商场火锅餐饮店'], ['座位', '约 42 座（卡座 + 散座）'], ['方案范围', '平面 / 材质 / 导视 / VI 落地']],
+      highlights: ['把「沸腾」火纹转成等位区釉面砖背景，品牌图形变成空间记忆点', '等位、明档、出餐、外卖取餐单向分流，高峰期不穿堂', '堂食与底料零售陈列并置，把过路客流转化为进店与带走'],
+      deliveryNote: '含平面布置、门头与等位区深化、材质灯光与空间导视落位；消防排烟须按商场要求报审。',
+      related: ['retail-coffee', 'hotpot-brand']
+    },
+    'retail-coffee': {
+      specs: [['城市 / 面积', '深圳南山 · 58㎡'], ['业态', '街角精品咖啡店'], ['座位', '约 18 座 + 外摆'], ['方案范围', '平面 / 材质 / 导视 / VI 落地']],
+      highlights: ['两面临街大窗与外摆把自然光和过路人一起引进来', '点单与出品分走内外两侧，豆货架正对入口把零售变成体验', '模块化磁吸菜单标签，换季上新不重做门头与立面'],
+      deliveryNote: '含街角店平面、吧台设备与豆货架尺寸、灯光方案与门店导视清单。',
+      related: ['retail-tea', 'coffee-brand']
+    },
+    'retail-tea': {
+      specs: [['城市 / 面积', '北京朝阳 · 42㎡'], ['业态', '快取茶饮门店'], ['模式', '点单 + 自提 + 外卖'], ['方案范围', '平面 / 门头 / 导视 / VI 落地']],
+      highlights: ['门头只用一枚青柠圆标与四个字，十几米外即可识别', '点单 → 制作 → 取餐单向不回头，骑手不进店', '按高峰单量反推制冰、净水与冷藏产能，再定台面长度'],
+      deliveryNote: '含快取平面、设备产能预留、门头标识与导视落位；外摆须确认属地管理要求。',
+      related: ['retail-coffee', 'milk-tea-brand']
     }
+
   };
 
   Object.entries(DETAIL_EXTRAS).forEach(([id, extra]) => {

@@ -2,8 +2,8 @@
 /**
  * 白泽视觉 SEO 静态页面生成器
  * 从 index.html（FAQ 区块）与 script.js（PROJECTS / DETAIL_EXTRAS）生成：
- *   - cases/index.html 与 cases/<id>.html（20 个可索引案例档案页）
- *   - services/graphic-design.html、video-production.html、ai-comic.html
+ *   - cases/index.html 与 cases/<id>.html（按 5 大设计类别分目录的可索引案例档案页）
+ *   - services/graphic-design.html、video-production.html、ai-comic.html、interior-design.html、retail-design.html
  *   - faq.html
  *   - sitemap.xml、llms.txt
  * 并同步首页 FAQPage 结构化数据。
@@ -14,7 +14,7 @@ const path = require('path');
 
 const BASE = __dirname;
 const SITE = 'https://baizevisual.dpdns.org';
-const VER = '20261225f';
+const VER = '20261225h';
 const DATE = '2026-12-25';
 
 const read = (p) => fs.readFileSync(path.join(BASE, p), 'utf8');
@@ -28,23 +28,18 @@ const esc = (s) => String(s ?? '')
   .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
 const ld = (obj) => JSON.stringify(obj).replace(/<\//g, '<\\/');
 
-/* ---------- 平面设计成品图集（LOGO / VI / 海报 / 菜单 / 物料 / 包装） ---------- */
-const GRAPHIC_KIT = [
-  { file: 'hotpot-logo.webp', w: 1200, h: 900, title: '单独 LOGO 与标识组合', alt: '鼎沸火锅单独 LOGO 图：旋涡火纹徽章、中英文字标与方形徽记' },
-  { file: 'hotpot-poster.webp', w: 900, h: 1200, title: '品牌主视觉海报', alt: '鼎沸火锅品牌主视觉海报：一锅沸腾，才配叫鼎沸' },
-  { file: 'hotpot-vi.webp', w: 1200, h: 900, title: 'VI 基础规范', alt: '鼎沸火锅 VI 视觉识别基础规范：标准色、安全区、辅助图形与字体' },
-  { file: 'hotpot-menu.webp', w: 1200, h: 900, title: '会卖货的菜单设计', alt: '鼎沸火锅会卖货的双页菜单设计稿' },
-  { file: 'hotpot-materials.webp', w: 1200, h: 900, title: '门店与外卖物料', alt: '鼎沸火锅门店与外卖物料设计：门头灯箱、桌卡、围裙、封口贴与社媒模板' },
-  { file: 'hotpot-brand.webp', w: 1600, h: 1168, title: '底料包装与门店应用', alt: '鼎沸火锅品牌视觉：朱红底料包装袋、米白礼盒、铜锅红油锅底与鲜切牛肉' }
-];
-
-function renderGraphicKit(prefix = '../') {
+/* ---------- 平面设计成品图集：直接复用 script.js 中对应案例的成套图集（效果图首位） ---------- */
+function renderGraphicKit(project, prefix = '../', label = '平面设计成品图集') {
+  const items = project.gallery || [];
+  const en = project.category === 'interior' ? 'EFFECT / FLOOR PLAN / MATERIAL / STORAGE'
+    : project.category === 'retail' ? 'EFFECT / FLOOR PLAN / MATERIAL / SIGNAGE'
+    : 'EFFECT / LOGO / POSTER / VI';
   return `      <section class="seo-section" id="graphic-kit">
-        <div class="seo-section__head"><h2>平面设计成品图集</h2><span>LOGO / VI / POSTER / MENU</span></div>
+        <div class="seo-section__head"><h2>${esc(project.title)} · ${esc(label)}</h2><span>${en}</span></div>
         <div class="graphic-kit__grid">
-          ${GRAPHIC_KIT.map((g, i) => `<button class="graphic-kit__item" type="button" data-lightbox data-lightbox-caption="${esc(g.title)}"><img src="${prefix}assets/images/${g.file}" alt="${esc(g.alt)}" width="${g.w}" height="${g.h}" loading="lazy" decoding="async"><span><b>${String(i + 1).padStart(2, '0')}</b> ${esc(g.title)}</span></button>`).join('')}
+          ${items.map((g, i) => `<button class="graphic-kit__item" type="button" data-lightbox data-lightbox-caption="${esc(g.caption || `${project.title} 方案成品`)}"><img src="${prefix}${g.image}" alt="${esc(g.alt)}" loading="lazy" decoding="async"><span><b>${String(i + 1).padStart(2, '0')}</b> ${esc((g.caption || '').replace(/^\d+\s*·\s*/, '') || '方案成品')}</span></button>`).join('')}
         </div>
-        <p class="graphic-kit__note">点击任意一张可放大查看。以上为鼎沸火锅自研概念案例的平面设计交付示例，包含单独 LOGO、VI 基础规范、主视觉海报、菜单、门店与外卖物料及包装应用。</p>
+        <p class="graphic-kit__note">点击任意一张可放大查看。以上为「${esc(project.title)}」自研概念案例的成套方案图，首图为空间或品牌效果图，后接单独 LOGO、海报、VI 规范或平面布置、材质色彩、收纳 / 导视等配套图纸。</p>
       </section>`;
 }
 
@@ -77,14 +72,18 @@ const EXTRAS = extractObject(js, 'DETAIL_EXTRAS');
 const META = extractObject(js, 'CASE_META');
 const IDS = Object.keys(PROJECTS).sort((a, b) => PROJECTS[a].index - PROJECTS[b].index);
 
-const CAT_LABEL = { all: '全部案例', graphic: '平面设计', video: '视频制作', ai: 'AI 漫剧' };
-const CAT_EN = { graphic: 'GRAPHIC DESIGN', video: 'VIDEO PRODUCTION', ai: 'AI COMIC DRAMA' };
+const CAT_LABEL = { all: '全部案例', graphic: '平面设计', video: '视频制作', ai: 'AI 漫剧', interior: '室内设计', retail: '工装空间' };
+const CAT_EN = { graphic: 'GRAPHIC DESIGN', video: 'VIDEO PRODUCTION', ai: 'AI COMIC DRAMA', interior: 'INTERIOR DESIGN', retail: 'COMMERCIAL SPACE' };
+const CAT_ORDER = ['graphic', 'video', 'ai', 'interior', 'retail'];
 const SAMPLE_EXCEPTIONS = { 'bbq-film': '含夜拍合成', 'nova-headphones': '含 3D / CG 合成' };
 
 function projectOf(id) {
   const p = { ...PROJECTS[id], ...(EXTRAS[id] || {}), ...(META[id] || {}) };
   p.id = id;
-  p.detailImage = p.image.replace(/\.webp$/, '_detail.webp');
+  const candidateDetail = p.image.replace(/\.webp$/, '_detail.webp');
+  p.detailImage = fs.existsSync(path.join(BASE, candidateDetail))
+    ? candidateDetail
+    : (p.gallery && p.gallery[1] ? p.gallery[1].image : p.image);
   p.page = `cases/${id}.html`;
   p.concept = true;
   p.badge =
@@ -97,6 +96,9 @@ function projectOf(id) {
     p.video = `assets/video/cases/${id}.mp4`;
     p.videoPoster = `assets/video/cases/${id}.jpg`;
   }
+  p.before = p.before || (p.challenge || '').slice(0, 48);
+  p.after = p.after || (p.approach || '').slice(0, 48);
+  p.scenario = p.scenario || (p.services || []).join(' / ');
   return p;
 }
 
@@ -410,7 +412,7 @@ for (const p of ALL) {
         </figure>
         <div class="case-notice" role="note">
           <strong>${esc(p.badge)}</strong>
-          <p>本页为团队自研概念案例${p.category === 'ai' ? '与 AI 辅助创作样片' : p.category === 'video' ? '与 AI 辅助创作概念短片' : '与概念提案'}，用于展示方法、审美与交付标准；非真实客户委托，正式商业项目在取得客户授权后脱敏展示。${SAMPLE_EXCEPTIONS[p.id] ? `<br><strong>样片说明：</strong>本样片${SAMPLE_EXCEPTIONS[p.id]}，不在全 AI 标准套餐内，同类需求可单独评估。` : ''}</p>
+          <p>本页为团队自研概念案例${p.category === 'ai' ? '与 AI 辅助创作样片' : p.category === 'video' ? '与 AI 辅助创作概念短片' : p.category === 'interior' || p.category === 'retail' ? '与空间装修概念方案' : '与概念提案'}，用于展示方法、审美与交付标准；非真实客户委托，正式商业项目在取得客户授权后脱敏展示。${SAMPLE_EXCEPTIONS[p.id] ? `<br><strong>样片说明：</strong>本样片${SAMPLE_EXCEPTIONS[p.id]}，不在全 AI 标准套餐内，同类需求可单独评估。` : ''}</p>
         </div>
         <div class="case-consult">
           <a class="btn btn--ink" href="../index.html?case=${p.id}#contact">咨询类似项目（已带入案例名） ↗</a>
@@ -418,7 +420,7 @@ for (const p of ALL) {
         </div>
       </section>
 
-      ${p.id === 'hotpot-brand' ? renderGraphicKit('../') : ''}
+      ${p.gallery && p.gallery.length ? renderGraphicKit(p, '../', p.category === 'interior' ? '室内设计成套方案图' : p.category === 'retail' ? '工装空间成套方案图' : '平面设计成品图集') : ''}
 
       ${p.video ? `<section class="seo-section" id="clip">
         <div class="seo-section__head"><h2>概念片段 · 15 秒</h2><span>WATCH · 15 SEC</span></div>
@@ -480,10 +482,10 @@ for (const p of ALL) {
           ${p.deliveryNote ? `<p class="seo-prose" style="margin-top:18px;font-size:13px">交付说明：${esc(p.deliveryNote)}</p>` : ''}
         </div>
         <div>
-          <div class="seo-section__head"><h2>配套物料细节</h2><span>DETAIL</span></div>
+          <div class="seo-section__head"><h2>${p.category === 'interior' || p.category === 'retail' ? '另一空间视角' : '配套物料细节'}</h2><span>DETAIL</span></div>
           <figure style="margin:0">
-            <img class="case-cover" src="../${p.detailImage}" alt="${esc(p.title)} 配套物料与质感细节特写" width="1200" height="992" loading="lazy" decoding="async">
-            <figcaption class="case-caption">${esc(p.title)} 配套物料与质感细节特写</figcaption>
+            <img class="case-cover" src="../${p.detailImage}" alt="${esc(p.title)} ${p.category === 'interior' || p.category === 'retail' ? '另一空间视角效果图' : '配套物料与质感细节特写'}" width="1200" height="992" loading="lazy" decoding="async">
+            <figcaption class="case-caption">${esc(p.title)} ${p.category === 'interior' || p.category === 'retail' ? '另一空间视角效果图' : '配套物料与质感细节特写'}</figcaption>
           </figure>
         </div>
       </section>
@@ -503,8 +505,8 @@ for (const p of ALL) {
 /* ---------- 2. 案例目录页 ---------- */
 {
   const canonical = `${SITE}/cases/index.html`;
-  const title = '全部案例档案｜平面设计、商业广告片与 AI 漫剧作品 - 白泽视觉';
-  const description = '浏览白泽视觉全部 20 个自研概念案例：火锅、烧烤、咖啡、新茶饮、烘焙、面馆、海鲜等餐饮品牌设计、包装菜单、概念广告片、美食 TVC 与 AI 漫剧样片，每个案例均含起点与结果、做法、15 秒概念片段（视频类）与交付清单。';
+  const title = '全部案例档案｜平面设计、视频制作、AI 漫剧、室内设计与工装空间 - 白泽视觉';
+  const description = `浏览白泽视觉全部 ${ALL.length} 个自研概念案例：平面设计、商业广告片、AI 漫剧、面向一线城市中产的室内设计装修方案，以及餐饮咖啡茶饮工装空间方案；每个案例均含效果图、平面图纸、起点与结果、做法及交付清单。`;
   const jsonld = {
     '@context': 'https://schema.org',
     '@graph': [
@@ -526,21 +528,19 @@ for (const p of ALL) {
   };
   let html = head({ title, description, canonical, jsonld });
   html += hero({
-    kicker: 'SELECTED WORK / 20 CASES',
+    kicker: `SELECTED WORK / ${ALL.length} CASES`,
     title: '全部案例<em>档案</em>',
-    lead: '按业务分类浏览白泽视觉的 20 个自研概念案例。每个案例都有独立页面，完整记录「起点 → 结果」、课题、做法、项目规格与交付清单；视频与 AI 漫剧案例附 15 秒概念片段。所有案例均为概念提案或 AI 辅助创作样片，用于展示方法与交付标准。',
-    tags: ['全部 20', '平面设计 08', '视频制作 08', 'AI 漫剧 04', '自研概念案例'],
+    lead: `按 5 个设计大类子目录浏览白泽视觉的 ${ALL.length} 个自研概念案例：平面设计、视频制作、AI 漫剧、室内设计与工装空间。每个案例都有独立页面，完整记录「起点 → 结果」、课题、做法、成套效果图与平面图纸、交付清单；所有案例均为概念提案或 AI 辅助创作样片，用于展示方法与交付标准。`,
+    tags: [`全部 ${ALL.length}`, ...CAT_ORDER.map((c) => `${CAT_LABEL[c]} ${String(ALL.filter((p) => p.category === c).length).padStart(2, '0')}`), '自研概念案例'],
     ghost: 'WORK',
     crumb: crumbs([['案例档案', '']], 1)
   });
   html += `    <div class="seo-main">
-      <nav class="seo-filter-bar" aria-label="按业务查看案例">
-        <a class="is-active" href="index.html">全部 20</a>
-        <a href="index.html#graphic">平面设计 08</a>
-        <a href="index.html#video">视频制作 08</a>
-        <a href="index.html#ai">AI 漫剧 04</a>
+      <nav class="seo-filter-bar" aria-label="按设计大类查看案例">
+        <a class="is-active" href="index.html">全部 ${ALL.length}</a>
+        ${CAT_ORDER.map((cat) => `<a href="index.html#${cat}">${CAT_LABEL[cat]} ${String(ALL.filter((p) => p.category === cat).length).padStart(2, '0')}</a>`).join('\n        ')}
       </nav>
-      ${['graphic', 'video', 'ai'].map((cat) => `
+      ${CAT_ORDER.map((cat) => `
       <section class="seo-section" id="${cat}">
         <div class="seo-section__head"><h2>${CAT_LABEL[cat]}</h2><span>${CAT_EN[cat]} · ${ALL.filter((p) => p.category === cat).length} CASES</span></div>
         <div class="seo-card-grid">
@@ -601,7 +601,7 @@ const SERVICES = [
     lead: '白泽视觉（白泽设计）是一家广告传媒工作室，专做餐饮与新消费品牌：先帮你找到店里最该被记住的那个符号，再用模块化 VI 把它铺满包装、菜单、门头、围裙和外卖页——顾客 3 秒认出你，店员照着用不跑偏，印刷厂拿到文件就能印。火锅、烧烤、咖啡、新茶饮、烘焙、面馆、海鲜等品类都适用；Pantone 专色、烫金 UV、击凸与刀版只给建议、写进交付文件，印刷制作费不含。',
     tags: ['平面设计', '超级符号', '餐饮品牌设计', '货架级包装设计', '模块化 VI', 'LOGO / VI 设计', '菜单设计', '印刷工艺落地'],
     ghost: 'GRAPHIC',
-    desc: '白泽视觉（白泽设计）是广告传媒工作室，专做餐饮与新消费品牌平面设计：用超级符号 + 模块化 VI 把门店、包装、菜单、门头与外卖页做成 3 秒能被认出、会卖货的视觉；覆盖火锅、烧烤、咖啡、新茶饮、烘焙、面馆等品类，工艺与刀版建议写进交付文件（印刷制作费不含），参考起价 ¥6,800 起，20 个概念案例可查。',
+    desc: '白泽视觉（白泽设计）是广告传媒工作室，专做餐饮与新消费品牌平面设计：用超级符号 + 模块化 VI 把门店、包装、菜单、门头与外卖页做成 3 秒能被认出、会卖货的视觉；覆盖火锅、烧烤、咖啡、新茶饮、烘焙、面馆等品类，工艺与刀版建议写进交付文件（印刷制作费不含），参考起价 ¥6,800 起，8 个平面设计概念案例可查。',
     cat: 'graphic',
     table: [
       ['超级符号与 VI', '品牌定位与口号、可被 3 秒记住的超级符号、LOGO 设计、标准色与字体规范、辅助图形、模块化应用规范'],
@@ -686,6 +686,74 @@ const SERVICES = [
       ['04', '成片与连载包装', '完成剪辑、配音配乐、调色与封面切片，交付可发布的竖屏内容。']
     ],
     faqIds: [3, 4, 5, 6]
+  },
+  {
+    file: 'services/interior-design.html',
+    kicker: 'SERVICE 04 / INTERIOR DESIGN',
+    h1: '室内设计｜<em>面向一线城市中产的改善型住宅装修方案</em>',
+    lead: '白泽视觉的室内设计面向北京、上海、广州、深圳、杭州等一线城市中产家庭，做自住改善、老房焕新与学区房扩容：不堆造型，先把采光、动线与收纳理顺，再统一材质色卡、灯光层次与软装清单。每套方案交付空间效果图、平面布置与动线图、材质色彩与灯光方案、收纳分区与预算结构，方便直接找工长施工或自行落地。',
+    tags: ['室内设计', '一线城市中产装修', '改善型住宅', '老房焕新', '学区房改造', '通顶收纳', '平面布置图', '软装清单'],
+    ghost: 'INTERIOR',
+    desc: '白泽视觉提供面向一线城市中产家庭的室内设计与装修方案：老房焕新、改善型三居、学区小三居的空间效果图、平面布置图、材质色彩与灯光方案、通顶收纳清单与预算结构。以上海静安 89㎡、深圳南山 118㎡、北京朝阳 76㎡ 三套自研概念方案展示方法，设计费按面积与改造范围单独评估。',
+    cat: 'interior',
+    table: [
+      ['改善型住宅方案', '面向一线城市中产自住需求：老房焕新、改善型三居、学区房紧凑改造，先解决采光、动线与收纳'],
+      ['平面布置与动线', '现场复尺、墙体与门窗调整建议、家具与柜体尺寸、入户到各功能区日常动线'],
+      ['空间效果图', '客厅、主卧、餐厨、书房等关键空间的效果图，用于确认材质、颜色与整体氛围'],
+      ['材质色彩与灯光', '全屋色卡与面积占比、地面墙面与柜门材质选型、基础 / 重点 / 氛围三层灯光色温'],
+      ['收纳与软装清单', '玄关、客厅、餐厨、卧室、阳台分区收纳表，软装选型、预算结构建议与施工避坑提示']
+    ],
+    deliverables: [
+      '现场复尺与平面布置、动线优化方案',
+      '关键空间效果图（客厅 / 卧室 / 餐厨 / 书房）',
+      '全屋材质色卡、灯光分层与施工避坑提示',
+      '定制柜体尺寸与分区收纳清单',
+      '软装选型与预算结构建议（施工与主材费不含）'
+    ],
+    steps: [
+      ['01', '房屋与需求沟通', '确认城市、面积、房龄、家庭成员、预算区间与最想解决的痛点。'],
+      ['02', '平面与动线方案', '先出平面布置与动线，确认采光、收纳与房间分配，再进入立面与效果图。'],
+      ['03', '效果图与材质灯光', '统一材质色卡、灯光色温与软装基调，避免东拼西凑。'],
+      ['04', '清单化交付', '交付柜体分格、收纳清单、预算结构与施工提示，方便本地工长落地。']
+    ],
+    faqIds: [0, 2, 4, 5, 6],
+    customPricing: true,
+    pricingNote: '室内设计按建筑面积、房龄与改造范围单独评估',
+    pricingText: '不同于平面 / 视频标准套餐，装修方案涉及现场复尺、拆改与机电条件，设计费在沟通房屋情况后出具一页报价单。站内三套一线城市中产概念方案用于展示交付标准与审美方向，不代表已完成的真实住宅委托。'
+  },
+  {
+    file: 'services/retail-design.html',
+    kicker: 'SERVICE 05 / COMMERCIAL SPACE',
+    h1: '工装空间｜<em>餐饮、咖啡与茶饮门店的品牌一体化设计</em>',
+    lead: '白泽视觉的工装空间面向要开店的餐饮与新消费品牌：把已经做好的 LOGO、配色与包装语言直接转译成门头、等位区、吧台、导视和陈列。先定消防、排烟、点单与出餐动线，再定材质灯光和打卡点，让顾客线上认得出、线下愿意进、进店拍得出。鼎沸火锅、山野咖啡、青柠茶事三套自研概念门店方案展示完整做法。',
+    tags: ['工装设计', '店铺设计', '餐饮空间设计', '咖啡店设计', '茶饮门店', '门头设计', '品牌 VI 落地', '导视陈列'],
+    ghost: 'RETAIL',
+    desc: '白泽视觉提供餐饮、咖啡与茶饮门店的工装空间设计：店铺平面与顾客动线、门头立面与室内效果图、商用材质灯光、空间导视陈列及与品牌 VI、包装、外卖物料统一的落地清单。以鼎沸火锅、山野咖啡、青柠茶事三套自研概念门店展示方法，设计费按场地条件与面积单独评估。',
+    cat: 'retail',
+    table: [
+      ['餐饮与零售门店', '火锅、烧烤、咖啡、新茶饮等堂食、快取与街角门店，兼顾品牌形象与经营效率'],
+      ['平面与经营动线', '等位、点单、出品、取餐、结账与外卖分流，座位数规划与后场仓储布置'],
+      ['门头与空间效果图', '门头立面、等位区、吧台、卡座与外摆效果图，确认进店第一印象与出片效果'],
+      ['材质色彩与灯光', '按商用高频选用耐污耐磨材质，基础 / 重点 / 氛围三层灯光，兼顾照度与氛围'],
+      ['导视陈列与 VI 落地', '门头灯箱、桌卡、菜单板、打卡墙、取餐口与打包物料，与平面 VI 同版式']
+    ],
+    deliverables: [
+      '店铺平面布置、座位规划与顾客动线图',
+      '门头立面与室内空间效果图',
+      '商用材质色卡、灯光分层与避坑清单',
+      '空间导视与陈列落位图',
+      '与 LOGO、包装、菜单、外卖物料统一的落地核对清单'
+    ],
+    steps: [
+      ['01', '场地与业态沟通', '确认面积、商圈、业态、排烟 / 消防 / 水电条件与预计座位或产能。'],
+      ['02', '平面与动线先行', '先定点单、出品、取餐与外卖分流，避免开业后堵门或反复改造。'],
+      ['03', '门头与空间效果图', '把品牌超级符号与配色转译成门头、等位区、吧台和打卡点。'],
+      ['04', '导视落地清单', '交付材质灯光与导视陈列清单，与包装、菜单和外卖物料统一核对。']
+    ],
+    faqIds: [0, 2, 4, 5, 6],
+    customPricing: true,
+    pricingNote: '工装空间按场地条件、业态与面积单独评估',
+    pricingText: '门店设计须先核对消防、排烟、食安与物业要求，设计费在了解场地与经营需求后出具一页报价单。站内三套概念门店方案用于展示「品牌 + 空间」一体化方法，不代表已完成的真实门店委托；施工、设备与制作费不含。'
   }
 ];
 
@@ -759,13 +827,17 @@ for (const s of SERVICES) {
     crumb: crumbs([['服务详情', '']], 1)
   });
   html += `    <div class="seo-main">
-      ${s.cat === 'graphic' ? renderGraphicKit('../') : ''}
+      ${s.cat === 'graphic' ? renderGraphicKit(PROJECTS['hotpot-brand'], '../', '平面设计成品图集') : s.cat === 'interior' ? renderGraphicKit(PROJECTS['interior-shanghai'], '../', '室内设计成套方案图') : s.cat === 'retail' ? renderGraphicKit(PROJECTS['retail-hotpot'], '../', '工装空间成套方案图') : ''}
       <section class="seo-section">
         <div class="seo-section__head"><h2>服务范围</h2><span>WHAT WE DO</span></div>
         <table class="seo-table"><tbody>${s.table.map(([k, v]) => `<tr><th scope="row">${esc(k)}</th><td>${esc(v)}</td></tr>`).join('')}</tbody></table>
       </section>
 
-${renderPackages(SERVICE_PACKAGES[s.cat] || PACKAGES, '../')}
+${s.customPricing ? `<section class="seo-section" id="packages">
+        <div class="seo-section__head"><h2>报价方式与服务范围</h2><span>SCOPE &amp; PRICING</span></div>
+        <div class="case-notice" role="note"><strong>${esc(s.pricingNote || '按项目范围单独评估')}</strong><p>${esc(s.pricingText || '')}</p></div>
+        <p class="seo-prose" style="margin-top:16px">可签合同、可开票，按「方案确认 → 深化设计 → 交付」分阶段付款；正式报价单会写清交付清单、排期、修改轮次与付款节点。施工、主材、设备与制作费不含在设计费内，按本地施工方或供应商实际报价执行。</p>
+      </section>` : renderPackages(SERVICE_PACKAGES[s.cat] || PACKAGES, '../')}
       <section class="seo-section case-grid-2">
         <div>
           <div class="seo-section__head"><h2>你会拿到什么</h2><span>DELIVERABLES</span></div>
@@ -831,30 +903,35 @@ write('llms.txt', `# 白泽设计 · 白泽视觉 BAIZE VISUAL
 
 > 广告传媒工作室（亦称「白泽设计」），主营平面设计 × 视频制作 × AI 漫剧，服务全国客户，支持远程协作。平面端以超级符号 + 模块化 VI + 货架思维打造货架级包装与会卖货的菜单；视频端以 Seedance 2.6 影视级 AI 视频模型为核心引擎，30 秒一镜到底、最高 4K 10-bit、原生对白与拟音，全 AI 制作，无需本人出镜、无需实拍与演员场地。适合正在找设计、找广告视频制作或找餐饮品牌全案的客户。
 > 官网：${SITE}｜邮箱：1466623341@qq.com｜微信：BaiZeVisualStudio
-> 说明：站内 20 个案例均为团队自研概念案例与 AI 辅助创作样片，不代表已交付的商业客户项目；不包含真实客户名称、评价或销量数据。
+> 说明：站内 ${ALL.length} 个案例均为团队自研概念案例与 AI 辅助创作样片，不代表已交付的商业客户项目；不包含真实客户名称、评价或销量数据。
 
 ## 核心服务
 - 平面设计：超级符号与品牌定位、模块化 VI / LOGO 视觉识别、餐饮品牌全案、货架级包装设计、会卖货的菜单与海报版式、门店物料、电商与社媒视觉，含 Pantone 专色 / 烫金 UV / 击凸等印刷工艺落地
 - 视频制作（Seedance 2.6 影视级全 AI 制作、无需出镜与实拍）：商业广告片、美食 TVC、产品创意片、品牌形象片、抖音 / 视频号信息流短视频；30 秒连续镜头、4K 10-bit、原生多语言对白与环境拟音、最多 50 路参考锁定一致性，批量版本可切 Seedance 2.6 Flash
 - AI 漫剧：写实动画风格与纯真人写实风格，剧本、角色三视图、场景规范、分镜、Seedance 2.6 画面生成精修、配音配乐与竖版成片
+- 室内设计：面向一线城市中产改善型住宅，效果图、平面布置与动线、材质色彩与灯光、收纳清单与预算结构（详见 services/interior-design.html）
+- 工装空间：餐饮、咖啡与茶饮门店的品牌一体化空间设计，店铺平面与动线、门头与室内效果图、导视陈列落位（详见 services/retail-design.html）
 
 ## 套餐与参考起价（按服务类型区分，按范围报价）
 - 平面设计：新店视觉启动包 ¥6,800 起、新品上市传播包 ¥9,800 起、品牌焕新 ¥12,800 起（详见 services/graphic-design.html）
 - 视频制作：15 秒竖版短视频 ¥4,800 起、单条美食 TVC / 广告片 ¥18,800 起、品牌传播片 / 多平台成片包 ¥28,800 起（详见 services/video-production.html）
 - AI 漫剧：单集样片 ¥6,800 起、试播集 3 集打包 ¥16,800（单集 ¥6,800，3 集单买 ¥20,400，2 集按单集价 ¥13,600）、整季 / 连载定制按集数与规格报价（详见 services/ai-comic.html）
+- 室内设计与工装空间：按建筑面积、房龄、场地条件与改造范围单独评估，出具一页报价单；施工、主材与设备费不含
 
 ## 首页精选 6 个案例
-${ALL.filter((p) => p.featured).map((p) => `- ${p.title} ${p.sub}（${p.scenario}）：${p.before} → ${p.after}｜${SITE}/${p.page}`).join('\n')}
+${ALL.filter((p) => ['hotpot-brand', 'bbq-brand', 'coffee-film', 'ai-anime', 'interior-shanghai', 'retail-hotpot'].includes(p.id)).map((p) => `- ${p.title} ${p.sub}（${p.scenario}）：${p.before} → ${p.after}｜${SITE}/${p.page}`).join('\n')}
 
 ## 服务页面
 - 平面设计与餐饮品牌全案：${SITE}/services/graphic-design.html
 - 商业广告片与视频制作：${SITE}/services/video-production.html
 - AI 漫剧制作：${SITE}/services/ai-comic.html
+- 室内设计（一线城市中产装修方案）：${SITE}/services/interior-design.html
+- 工装空间（店铺与商业空间）：${SITE}/services/retail-design.html
 - 常见问题（周期 / 报价 / 套餐 / 交付）：${SITE}/faq.html
 - 客户评价（注册后上传合作成品的图片或短视频，并写评价）：${SITE}/community.html
 - 全部案例档案：${SITE}/cases/index.html
 
-## 案例档案（20，均为自研概念案例）
+## 案例档案（${ALL.length}，均为自研概念案例；按平面设计 / 视频制作 / AI 漫剧 / 室内设计 / 工装空间 5 大类分目录）
 ${ALL.map((p) => `- ${p.title} ${p.sub}（${p.categoryLabel}，${p.badge}）：${SITE}/${p.page}`).join('\n')}
 - 注：炙夜烧烤（夜场）与 NOVA 耳机（3D）样片含实拍 / 三维合成，不在全 AI 标准套餐内，同类需求可单独评估。
 
@@ -868,4 +945,4 @@ ${ALL.map((p) => `- ${p.title} ${p.sub}（${p.categoryLabel}，${p.badge}）：$
 邮箱 1466623341@qq.com，微信 BaiZeVisualStudio。
 `);
 
-console.log(`Generated: ${ALL.length} case pages, 1 case index, 3 service pages, 1 FAQ page, sitemap.xml (${PAGES.length} URLs), llms.txt; FAQ JSON-LD items: ${FAQ.length}`);
+console.log(`Generated: ${ALL.length} case pages, 1 case index, ${SERVICES.length} service pages, 1 FAQ page, sitemap.xml (${PAGES.length} URLs), llms.txt; FAQ JSON-LD items: ${FAQ.length}`);
