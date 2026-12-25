@@ -1168,7 +1168,7 @@ button.seo-cta__btn {
   }
 }
 
-/* ---------- 套餐下方：下单前承诺（20261225d） ---------- */
+/* ---------- 套餐下方：下单前承诺（20261225e） ---------- */
 .seo-assure {
   margin: 20px 0 0;
   padding: 18px 20px;
@@ -1221,6 +1221,152 @@ button.seo-cta__btn {
 
 @media (max-width: 520px) {
   .seo-assure__grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- 平面设计成品图集（LOGO / VI / 海报 / 菜单 / 物料） ---------- */
+.graphic-kit__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.graphic-kit__item {
+  display: block;
+  padding: 0;
+  border: 1px solid var(--line-strong);
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--paper);
+  text-align: left;
+  cursor: pointer;
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.graphic-kit__item img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  background: #F3E6D2;
+}
+
+.graphic-kit__item span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.graphic-kit__item span b {
+  color: var(--flame-deep);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+}
+
+.graphic-kit__item:hover {
+  transform: translateY(-2px);
+  border-color: var(--flame-deep);
+  box-shadow: 0 10px 24px rgba(18, 18, 16, 0.08);
+}
+
+.graphic-kit__item:focus-visible {
+  outline: 2px solid var(--flame-deep);
+  outline-offset: 2px;
+}
+
+.graphic-kit__note {
+  margin: 12px 0 0;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.seo-lightbox {
+  width: min(92vw, 1040px);
+  max-width: none;
+  max-height: 94vh;
+  padding: 0;
+  border: 0;
+  border-radius: 14px;
+  background: #141210;
+  color: #F3E6D2;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.55);
+}
+
+.seo-lightbox::backdrop {
+  background: rgba(16, 14, 12, 0.84);
+}
+
+.seo-lightbox__inner {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+.seo-lightbox__img {
+  display: block;
+  width: 100%;
+  max-height: 78vh;
+  object-fit: contain;
+  background: #F3E6D2;
+}
+
+.seo-lightbox__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 16px;
+  font-size: 12px;
+}
+
+.seo-lightbox__nav {
+  display: flex;
+  gap: 8px;
+}
+
+.seo-lightbox__btn,
+.seo-lightbox__close {
+  border: 1px solid rgba(243, 230, 210, 0.35);
+  background: transparent;
+  color: inherit;
+  border-radius: 6px;
+  padding: 4px 10px;
+  cursor: pointer;
+  font: inherit;
+}
+
+.seo-lightbox__close {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: rgba(28, 24, 21, 0.86);
+  font-size: 18px;
+  line-height: 1;
+}
+
+@media (max-width: 760px) {
+  .graphic-kit__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .graphic-kit__item span {
+    font-size: 11px;
+    padding: 8px 10px;
+  }
+}
+
+@media (max-width: 420px) {
+  .graphic-kit__grid {
     grid-template-columns: 1fr;
   }
 }

@@ -329,6 +329,15 @@
       sub: '品牌视觉与包装系统',
       image: 'assets/images/hotpot-brand.webp',
       alt: '鼎沸火锅品牌视觉：朱红底料包装袋、米白礼盒、铜锅红油锅底与鲜切牛肉置于暖色石面',
+      gallery: [
+        { image: 'assets/images/hotpot-poster.webp', alt: '鼎沸火锅品牌主视觉海报：一锅沸腾，才配叫鼎沸', caption: '01 · 品牌主视觉海报' },
+        { image: 'assets/images/hotpot-logo.webp', alt: '鼎沸火锅单独 LOGO 图：旋涡火纹徽章、中英文字标与方形徽记', caption: '02 · 单独 LOGO 与标识组合' },
+        { image: 'assets/images/hotpot-vi.webp', alt: '鼎沸火锅 VI 基础规范：标准色、安全区、辅助图形与字体', caption: '03 · VI 视觉识别基础规范' },
+        { image: 'assets/images/hotpot-menu.webp', alt: '鼎沸火锅会卖货的双页菜单设计稿', caption: '04 · 菜单设计' },
+        { image: 'assets/images/hotpot-materials.webp', alt: '鼎沸火锅门店与外卖物料设计：门头灯箱、桌卡、围裙、封口贴与社媒模板', caption: '05 · 门店与外卖物料' },
+        { image: 'assets/images/hotpot-brand.webp', alt: '鼎沸火锅品牌视觉：朱红底料包装袋、米白礼盒、铜锅红油锅底与鲜切牛肉置于暖色石面', caption: '06 · 底料包装与门店应用' },
+        { image: 'assets/images/hotpot-brand_detail.webp', alt: '鼎沸火锅配套物料与质感细节特写', caption: '07 · 配套物料细节' }
+      ],
       services: ['超级符号', '模块化 VI', '底料包装', '会卖货的菜单'],
       challenge:
         '鼎沸火锅从社区街边店开进商场，老客认的是那口红油，新客看到的却只是又一家火锅店。它需要一套既保留川渝烟火气、又能同时管住门店、外卖与零售底料的视觉系统。',
@@ -770,7 +779,7 @@
       specs: [['行业', '餐饮 · 川渝火锅'], ['客户类型', '商场新店 / 零售底料'], ['项目周期', '4 周'], ['交付规格', '印刷 CMYK + 社媒切图']],
       highlights: ['把沸腾红油与九宫格秩序提炼成「旋涡火纹」徽章，门店与零售装共用一套图形', '大字标与方言短句负责热闹，锅底分级与食材图标负责点单效率', '底料零售装延展到礼盒与外卖贴纸，让堂食之外也能带品牌回家'],
       deliveryNote: '源文件按印刷、门店、线上三类分文件夹整理，并附纸张、烫金与覆膜工艺建议。',
-      related: ['hotpot-film', 'bbq-brand']
+      related: ['coffee-brand', 'bbq-brand']
     },
     'hotpot-film': {
       specs: [['行业', '餐饮 · 川渝火锅'], ['成片时长', '00\'30" + 15" × 3'], ['项目周期', '3 周'], ['投放场景', '信息流 / 门店屏 / 外卖平台']],
@@ -1047,6 +1056,9 @@
   }
 
   function buildGallery(project) {
+    if (Array.isArray(project.gallery) && project.gallery.length) {
+      return project.gallery.slice();
+    }
     const items = [
       {
         image: project.image,
