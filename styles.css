@@ -6561,7 +6561,7 @@ body.is-locked .inquiry-widget {
   }
 }
 
-/* ---------- 19. Copy audit refinements (20261225c) ---------- */
+/* ---------- 19. Copy audit refinements (20261225d) ---------- */
 .packages__grid {
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
@@ -6686,4 +6686,26 @@ body.is-locked .inquiry-widget {
   .assure__grid {
     grid-template-columns: 1fr;
   }
+}
+
+/* ---------- 20. Poster tile in graphic service card (20261225d) ---------- */
+.mosaic__item--poster {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 11px;
+  background: #E9DCC6;
+}
+
+.mosaic__item--poster img {
+  width: auto;
+  height: 100%;
+  max-width: 100%;
+  object-fit: contain;
+  border-radius: 4px;
+  box-shadow: 0 8px 18px rgba(18, 18, 16, 0.18);
+}
+
+.service-card:hover .mosaic__item--poster img {
+  transform: scale(1.035);
 }

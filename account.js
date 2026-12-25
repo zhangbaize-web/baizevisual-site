@@ -405,7 +405,7 @@
     cssInjected = true;
     var link = document.createElement('link');
     link.rel = 'stylesheet';
-    link.href = BASE_URL + 'account.css?v=20261225c';
+    link.href = BASE_URL + 'account.css?v=20261225d';
     link.setAttribute('data-ac-style', '');
     document.head.appendChild(link);
   }
