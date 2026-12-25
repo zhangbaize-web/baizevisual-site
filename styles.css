@@ -6600,7 +6600,7 @@ body.is-locked .inquiry-widget {
   }
 }
 
-/* ---------- 19. Copy audit refinements (20261225h) ---------- */
+/* ---------- 19. Copy audit refinements (20261225i) ---------- */
 .packages__grid {
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
@@ -6727,7 +6727,7 @@ body.is-locked .inquiry-widget {
   }
 }
 
-/* ---------- 20. Poster tile in graphic service card (20261225h) ---------- */
+/* ---------- 20. Poster tile in graphic service card (20261225i) ---------- */
 .mosaic__item--poster {
   display: flex;
   align-items: center;
@@ -6749,7 +6749,7 @@ body.is-locked .inquiry-widget {
   transform: scale(1.035);
 }
 
-/* ---------- 21. Interior / retail categories & work subdirectories (20261225h) ---------- */
+/* ---------- 21. Interior / retail categories & work subdirectories (20261225i) ---------- */
 .project__cat--interior {
   background: #C9A87E;
   color: #241F19;
