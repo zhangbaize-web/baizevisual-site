@@ -1082,6 +1082,122 @@
         '衣帽间与全屋隐形收纳清单'
       ]
     },
+    'pet-brand': {
+      index: 33,
+      category: 'graphic',
+      categoryLabel: '平面设计',
+      year: '2026',
+      title: '尾巴星球',
+      sub: '宠物鲜粮品牌识别与包装系统',
+      image: 'assets/images/pet-brand.webp',
+      alt: '尾巴星球品牌视觉：暖橘星球爪印粮袋、玻璃储粮罐与橙色陶瓷宠物碗置于浅木台面，猫在背景虚化',
+      gallery: [
+        { image: 'assets/images/pet-brand.webp', alt: '尾巴星球品牌视觉：暖橘星球爪印粮袋、玻璃储粮罐与橙色陶瓷宠物碗置于浅木台面，猫在背景虚化', caption: '01 · 品牌视觉效果图' },
+        { image: 'assets/images/pet-brand-logo.webp', alt: '尾巴星球单独 LOGO 图：超级符号徽章、中英文字标与方形徽记', caption: '02 · 单独 LOGO 与标识组合' },
+        { image: 'assets/images/pet-brand-poster.webp', alt: '尾巴星球品牌主视觉海报设计', caption: '03 · 品牌主视觉海报' },
+        { image: 'assets/images/pet-brand-vi.webp', alt: '尾巴星球 VI 视觉识别基础规范：标准色、安全区、辅助图形与字体', caption: '04 · VI 规范' },
+        { image: 'assets/images/pet-brand-materials.webp', alt: '尾巴星球包装与门店物料设计：招牌、包装、标签与社媒模板', caption: '05 · 包装与门店物料' }
+      ],
+      services: ["品牌识别","包装设计","电商视觉"],
+      challenge:
+        '宠物食品货架同质化严重：大部分品牌只堆肉块与萌宠照片，主粮、零食与日用线各做各的，线上详情页和线下包装看不出是同一家。',
+      approach:
+        '以「星球 + 爪印」为核心记忆符号：一颗带环的暖橘星球里藏着一枚爪印，远看是符号、近看才认出宠物。奶油白与鼠尾草绿作底，暖橘只给主粮线、绿色给零食与日用，靠色带即可分辨产品线；包装统一用大色块、清晰克重与阶段标识，电商主图延用同一套自然光与亚麻布语言。',
+      deliverables: [
+        '品牌定位与口号梳理',
+        '超级符号与 LOGO 系统',
+        '主粮袋 / 零食袋 / 储粮罐标签',
+        '门店立牌与电商主图模板',
+        '基础 VI 规范与印刷工艺建议'
+      ]
+    },
+    'skincare-brand': {
+      index: 34,
+      category: 'graphic',
+      categoryLabel: '平面设计',
+      year: '2026',
+      title: '青屿',
+      sub: '植萃护肤品牌视觉与包装',
+      image: 'assets/images/skincare-brand.webp',
+      alt: '青屿护肤品牌视觉：苔绿滴管精华瓶与哑光面霜罐置于洞石苔藓上，瓶标带叶脉水滴图形',
+      gallery: [
+        { image: 'assets/images/skincare-brand.webp', alt: '青屿护肤品牌视觉：苔绿滴管精华瓶与哑光面霜罐置于洞石苔藓上，瓶标带叶脉水滴图形', caption: '01 · 品牌视觉效果图' },
+        { image: 'assets/images/skincare-brand-logo.webp', alt: '青屿单独 LOGO 图：超级符号徽章、中英文字标与方形徽记', caption: '02 · 单独 LOGO 与标识组合' },
+        { image: 'assets/images/skincare-brand-poster.webp', alt: '青屿品牌主视觉海报设计', caption: '03 · 品牌主视觉海报' },
+        { image: 'assets/images/skincare-brand-vi.webp', alt: '青屿 VI 视觉识别基础规范：标准色、安全区、辅助图形与字体', caption: '04 · VI 规范' },
+        { image: 'assets/images/skincare-brand-materials.webp', alt: '青屿包装与门店物料设计：招牌、包装、标签与社媒模板', caption: '05 · 包装与门店物料' }
+      ],
+      services: ["品牌识别","瓶标与包装","电商视觉"],
+      challenge:
+        '新锐护肤品牌都强调温和与植萃，页面和瓶身多是白底加叶子，消费者很难在同类货架上分辨差别，也很难记住名字。',
+      approach:
+        '把「岛屿上的叶与雾」收进一个圆形徽章：外圈是岛、内里是叶脉与水滴，用低饱和苔绿统摄全局，米白留白让成分表与功效层级清晰可读。瓶标用哑光不干胶与压凹工艺，礼盒、手提袋与详情页共享同一套细线网格，整体安静、克制、专业。',
+      deliverables: [
+        '品牌定位与命名视觉',
+        '超级符号与 LOGO 系统',
+        '精华瓶标 / 面霜盒 / 礼盒',
+        '详情页与社媒模板',
+        '基础 VI 规范与材质工艺建议'
+      ]
+    },
+    'tech-brand': {
+      index: 35,
+      category: 'graphic',
+      categoryLabel: '平面设计',
+      year: '2026',
+      title: '墨声',
+      sub: '数码音频品牌识别与包装',
+      image: 'assets/images/tech-brand.webp',
+      alt: '墨声音频品牌视觉：深灰头戴降噪耳机与便携音箱、深色包装盒置于微水泥台面，蓝色轮廓光',
+      gallery: [
+        { image: 'assets/images/tech-brand.webp', alt: '墨声音频品牌视觉：深灰头戴降噪耳机与便携音箱、深色包装盒置于微水泥台面，蓝色轮廓光', caption: '01 · 品牌视觉效果图' },
+        { image: 'assets/images/tech-brand-logo.webp', alt: '墨声单独 LOGO 图：超级符号徽章、中英文字标与方形徽记', caption: '02 · 单独 LOGO 与标识组合' },
+        { image: 'assets/images/tech-brand-poster.webp', alt: '墨声品牌主视觉海报设计', caption: '03 · 品牌主视觉海报' },
+        { image: 'assets/images/tech-brand-vi.webp', alt: '墨声 VI 视觉识别基础规范：标准色、安全区、辅助图形与字体', caption: '04 · VI 规范' },
+        { image: 'assets/images/tech-brand-materials.webp', alt: '墨声包装与门店物料设计：招牌、包装、标签与社媒模板', caption: '05 · 包装与门店物料' }
+      ],
+      services: ["品牌识别","包装与参数视觉","电商与社媒视觉"],
+      challenge:
+        '硬件产品参数强，但品牌视觉还停留在通用科技蓝与渐变色；包装、说明书、电商详情页彼此割裂，卖点很难一眼看懂。',
+      approach:
+        '从声音本身提取图形：一道耳机弧线框住声波竖条，收成圆形徽章，深空黑打底、雾银给信息、电光蓝只用来标示关键交互与参数。包装用硬朗网格与大字型号，开箱卡片和详情页延续等宽数字与表格式排版，让科技感来自秩序而不是炫光。',
+      deliverables: [
+        '品牌定位与命名视觉',
+        '超级符号与 LOGO 系统',
+        '包装盒 / 铭牌 / 开箱卡',
+        '电商详情页与参数模块模板',
+        '基础 VI 规范与工艺建议'
+      ]
+    },
+    'outdoor-brand': {
+      index: 36,
+      category: 'graphic',
+      categoryLabel: '平面设计',
+      year: '2026',
+      title: '野行',
+      sub: '城市户外品牌识别与吊牌系统',
+      image: 'assets/images/outdoor-brand.webp',
+      alt: '野行户外品牌视觉：橄榄绿冲锋衣、卡其帆布双肩包与橙色山峰罗盘吊牌置于岩石上，背景晨雾山脊',
+      gallery: [
+        { image: 'assets/images/outdoor-brand.webp', alt: '野行户外品牌视觉：橄榄绿冲锋衣、卡其帆布双肩包与橙色山峰罗盘吊牌置于岩石上，背景晨雾山脊', caption: '01 · 品牌视觉效果图' },
+        { image: 'assets/images/outdoor-brand-logo.webp', alt: '野行单独 LOGO 图：超级符号徽章、中英文字标与方形徽记', caption: '02 · 单独 LOGO 与标识组合' },
+        { image: 'assets/images/outdoor-brand-poster.webp', alt: '野行品牌主视觉海报设计', caption: '03 · 品牌主视觉海报' },
+        { image: 'assets/images/outdoor-brand-vi.webp', alt: '野行 VI 视觉识别基础规范：标准色、安全区、辅助图形与字体', caption: '04 · VI 规范' },
+        { image: 'assets/images/outdoor-brand-materials.webp', alt: '野行包装与门店物料设计：招牌、包装、标签与社媒模板', caption: '05 · 包装与门店物料' }
+      ],
+      services: ["品牌识别","吊牌与织标","包装与社媒视觉"],
+      challenge:
+        '冲锋衣、背包与露营线经常各做一套 logo，面料科技与尺码信息挤在洗水标上；品牌想从「性价比装备」升级到有主张的城市户外品牌。',
+      approach:
+        '用「山脊 + 罗盘」合成一枚可读的超级符号：锯齿山线压住轮廓，罗盘指针用野行橙点出方向。主色取松林绿与沙岩白，橙色只做路标式提示；吊牌、织标、洗水标与包装腰封共享编号系统，像装备清单一样直接耐读，社媒排版沿用等高线与路径折线。',
+      deliverables: [
+        '品牌定位与口号梳理',
+        '超级符号与 LOGO 系统',
+        '服装吊牌 / 织标 / 洗水标规范',
+        '包装腰封与露营贴纸系统',
+        '社媒与电商模板'
+      ]
+    },
     'retail-hotpot': {
       index: 30,
       category: 'retail',
@@ -1094,18 +1210,19 @@
       gallery: [
         { image: 'assets/images/retail-hotpot.webp', alt: '鼎沸火锅静安商场店效果图：朱红与炭黑主调、黄铜吊灯、卡座与暖色石面', caption: '01 · 门店空间效果图' },
         { image: 'assets/images/retail-hotpot-room.webp', alt: '鼎沸火锅等位区与入口效果图：火纹装饰墙、等位长凳与朱红迎宾台', caption: '02 · 等位区效果图' },
-        { image: 'assets/images/retail-hotpot-plan.webp', alt: '鼎沸火锅静安店平面布置与动线图：等位、明档、卡座与外卖分流', caption: '03 · 平面布置与动线' },
-        { image: 'assets/images/retail-hotpot-mood.webp', alt: '鼎沸火锅静安店材质色彩与灯光方案：沸腾朱红、炭黑、米白与黄铜', caption: '04 · 材质色彩与灯光' },
-        { image: 'assets/images/retail-hotpot-signage.webp', alt: '鼎沸火锅静安店空间导视陈列落位与预算结构', caption: '05 · 导视陈列与预算结构' }
+        { image: 'assets/images/retail-hotpot-facade.webp', alt: '鼎沸火锅静安店门头立面效果图：朱红釉面砖与炭黑铝板、黄铜徽标招牌与通透玻璃门面', caption: '03 · 门头立面效果图' },
+        { image: 'assets/images/retail-hotpot-plan.webp', alt: '鼎沸火锅静安店平面布置与动线图：等位、明档、卡座与外卖分流', caption: '04 · 平面布置与动线' },
+        { image: 'assets/images/retail-hotpot-mood.webp', alt: '鼎沸火锅静安店材质色彩与灯光方案：沸腾朱红、炭黑、米白与黄铜', caption: '05 · 材质色彩与灯光' },
+        { image: 'assets/images/retail-hotpot-signage.webp', alt: '鼎沸火锅静安店空间导视陈列落位与预算结构', caption: '06 · 导视陈列与预算结构' }
       ],
-      services: ['餐饮空间', '品牌 VI 落地', '动线与排烟'],
+      services: ['餐饮空间', '门头设计', '品牌 VI 落地', '动线与排烟'],
       challenge:
         '商场餐饮店既要过消防、排烟与食安验收，又要在整条餐饮层里被一眼认出。鼎沸已有完整品牌视觉，空间必须和包装、菜单、外卖贴纸说同一套语言。',
       approach:
         '把「沸腾」火纹转成等位区釉面砖背景，朱红与炭黑做门头和卡座基调，黄铜只做灯具与收边点缀。平面按「等位 → 入座 → 明档出餐 → 结账」单向排布，外卖取餐口贴收银不穿堂；堂食旁边设置品牌打卡墙与底料零售陈列，让过路客流直接转化为进店与带走。',
       deliverables: [
         '商场店平面布置与座位数规划',
-        '门头与等位区视觉深化',
+        '门头立面、招牌灯光与等位区视觉深化',
         '材质色卡与灯光分层',
         '空间导视与陈列落位图',
         '与包装、菜单统一的 VI 落地清单'
@@ -1123,17 +1240,19 @@
       gallery: [
         { image: 'assets/images/retail-coffee.webp', alt: '山野咖啡南山街角店效果图：米白墙面、朱橙吧台、浅橡木货架与临街外摆', caption: '01 · 门店空间效果图' },
         { image: 'assets/images/retail-coffee-room.webp', alt: '山野咖啡吧台与零售豆货架效果图：浅橡木层架、米白豆袋与朱橙杯具', caption: '02 · 吧台陈列效果图' },
-        { image: 'assets/images/retail-coffee-plan.webp', alt: '山野咖啡南山店平面布置与动线图：点单出品分流、豆货架与外摆', caption: '03 · 平面布置与动线' },
-        { image: 'assets/images/retail-coffee-mood.webp', alt: '山野咖啡南山店材质色彩与灯光方案：燕麦纸白、山野朱橙与浅橡木', caption: '04 · 材质色彩与灯光' },
-        { image: 'assets/images/retail-coffee-signage.webp', alt: '山野咖啡南山店空间导视陈列落位与预算结构', caption: '05 · 导视陈列与预算结构' }
+        { image: 'assets/images/retail-coffee-facade.webp', alt: '山野咖啡南山店门头立面效果图：暖白墙面、浅橡木格栅、黑色雨棚与圆形徽记招牌', caption: '03 · 门头立面效果图' },
+        { image: 'assets/images/retail-coffee-plan.webp', alt: '山野咖啡南山店平面布置与动线图：点单出品分流、豆货架与外摆', caption: '04 · 平面布置与动线' },
+        { image: 'assets/images/retail-coffee-mood.webp', alt: '山野咖啡南山店材质色彩与灯光方案：燕麦纸白、山野朱橙与浅橡木', caption: '05 · 材质色彩与灯光' },
+        { image: 'assets/images/retail-coffee-signage.webp', alt: '山野咖啡南山店空间导视陈列落位与预算结构', caption: '06 · 导视陈列与预算结构' }
       ],
-      services: ['咖啡门店', '零售陈列', '外摆与立面'],
+      services: ['咖啡门店', '门头设计', '零售陈列', '外摆与立面'],
       challenge:
         '街角店的自然客流靠立面和光线，但 58㎡ 同时要放吧台、手冲、座位、豆零售与外摆，很容易变成拥挤的"咖啡仓库"。',
       approach:
         '两面临街都保留大窗与外摆，用米白墙和浅橡木把自然光留足，只用朱橙在吧台立面与杯具上点缀。点单与出品分走内外两侧，豆货架正对入口把零售变成体验，菜单板用模块化磁吸标签，换季上新不重做立面。',
       deliverables: [
         '街角店平面与外摆布置图',
+        '门头立面、雨棚与招牌灯光设计',
         '吧台设备与手冲区尺寸',
         '豆货架陈列与标签系统',
         '材质色卡与灯光方案',
@@ -1152,11 +1271,12 @@
       gallery: [
         { image: 'assets/images/retail-tea.webp', alt: '青柠茶事朝阳快取店效果图：青柠绿与米白主调、不锈钢取餐台与等候凳', caption: '01 · 门店空间效果图' },
         { image: 'assets/images/retail-tea-room.webp', alt: '青柠茶事门头效果图：米白立面、青柠切片发光圆标与临街点单窗', caption: '02 · 门头立面效果图' },
-        { image: 'assets/images/retail-tea-plan.webp', alt: '青柠茶事朝阳店平面布置与动线图：点单、制作、取餐单向不回头', caption: '03 · 平面布置与动线' },
-        { image: 'assets/images/retail-tea-mood.webp', alt: '青柠茶事朝阳店材质色彩与灯光方案：茶汤米白、青柠绿与牛皮纸', caption: '04 · 材质色彩与灯光' },
-        { image: 'assets/images/retail-tea-signage.webp', alt: '青柠茶事朝阳店空间导视陈列落位与预算结构', caption: '05 · 导视陈列与预算结构' }
+        { image: 'assets/images/retail-tea-facade.webp', alt: '青柠茶事朝阳店快取点单与取餐窗口立面效果图：青柠绿与暖白金属板、圆形切片标识与双窗口', caption: '03 · 点单与取餐窗口立面' },
+        { image: 'assets/images/retail-tea-plan.webp', alt: '青柠茶事朝阳店平面布置与动线图：点单、制作、取餐单向不回头', caption: '04 · 平面布置与动线' },
+        { image: 'assets/images/retail-tea-mood.webp', alt: '青柠茶事朝阳店材质色彩与灯光方案：茶汤米白、青柠绿与牛皮纸', caption: '05 · 材质色彩与灯光' },
+        { image: 'assets/images/retail-tea-signage.webp', alt: '青柠茶事朝阳店空间导视陈列落位与预算结构', caption: '06 · 导视陈列与预算结构' }
       ],
-      services: ['新茶饮门店', '快取动线', '门头超级符号'],
+      services: ['新茶饮门店', '门头设计', '快取动线', '门头超级符号'],
       challenge:
         '商圈快取店面积只有 42㎡，高峰期要接住外卖与自提两股人流，门口一堵就直接影响成交；同时门头必须在十几米外就能被认出来。',
       approach:
@@ -1164,7 +1284,7 @@
       deliverables: [
         '快取店平面与单向动线图',
         '制冰净水与设备产能预留',
-        '门头标识与点单取餐导视',
+        '门头立面、招牌灯箱与点单取餐窗口设计',
         '材质色卡与操作区照明',
         '与杯套、手提袋统一的门店视觉'
       ]
@@ -1326,21 +1446,45 @@
       deliveryNote: '含横厅平面、悬浮电视墙与隐形门收口、木饰面对花标准及三层灯光方案；深色墙板建议先做样板段验收。',
       related: ["interior-vintage","interior-shenzhen"]
     },
+    'pet-brand': {
+      specs: [['行业', '宠物 · 鲜粮'], ['客户类型', '新消费品牌'], ['项目周期', '4 周'], ['交付规格', '包装 + 电商视觉']],
+      highlights: ['星球藏爪印：远看是图标，近看才认出宠物，货架上更容易被记住', '暖橘 / 奶油白 / 鼠尾草绿按产品线配色，主粮、零食、日用一眼区分', '粮袋、罐贴、小袋共用一套标签网格，补货上新不必重做视觉'],
+      deliveryNote: '附粮袋刀版、罐贴尺寸与电商主图模板，方便按 SKU 延展；印刷工艺建议已写入交付文件，印刷制作费不含。',
+      related: ["skincare-brand","fragrance-brand"]
+    },
+    'skincare-brand': {
+      specs: [['行业', '美妆 · 护肤'], ['客户类型', '新锐护肤'], ['项目周期', '4 周'], ['交付规格', '瓶标 + 礼盒 + 电商']],
+      highlights: ['圆形徽章把岛、叶脉与水滴合成一个记忆点，放大缩小都成立', '低饱和苔绿 + 米白 + 沙陶三色，温和专业又不撞脸', '瓶标、礼盒与详情页共用细线网格，上新成本更低'],
+      deliveryNote: '附瓶标刀版、礼盒压凹与烫印建议、详情页模板；化妆品标签合规文字请以实际备案为准。',
+      related: ["fragrance-brand","pet-brand"]
+    },
+    'tech-brand': {
+      specs: [['行业', '数码 · 音频'], ['客户类型', '消费电子品牌'], ['项目周期', '5 周'], ['交付规格', '包装 + 电商 + 参数视觉']],
+      highlights: ['耳机弧线 + 声波竖条收进一个圆形徽章，直接对应产品核心', '深空黑 + 雾银 + 电光蓝，把科幻感收成克制的高级科技感', '包装、铭牌与详情页共用一套参数网格，新品迭代不用重排'],
+      deliveryNote: '附包装盒结构示意、铭牌工艺与详情页模块；航空电池标签与电子产品标识须按实际型号另行核对。',
+      related: ["nova-headphones","outdoor-brand"]
+    },
+    'outdoor-brand': {
+      specs: [['行业', '户外 · 服饰'], ['客户类型', '城市户外品牌'], ['项目周期', '5 周'], ['交付规格', '吊牌 + 织标 + 包装 + 社媒']],
+      highlights: ['山脊与罗盘合成一个徽章，远看是山、近看指针，适合织标和印花', '松林绿 + 沙岩白 + 野行橙，橙色只做路标提示，硬朗而有方向感', '吊牌、洗标与包装用同一套编号网格，多品类扩充不乱'],
+      deliveryNote: '附吊牌与织标尺寸、面料印花建议、包装腰封刀版；面料成分与洗水标内容须按实际检测结果标注。',
+      related: ["tech-brand","hotpot-brand"]
+    },
     'retail-hotpot': {
-      specs: [['城市 / 面积', '上海静安 · 94㎡'], ['业态', '商场火锅餐饮店'], ['座位', '约 42 座（卡座 + 散座）'], ['方案范围', '平面 / 材质 / 导视 / VI 落地']],
-      highlights: ['把「沸腾」火纹转成等位区釉面砖背景，品牌图形变成空间记忆点', '等位、明档、出餐、外卖取餐单向分流，高峰期不穿堂', '堂食与底料零售陈列并置，把过路客流转化为进店与带走'],
+      specs: [['城市 / 面积', '上海静安 · 94㎡'], ['业态', '商场火锅餐饮店'], ['座位', '约 42 座（卡座 + 散座）'], ['方案范围', '平面 / 门头 / 材质 / 导视 / VI 落地']],
+      highlights: ['门头用朱红釉面砖 + 炭黑铝板 + 黄铜徽标，在商场餐饮层一眼被认出', '把「沸腾」火纹转成等位区釉面砖背景，品牌图形变成空间记忆点', '等位、明档、出餐、外卖取餐单向分流，高峰期不穿堂', '堂食与底料零售陈列并置，把过路客流转化为进店与带走'],
       deliveryNote: '含平面布置、门头与等位区深化、材质灯光与空间导视落位；消防排烟须按商场要求报审。',
       related: ['retail-coffee', 'hotpot-brand']
     },
     'retail-coffee': {
-      specs: [['城市 / 面积', '深圳南山 · 58㎡'], ['业态', '街角精品咖啡店'], ['座位', '约 18 座 + 外摆'], ['方案范围', '平面 / 材质 / 导视 / VI 落地']],
-      highlights: ['两面临街大窗与外摆把自然光和过路人一起引进来', '点单与出品分走内外两侧，豆货架正对入口把零售变成体验', '模块化磁吸菜单标签，换季上新不重做门头与立面'],
+      specs: [['城市 / 面积', '深圳南山 · 58㎡'], ['业态', '街角精品咖啡店'], ['座位', '约 18 座 + 外摆'], ['方案范围', '平面 / 门头 / 材质 / 导视 / VI 落地']],
+      highlights: ['门头用暖白墙 + 浅橡木格栅 + 黑色雨棚收边，圆形徽记做主招与侧招', '两面临街大窗与外摆把自然光和过路人一起引进来', '点单与出品分走内外两侧，豆货架正对入口把零售变成体验', '模块化磁吸菜单标签，换季上新不重做门头与立面'],
       deliveryNote: '含街角店平面、吧台设备与豆货架尺寸、灯光方案与门店导视清单。',
       related: ['retail-tea', 'coffee-brand']
     },
     'retail-tea': {
       specs: [['城市 / 面积', '北京朝阳 · 42㎡'], ['业态', '快取茶饮门店'], ['模式', '点单 + 自提 + 外卖'], ['方案范围', '平面 / 门头 / 导视 / VI 落地']],
-      highlights: ['门头只用一枚青柠圆标与四个字，十几米外即可识别', '点单 → 制作 → 取餐单向不回头，骑手不进店', '按高峰单量反推制冰、净水与冷藏产能，再定台面长度'],
+      highlights: ['门头只用一枚青柠圆标与四个字，十几米外即可识别', '临街门头与商场侧点单窗口统一用青柠圆标与暖白金属板，双面都被看见', '点单 → 制作 → 取餐单向不回头，骑手不进店', '按高峰单量反推制冰、净水与冷藏产能，再定台面长度'],
       deliveryNote: '含快取平面、设备产能预留、门头标识与导视落位；外摆须确认属地管理要求。',
       related: ['retail-coffee', 'milk-tea-brand']
     }
@@ -1441,6 +1585,26 @@
       scenario: '炸鸡快餐 · 新品短视频',
       before: '新品要在 15 秒内让人记住「脆」，现有摆拍素材既没有声音也没有动作。',
       after: '1 秒掰开鸡腿的强钩子 + 高速碎屑与「咔嚓」拟音，交付 9:16 与 1:1 两个版本。'
+    },
+    'pet-brand': {
+      scenario: '宠物消费 · 品牌包装',
+      before: '宠物粮包装只堆肉块与萌宠照片，主粮、零食、日用各做各的，货架上认不出是同一家。',
+      after: '星球藏爪印的超级符号 + 暖橘 / 奶油白 / 鼠尾草绿色带系统，一套语言覆盖全 SKU。'
+    },
+    'skincare-brand': {
+      scenario: '护肤美妆 · 品牌视觉',
+      before: '白底加叶子的护肤包装满街都是，瓶标信息堆叠，货架上记不住，价格也卖不上去。',
+      after: '苔绿圆形叶脉徽章 + 三色克制色谱，瓶标、礼盒与详情页用同一套细线秩序。'
+    },
+    'tech-brand': {
+      scenario: '数码硬件 · 品牌包装',
+      before: '通用科技蓝加渐变色，包装、说明书与详情页像三个品牌，卖点没人看得懂。',
+      after: '耳机弧线框住声波竖条的圆形徽章，黑银蓝三色 + 参数化网格，一整套科技秩序。'
+    },
+    'outdoor-brand': {
+      scenario: '城市户外 · 品牌识别',
+      before: '冲锋衣、背包、露营各用各的标，面料与尺码信息挤在洗标上，看不出品牌主张。',
+      after: '山脊 + 罗盘超级符号，松林绿与野行橙的路标式系统，从吊牌到社媒一套语气。'
     },
   };
 

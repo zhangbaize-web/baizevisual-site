@@ -348,25 +348,54 @@
 .case-specs {
   margin: 0;
   padding: 0;
-  border-top: 1px solid var(--line-strong);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--paper-2);
+  overflow: hidden;
 }
 .case-specs > div {
   display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
   justify-content: space-between;
-  gap: 14px;
-  padding: 14px 0;
+  gap: 4px 16px;
+  padding: 12px 16px;
   border-bottom: 1px solid var(--line);
 }
+.case-specs > div:last-child {
+  border-bottom: 0;
+}
 .case-specs dt {
+  flex: 0 0 auto;
+  min-width: 72px;
+  margin: 0;
   font-size: 11px;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.08em;
   color: var(--muted);
+  line-height: 1.65;
 }
 .case-specs dd {
+  flex: 1 1 auto;
+  min-width: 0;
   margin: 0;
   font-size: 13px;
   font-weight: 700;
+  line-height: 1.65;
   text-align: right;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 560px) {
+  .case-specs > div {
+    flex-direction: column;
+    gap: 3px;
+    padding: 12px 14px;
+  }
+  .case-specs dt {
+    min-width: 0;
+  }
+  .case-specs dd {
+    text-align: left;
+  }
 }
 .case-blocks {
   display: grid;
@@ -1168,7 +1197,7 @@ button.seo-cta__btn {
   }
 }
 
-/* ---------- 套餐下方：下单前承诺（20261226e） ---------- */
+/* ---------- 套餐下方：下单前承诺（20261226f） ---------- */
 .seo-assure {
   margin: 20px 0 0;
   padding: 18px 20px;

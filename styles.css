@@ -3366,37 +3366,49 @@ dialog:focus {
   color: var(--ink);
 }
 
-/* Case specs grid */
-.case-specs {
+/* Case specs grid（仅弹窗，避免与子页 seo-pages.css 的同名样式冲突） */
+.project-modal .case-specs {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 1px;
-  margin-top: 18px;
+  margin: 18px 0 0;
+  padding: 0;
   border: 1px solid var(--line);
-  border-radius: 10px;
+  border-radius: 12px;
   background: var(--line);
   overflow: hidden;
 }
 
-.case-specs > div {
-  padding: 9px 12px;
+.project-modal .case-specs > div {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 3px;
+  min-width: 0;
+  padding: 11px 14px;
+  border: 0;
   background: var(--paper);
 }
 
-.case-specs dt {
+.project-modal .case-specs dt {
+  flex: none;
+  min-width: 0;
+  margin: 0;
   color: var(--muted);
   font-size: 10px;
   font-weight: 800;
   line-height: 1.4;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.1em;
 }
 
-.case-specs dd {
-  margin-top: 2px;
+.project-modal .case-specs dd {
+  margin: 0;
   color: var(--ink);
-  font-size: 12.5px;
+  font-size: 13px;
   font-weight: 700;
-  line-height: 1.45;
+  line-height: 1.5;
+  text-align: left;
+  overflow-wrap: anywhere;
 }
 
 /* Creative highlights & delivery note */
@@ -5236,7 +5248,7 @@ html.js .reveal.is-visible .reveal-line > span {
     grid-template-columns: 1fr 1fr;
   }
 
-  .case-specs {
+  .project-modal .case-specs {
     grid-template-columns: 1fr;
   }
 }
@@ -6943,7 +6955,7 @@ body.is-locked .inquiry-widget {
   }
 }
 
-/* ---------- 19. Copy audit refinements (20261226e) ---------- */
+/* ---------- 19. Copy audit refinements (20261226f) ---------- */
 .packages__grid {
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
@@ -7070,7 +7082,7 @@ body.is-locked .inquiry-widget {
   }
 }
 
-/* ---------- 20. Poster tile in graphic service card (20261226e) ---------- */
+/* ---------- 20. Poster tile in graphic service card (20261226f) ---------- */
 .mosaic__item--poster {
   display: flex;
   align-items: center;
@@ -7092,7 +7104,7 @@ body.is-locked .inquiry-widget {
   transform: scale(1.035);
 }
 
-/* ---------- 21. Interior / retail categories & work subdirectories (20261226e) ---------- */
+/* ---------- 21. Interior / retail categories & work subdirectories (20261226f) ---------- */
 .project__cat--interior {
   background: #C9A87E;
   color: #241F19;
