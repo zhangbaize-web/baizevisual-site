@@ -328,7 +328,7 @@ function hero({ kicker, title, lead, tags = [], ghost = 'BAIZE', crumb, actions 
         <p class="seo-kicker">${esc(kicker)}</p>
         <h1 class="seo-h1">${title}</h1>
         <p class="seo-lead">${lead}</p>
-        ${tags.length ? `<div class="seo-tags">${tags.map((t) => `<span>${esc(t)}</span>`).join('')}</div>` : ''}
+        ${tags.length ? `<div class="seo-tags">${tags.map((t) => (typeof t === 'string' ? `<span>${esc(t)}</span>` : `<a href="${esc(t.href)}">${esc(t.text)}</a>`)).join('')}</div>` : ''}
         ${actions ? `<div class="seo-hero__actions"><a class="btn btn--ink" href="${prefix}index.html#contact" data-magnetic>提交需求，拿方案与报价 ↗</a><a class="link-arrow" href="${prefix}cases/index.html"><span>浏览案例档案</span><i aria-hidden="true">→</i></a></div>` : ''}
       </div>
     </section>
@@ -500,7 +500,7 @@ for (const p of ALL) {
     kicker: `SELECTED WORK / ${ALL.length} CASES`,
     title: '全部案例<em>档案</em>',
     lead: `按 4 个设计大类子目录浏览白泽视觉的 ${ALL.length} 个自研概念案例：平面设计、视频制作、室内设计与工装空间。每个案例都有独立页面，完整记录「起点 → 结果」、课题、做法、成套效果图与平面图纸、交付清单；所有案例均为概念提案或 AI 辅助创作样片，用于展示方法与交付标准。`,
-    tags: [`全部 ${ALL.length}`, ...CAT_ORDER.map((c) => `${CAT_LABEL[c]} ${String(ALL.filter((p) => p.category === c).length).padStart(2, '0')}`), '自研概念案例'],
+    tags: [{ text: `全部 ${ALL.length}`, href: 'index.html' }, ...CAT_ORDER.map((c) => ({ text: `${CAT_LABEL[c]} ${String(ALL.filter((p) => p.category === c).length).padStart(2, '0')}`, href: `${c}.html` })), { text: '自研概念案例', href: '../about.html#origin' }],
     ghost: 'WORK',
     crumb: crumbs([['案例档案', '']], 1)
   });
@@ -625,7 +625,7 @@ for (const cat of CAT_ORDER) {
     kicker: 'FAQ / 常见问题',
     title: '合作之前，<em>你大概会问这些</em>',
     lead: '这里把服务范围、套餐与参考起价、制作周期、修改轮次、交付标准、付款与开票一次说清楚。还有具体问题，直接提交需求单、发邮件或加微信；主创会在 1–2 个工作日内先回方向与范围，再给报价。',
-    tags: ['平面设计报价', '广告片周期', '品牌设计'],
+    tags: [{ text: '平面设计报价', href: 'packages.html#pt-graphic' }, { text: '广告片周期', href: 'packages.html#pt-film' }, { text: '品牌设计', href: 'services/graphic-design.html' }],
     ghost: 'FAQ',
     crumb: crumbs([['常见问题', '']], 0),
     depth: 0
@@ -963,7 +963,7 @@ ${s.customPricing ? `<section class="seo-section" id="packages">
     kicker: 'SERVICES / 业务范围',
     title: '设计，<em>视频。</em>',
     lead: '四条业务线，共用一套品牌语言：设计这条线，平面设计、室内设计与工装空间从 LOGO、包装、菜单一路做到效果图、门头与导视；视频这条线，用 Seedance 2.6 把商业广告片、美食 TVC 与品牌传播片做成同一套分镜与画面质感。可以只做其中一件，也可以把「被看见」与「被传播」交给同一个团队。',
-    tags: ['平面设计', '室内设计', '工装空间', '视频制作', '设计 × 视频一次交付'],
+    tags: [{ text: '平面设计', href: 'graphic-design.html' }, { text: '室内设计', href: 'interior-design.html' }, { text: '工装空间', href: 'retail-design.html' }, { text: '视频制作', href: 'video-production.html' }, { text: '设计 × 视频一次交付', href: '../about.html#idea' }],
     ghost: 'SERVICES',
     crumb: crumbs([['业务范围', '']], 1)
   });
