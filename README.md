@@ -41,7 +41,7 @@ python -m http.server 8080
 - `services/graphic-design.html` / `interior-design.html` / `retail-design.html` / `video-production.html`：四条业务线服务落地页
 - `cases/index.html`：全部 32 个案例档案目录；`cases/graphic|video|interior|retail.html`：四个分类子目录页
 - `cases/<id>.html`：32 个独立案例详情页（概念案例声明、15 秒概念片段、起点→结果、课题、做法、亮点、规格、交付清单、带入案例名的咨询入口、相关案例）
-- `faq.html`：11 条常见问题（FAQ 源片段在 `partials/faq.html`）；`community.html` / `profile.html`：客户评价与个人主页；`llms.txt`：面向 AI 搜索的站点说明
+- `faq.html`：11 条常见问题（FAQ 源片段在 `faq-source.html`）；`community.html` / `profile.html`：客户评价与个人主页；`llms.txt`：面向 AI 搜索的站点说明
 
 ---
 
@@ -69,7 +69,7 @@ python -m http.server 8080
 ├─ packages.html              完整价格表（4 类产出 11 档 + 下单前保障）
 ├─ site-shell.js              共享页头 / 下拉子目录 / 移动菜单 / 页尾 CTA / 主站页脚模板
 ├─ site-nav.js                全站通用导航交互（滚动态、下拉、移动菜单、入场显隐）
-├─ partials/faq.html          FAQ 源片段（供生成器解析）
+├─ faq-source.html            FAQ 源片段（供生成器解析，勿与生成的 faq.html 混淆）
 ├─ styles.css                 设计系统、布局、动效与响应式
 ├─ seo-pages.css              首页 FAQ 与独立静态页样式
 ├─ script.js                  交互、案例数据、Showreel 播放与表单提交

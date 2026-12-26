@@ -236,7 +236,7 @@ const ALL = IDS.map(projectOf);
 /* ---------- 解析首页 FAQ，生成 FAQPage 结构化数据 ---------- */
 function parseFaq(html) {
   const section = html.match(/<section class="section faq"[\s\S]*?<\/section>/);
-  if (!section) throw new Error('FAQ section not found in partials/faq.html');
+  if (!section) throw new Error('FAQ section not found in faq-source.html');
   const items = [];
   for (const m of section[0].matchAll(/<details class="faq__item"[^>]*>\s*<summary>(?:<span>\d+<\/span>)?([\s\S]*?)<\/summary>\s*<div class="faq__answer">([\s\S]*?)<\/div>/g)) {
     const question = m[1].replace(/<[^>]+>/g, '').trim();
@@ -246,7 +246,7 @@ function parseFaq(html) {
   if (!items.length) throw new Error('No FAQ items parsed');
   return items;
 }
-const FAQ = parseFaq(read('partials/faq.html'));
+const FAQ = parseFaq(read('faq-source.html'));
 const FAQ_JSON = {
   '@type': 'FAQPage',
   '@id': `${SITE}/faq.html#faq`,
