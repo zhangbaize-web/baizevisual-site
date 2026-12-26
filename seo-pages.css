@@ -264,17 +264,40 @@
   gap: 8px;
   margin-top: 26px;
 }
-.seo-tags span {
+.seo-tags span,
+.seo-tags a {
   padding: 6px 12px;
   border: 1px solid var(--line-strong);
   font-size: 11px;
   letter-spacing: 0.03em;
 }
-.seo-tags span:first-child {
+.seo-tags a {
+  display: inline-flex;
+  align-items: center;
+  color: inherit;
+  text-decoration: none;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+}
+.seo-tags a:hover,
+.seo-tags a:focus-visible {
+  border-color: var(--flame);
+  background: rgba(184, 58, 43, 0.08);
+  color: var(--flame-deep);
+  outline: none;
+}
+.seo-tags span:first-child,
+.seo-tags a:first-child {
   background: var(--flame);
   border-color: var(--flame);
   color: var(--paper);
   font-weight: 700;
+}
+.seo-tags a:first-child:hover,
+.seo-tags a:first-child:focus-visible {
+  background: var(--flame-deep);
+  border-color: var(--flame-deep);
+  color: var(--paper);
 }
 .seo-hero__actions {
   display: flex;
@@ -1197,7 +1220,7 @@ button.seo-cta__btn {
   }
 }
 
-/* ---------- 套餐下方：下单前承诺（20261226h） ---------- */
+/* ---------- 套餐下方：下单前承诺（20261226i） ---------- */
 .seo-assure {
   margin: 20px 0 0;
   padding: 18px 20px;

@@ -1211,7 +1211,7 @@
       gallery: [
         { image: 'assets/images/retail-hotpot.webp', alt: '鼎沸火锅静安商场店效果图：朱红与炭黑主调、黄铜吊灯、卡座与暖色石面', caption: '01 · 门店空间效果图' },
         { image: 'assets/images/retail-hotpot-room.webp', alt: '鼎沸火锅等位区与入口效果图：火纹装饰墙、等位长凳与朱红迎宾台', caption: '02 · 等位区效果图' },
-        { image: 'assets/images/retail-hotpot-facade.webp?v=20261226h', alt: '鼎沸火锅静安店门头立面效果图：朱红釉面砖与炭黑铝板、黄铜徽标与「鼎沸火锅」字标招牌、通透玻璃门面', caption: '03 · 门头立面效果图' },
+        { image: 'assets/images/retail-hotpot-facade.webp?v=20261226i', alt: '鼎沸火锅静安店门头立面效果图：朱红釉面砖与炭黑铝板、黄铜徽标与「鼎沸火锅」字标招牌、通透玻璃门面', caption: '03 · 门头立面效果图' },
         { image: 'assets/images/retail-hotpot-plan.webp', alt: '鼎沸火锅静安店平面布置与动线图：等位、明档、卡座与外卖分流', caption: '04 · 平面布置与动线' },
         { image: 'assets/images/retail-hotpot-mood.webp', alt: '鼎沸火锅静安店材质色彩与灯光方案：沸腾朱红、炭黑、米白与黄铜', caption: '05 · 材质色彩与灯光' },
         { image: 'assets/images/retail-hotpot-signage.webp', alt: '鼎沸火锅静安店空间导视陈列落位与预算结构', caption: '06 · 导视陈列与预算结构' }
@@ -1241,7 +1241,7 @@
       gallery: [
         { image: 'assets/images/retail-coffee.webp', alt: '山野咖啡南山街角店效果图：米白墙面、朱橙吧台、浅橡木货架与临街外摆', caption: '01 · 门店空间效果图' },
         { image: 'assets/images/retail-coffee-room.webp', alt: '山野咖啡吧台与零售豆货架效果图：浅橡木层架、米白豆袋与朱橙杯具', caption: '02 · 吧台陈列效果图' },
-        { image: 'assets/images/retail-coffee-facade.webp?v=20261226h', alt: '山野咖啡南山店门头立面效果图：暖白墙面、浅橡木格栅、黑色雨棚与「山野咖啡」字标招牌', caption: '03 · 门头立面效果图' },
+        { image: 'assets/images/retail-coffee-facade.webp?v=20261226i', alt: '山野咖啡南山店门头立面效果图：暖白墙面、浅橡木格栅、黑色雨棚与「山野咖啡」字标招牌', caption: '03 · 门头立面效果图' },
         { image: 'assets/images/retail-coffee-plan.webp', alt: '山野咖啡南山店平面布置与动线图：点单出品分流、豆货架与外摆', caption: '04 · 平面布置与动线' },
         { image: 'assets/images/retail-coffee-mood.webp', alt: '山野咖啡南山店材质色彩与灯光方案：燕麦纸白、山野朱橙与浅橡木', caption: '05 · 材质色彩与灯光' },
         { image: 'assets/images/retail-coffee-signage.webp', alt: '山野咖啡南山店空间导视陈列落位与预算结构', caption: '06 · 导视陈列与预算结构' }
@@ -1271,8 +1271,8 @@
       alt: '青柠茶事朝阳快取店效果图：青柠绿与米白主调、不锈钢取餐台与等候凳',
       gallery: [
         { image: 'assets/images/retail-tea.webp', alt: '青柠茶事朝阳快取店效果图：青柠绿与米白主调、不锈钢取餐台与等候凳', caption: '01 · 门店空间效果图' },
-        { image: 'assets/images/retail-tea-room.webp?v=20261226h', alt: '青柠茶事门头效果图：米白立面、青柠切片霓虹圆标与两侧「LIME TEA STUDIO · 青柠茶事」字标、临街点单窗', caption: '02 · 门头立面效果图' },
-        { image: 'assets/images/retail-tea-facade.webp?v=20261226h', alt: '青柠茶事朝阳店快取点单与取餐窗口立面效果图：青柠绿与暖白灯箱、圆形切片标识与「青柠茶事」字标、双窗口', caption: '03 · 点单与取餐窗口立面' },
+        { image: 'assets/images/retail-tea-room.webp?v=20261226i', alt: '青柠茶事门头效果图：米白立面、青柠切片霓虹圆标与两侧「LIME TEA STUDIO · 青柠茶事」字标、临街点单窗', caption: '02 · 门头立面效果图' },
+        { image: 'assets/images/retail-tea-facade.webp?v=20261226i', alt: '青柠茶事朝阳店快取点单与取餐窗口立面效果图：青柠绿与暖白灯箱、圆形切片标识与「青柠茶事」字标、双窗口', caption: '03 · 点单与取餐窗口立面' },
         { image: 'assets/images/retail-tea-plan.webp', alt: '青柠茶事朝阳店平面布置与动线图：点单、制作、取餐单向不回头', caption: '04 · 平面布置与动线' },
         { image: 'assets/images/retail-tea-mood.webp', alt: '青柠茶事朝阳店材质色彩与灯光方案：茶汤米白、青柠绿与牛皮纸', caption: '05 · 材质色彩与灯光' },
         { image: 'assets/images/retail-tea-signage.webp', alt: '青柠茶事朝阳店空间导视陈列落位与预算结构', caption: '06 · 导视陈列与预算结构' }

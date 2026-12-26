@@ -15,7 +15,7 @@ const { siteHeader, mobileMenu, seoCta, siteFooter } = require('./site-shell.js'
 
 const BASE = __dirname;
 const SITE = 'https://baizevisual.dpdns.org';
-const VER = '20261226h';
+const VER = '20261226i';
 const DATE = '2026-12-25';
 
 const read = (p) => fs.readFileSync(path.join(BASE, p), 'utf8');
