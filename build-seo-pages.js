@@ -11,10 +11,11 @@
  */
 const fs = require('fs');
 const path = require('path');
+const { siteHeader, mobileMenu, seoCta, siteFooter } = require('./site-shell.js');
 
 const BASE = __dirname;
 const SITE = 'https://baizevisual.dpdns.org';
-const VER = '20261226g';
+const VER = '20261226h';
 const DATE = '2026-12-25';
 
 const read = (p) => fs.readFileSync(path.join(BASE, p), 'utf8');
@@ -235,7 +236,7 @@ const ALL = IDS.map(projectOf);
 /* ---------- 解析首页 FAQ，生成 FAQPage 结构化数据 ---------- */
 function parseFaq(html) {
   const section = html.match(/<section class="section faq"[\s\S]*?<\/section>/);
-  if (!section) throw new Error('FAQ section not found in index.html');
+  if (!section) throw new Error('FAQ section not found in partials/faq.html');
   const items = [];
   for (const m of section[0].matchAll(/<details class="faq__item"[^>]*>\s*<summary>(?:<span>\d+<\/span>)?([\s\S]*?)<\/summary>\s*<div class="faq__answer">([\s\S]*?)<\/div>/g)) {
     const question = m[1].replace(/<[^>]+>/g, '').trim();
@@ -245,31 +246,19 @@ function parseFaq(html) {
   if (!items.length) throw new Error('No FAQ items parsed');
   return items;
 }
-const FAQ = parseFaq(read('index.html'));
+const FAQ = parseFaq(read('partials/faq.html'));
 const FAQ_JSON = {
   '@type': 'FAQPage',
-  '@id': `${SITE}/#faq`,
+  '@id': `${SITE}/faq.html#faq`,
   mainEntity: FAQ.map((q) => ({
     '@type': 'Question',
     name: q.question,
     acceptedAnswer: { '@type': 'Answer', text: q.answer }
   }))
 };
-{
-  const html = read('index.html');
-  const m = html.match(/(<script type="application\/ld\+json">)([\s\S]*?)(<\/script>)/);
-  if (!m) throw new Error('Home JSON-LD block not found');
-  const graph = JSON.parse(m[2]);
-  graph['@graph'] = graph['@graph'].filter((node) => node['@type'] !== 'FAQPage');
-  const webIdx = graph['@graph'].findIndex((node) => node['@type'] === 'WebSite');
-  graph['@graph'].splice(webIdx >= 0 ? webIdx : graph['@graph'].length, 0, FAQ_JSON);
-  const formatted = JSON.stringify(graph, null, 2).replace(/<\//g, '<\\/')
-    .split('\n').map((line) => '  ' + line).join('\n');
-  write('index.html', html.replace(m[0], `${m[1]}\n${formatted}\n  ${m[3]}`));
-}
 
 /* ---------- 页面模板 ---------- */
-function head({ title, description, canonical, ogImage = `${SITE}/assets/images/og-cover.jpg`, ogType = 'website', depth = 1, jsonld }) {
+function head({ title, description, canonical, ogImage = `${SITE}/assets/images/og-cover.jpg`, ogType = 'website', depth = 1, jsonld, active = '' }) {
   const prefix = '../'.repeat(depth);
   return `<!DOCTYPE html>
 <html lang="zh-CN">
@@ -294,26 +283,14 @@ function head({ title, description, canonical, ogImage = `${SITE}/assets/images/
   <link rel="stylesheet" href="${prefix}styles.css?v=${VER}">
   <link rel="stylesheet" href="${prefix}seo-pages.css?v=${VER}">
   <script src="${prefix}seo-pages.js?v=${VER}" defer></script>
+  <script src="${prefix}site-nav.js?v=${VER}" defer></script>
   <script src="${prefix}account.js?v=${VER}" defer></script>
   <script type="application/ld+json">${ld(jsonld)}</script>
 </head>
 <body class="seo-page">
   <a class="skip-link" href="#main">跳到主要内容</a>
-  <header class="seo-topbar">
-    <a class="seo-topbar__brand" href="${prefix}">
-      <img src="${prefix}assets/logo/baize-symbol.png" alt="" width="30" height="36">
-      <span><strong>白泽视觉</strong><small>BAIZE VISUAL</small></span>
-    </a>
-    <nav class="seo-topbar__nav" aria-label="页面导航">
-      <a href="${prefix}services/graphic-design.html">平面设计</a>
-      <a href="${prefix}services/video-production.html">视频制作</a>
-      
-          <a href="${prefix}cases/index.html">案例档案</a>
-          <a href="${prefix}faq.html">常见问题</a>
-          <a href="${prefix}community.html">客户评价</a>
-          <a class="seo-topbar__cta" href="${prefix}index.html#contact">提交需求 ↗</a>
-    </nav>
-  </header>
+${siteHeader(prefix, active)}
+${mobileMenu(prefix, active)}
   <main id="main">`;
 }
 
@@ -335,34 +312,8 @@ function foot(depth = 1, caseId = '') {
   const prefix = '../'.repeat(depth);
   const consult = `${prefix}index.html${caseId ? `?case=${caseId}` : ''}#contact`;
   return `  </main>
-  <section class="seo-cta" aria-labelledby="seo-cta-title">
-    <div class="seo-cta__inner">
-      <div>
-        <p class="seo-kicker" style="color:var(--acid)">START A PROJECT</p>
-        <h2 id="seo-cta-title">有项目要做？先拿方向与报价。</h2>
-        <p>提交后会立即显示咨询编号；主创会在 1–2 个工作日内先回方向和范围，再给报价。可签合同、可开票、分阶段付款。也可以直接加微信或发邮件：1466623341@qq.com · 微信 BaiZeVisualStudio · 支持全国远程协作。</p>
-        <div class="seo-cta__actions">
-          <a class="seo-cta__btn" href="${consult}">提交需求，拿方案与报价 ↗</a>
-          <button class="seo-cta__btn seo-cta__btn--ghost" type="button" data-copy="BaiZeVisualStudio" data-copy-msg="微信号已复制，打开微信搜索添加">复制微信号</button>
-          <a class="seo-cta__btn seo-cta__btn--ghost" href="mailto:1466623341@qq.com">直接发邮件</a>
-        </div>
-      </div>
-      <figure class="seo-qr">
-        <img src="${prefix}assets/contact/wechat-qr.png" alt="白泽视觉微信号文本二维码：扫码显示 BaiZeVisualStudio，非官方名片码，可复制后在微信搜索添加" width="480" height="480" loading="lazy">
-        <figcaption>
-          <span>扫码识别 ID · 复制后搜索添加</span>
-          <strong>BaiZeVisualStudio</strong>
-          <small>或点「复制微信号」，在微信「添加朋友」里搜索添加</small>
-        </figcaption>
-      </figure>
-    </div>
-  </section>
-  <footer class="seo-footer">
-    <div class="seo-footer__inner">
-      <span>© 2026 白泽设计·白泽视觉 BAIZE VISUAL · 广告传媒工作室 · 设计（平面 / 室内 / 工装）× 视频（商业广告片）</span>
-      <span><a href="${prefix}">返回首页</a> · <a href="${prefix}cases/index.html">全部案例</a> · <a href="${prefix}index.html#packages">套餐与起价</a> · <a href="${prefix}faq.html">常见问题</a> · <a href="${prefix}community.html">客户评价</a> · <a href="${prefix}sitemap.xml">站点地图</a></span>
-    </div>
-  </footer>
+${seoCta(prefix, consult)}
+${siteFooter(prefix)}
 </body>
 </html>
 `;
@@ -413,7 +364,7 @@ for (const p of ALL) {
       }
     ]
   };
-  let html = head({ title, description, canonical, ogImage: `${SITE}/${p.image}`, ogType: 'article', jsonld });
+  let html = head({ title, description, canonical, ogImage: `${SITE}/${p.image}`, ogType: 'article', jsonld, active: 'work' });
   html += hero({
     kicker: `CASE ${String(p.index).padStart(2, '0')} · ${CAT_EN[p.category]} · 自研概念案例`,
     title: `${esc(p.title)}<br><em>${esc(p.sub)}</em>`,
@@ -434,7 +385,7 @@ for (const p of ALL) {
         </div>
         <div class="case-consult">
           <a class="btn btn--ink" href="../index.html?case=${p.id}#contact">咨询类似项目（已带入案例名） ↗</a>
-          <a class="link-arrow" href="../index.html#packages"><span>查看套餐与参考起价</span><i aria-hidden="true">→</i></a>
+          <a class="link-arrow" href="../packages.html"><span>查看套餐与参考起价</span><i aria-hidden="true">→</i></a>
         </div>
       </section>
 
@@ -544,7 +495,7 @@ for (const p of ALL) {
       }
     ]
   };
-  let html = head({ title, description, canonical, jsonld });
+  let html = head({ title, description, canonical, jsonld, active: 'work' });
   html += hero({
     kicker: `SELECTED WORK / ${ALL.length} CASES`,
     title: '全部案例<em>档案</em>',
@@ -556,11 +507,11 @@ for (const p of ALL) {
   html += `    <div class="seo-main">
       <nav class="seo-filter-bar" aria-label="按设计大类查看案例">
         <a class="is-active" href="index.html">全部 ${ALL.length}</a>
-        ${CAT_ORDER.map((cat) => `<a href="index.html#${cat}">${CAT_LABEL[cat]} ${String(ALL.filter((p) => p.category === cat).length).padStart(2, '0')}</a>`).join('\n        ')}
+        ${CAT_ORDER.map((cat) => `<a href="${cat}.html">${CAT_LABEL[cat]} ${String(ALL.filter((p) => p.category === cat).length).padStart(2, '0')}</a>`).join('\n        ')}
       </nav>
       ${CAT_ORDER.map((cat) => `
       <section class="seo-section" id="${cat}">
-        <div class="seo-section__head"><h2>${CAT_LABEL[cat]}</h2><span>${CAT_EN[cat]} · ${ALL.filter((p) => p.category === cat).length} CASES</span></div>
+        <div class="seo-section__head"><h2>${CAT_LABEL[cat]}</h2><span><a href="${cat}.html">${CAT_EN[cat]} · ${ALL.filter((p) => p.category === cat).length} CASES · 分类页 →</a></span></div>
         <div class="seo-card-grid">
           ${ALL.filter((p) => p.category === cat).map((p) => `<a class="seo-card" href="${p.id}.html"><img src="../${p.image}" alt="${esc(p.alt)}" width="1600" height="1168" loading="lazy" decoding="async"><div class="seo-card__body"><div class="seo-card__meta"><span>${esc(p.badge)}</span><span>${esc(p.year)}</span></div><h3>${esc(p.title)} · ${esc(p.sub)}</h3><p>${esc(p.scenario)} · ${esc(p.services.join(' / '))}</p></div></a>`).join('')}
         </div>
@@ -569,6 +520,95 @@ for (const p of ALL) {
 `;
   html += foot(1);
   write('cases/index.html', html);
+}
+
+/* ---------- 2b. 案例分类子目录页（平面 / 视频 / 室内 / 工装） ---------- */
+const CAT_PAGE = {
+  graphic: {
+    img: 'assets/images/pet-brand.webp',
+    lead: '平面设计子目录：从新店品牌全案、品牌焕新，到艺术节主视觉与宠物、护肤、数码、户外、香氛等消费品牌——每个案例都有独立档案页，首图之后依次是单独 LOGO、主视觉海报、VI 规范与物料成品图。',
+    focuses: ['品牌全案', 'LOGO / VI', '货架级包装', '菜单与海报', '门店与电商物料']
+  },
+  video: {
+    img: 'assets/images/hotpot-film.webp',
+    lead: '视频制作子目录：商业广告片、美食 TVC、品牌形象片与信息流短视频，全部用 Seedance 2.6 全 AI 制作，无需出镜与实拍。每个案例附 15 秒概念片段，可对照脚本、分镜与成片节奏。',
+    focuses: ['商业广告片', '美食 TVC', '品牌形象片', '15 秒竖版', 'Seedance 2.6']
+  },
+  interior: {
+    img: 'assets/images/interior-shanghai.webp',
+    lead: '室内设计子目录：老房焕新、改善三居、紧凑小三居，以及电竞房、新式公寓、侘寂奶油、中古复古、轻法式奶油、意式深色等风格。每个案例提供效果图、平面布置、材质色彩与收纳清单。',
+    focuses: ['老房焕新', '电竞房', '新式公寓', '侘寂 / 法式 / 中古 / 意式', '收纳与预算']
+  },
+  retail: {
+    img: 'assets/images/retail-hotpot.webp',
+    lead: '工装空间子目录：门店空间与品牌一体化设计——先定消防、排烟、出餐与点单动线，再做门头立面、招牌灯光、导视与陈列。每个案例提供门头效果图、平面布置、材质灯光与导视落位。',
+    focuses: ['门店空间', '门头立面', '招牌与灯光', '动线规划', '导视陈列']
+  }
+};
+for (const cat of CAT_ORDER) {
+  const list = ALL.filter((p) => p.category === cat);
+  const info = CAT_PAGE[cat];
+  const canonical = `${SITE}/cases/${cat}.html`;
+  const title = `${CAT_LABEL[cat]}案例档案｜${list.length} 个自研概念案例 - 白泽视觉`;
+  const description = `白泽视觉${CAT_LABEL[cat]}案例子目录：${list.length} 个自研概念案例，含${info.focuses.join('、')}。每个案例都有独立档案页，完整记录课题、做法、起点与结果、成套图集与交付清单。`;
+  const jsonld = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      crumbJson([['案例档案', `${SITE}/cases/index.html`], [`${CAT_LABEL[cat]}案例`, canonical]], `cases/${cat}.html`),
+      {
+        '@type': 'CollectionPage',
+        '@id': `${canonical}#page`,
+        url: canonical,
+        name: title,
+        description,
+        inLanguage: 'zh-CN',
+        isPartOf: { '@id': `${SITE}/#website` },
+        mainEntity: {
+          '@type': 'ItemList',
+          numberOfItems: list.length,
+          itemListElement: list.map((p, i) => ({ '@type': 'ListItem', position: i + 1, name: `${p.title} ${p.sub}`, url: `${SITE}/${p.page}` }))
+        }
+      }
+    ]
+  };
+  let html = head({ title, description, canonical, jsonld, active: 'work' });
+  html += hero({
+    kicker: `SELECTED WORK / ${CAT_EN[cat]} · ${list.length} CASES`,
+    title: `${CAT_LABEL[cat]}<em>案例档案</em>`,
+    lead: info.lead,
+    tags: [`${list.length} 个案例`, ...info.focuses, '自研概念案例'],
+    ghost: CAT_EN[cat].split(' ')[0],
+    crumb: crumbs([['案例档案', 'index.html'], [`${CAT_LABEL[cat]}案例`, '']], 1)
+  });
+  html += `    <div class="seo-main">
+      <nav class="seo-filter-bar" aria-label="按设计大类查看案例">
+        <a href="index.html">全部 ${ALL.length}</a>
+        ${CAT_ORDER.map((c) => `<a href="${c}.html"${c === cat ? ' class="is-active" aria-current="page"' : ''}>${CAT_LABEL[c]} ${String(ALL.filter((p) => p.category === c).length).padStart(2, '0')}</a>`).join('\n        ')}
+      </nav>
+      <section class="seo-section" id="${cat}">
+        <div class="seo-section__head"><h2>${CAT_LABEL[cat]}</h2><span>${CAT_EN[cat]} · ${list.length} CASES</span></div>
+        <div class="seo-card-grid">
+          ${list.map((p) => `<a class="seo-card" href="${p.id}.html"><img src="../${p.image}" alt="${esc(p.alt)}" width="1600" height="1168" loading="lazy" decoding="async"><div class="seo-card__body"><div class="seo-card__meta"><span>${esc(p.badge)}</span><span>${esc(p.year)}</span></div><h3>${esc(p.title)} · ${esc(p.sub)}</h3><p>${esc(p.scenario)} · ${esc(p.services.join(' / '))}</p></div></a>`).join('')}
+        </div>
+      </section>
+      <section class="seo-section">
+        <div class="seo-section__head"><h2>继续看其他类别</h2><span>EXPLORE MORE</span></div>
+        <div class="cat-next">
+          ${CAT_ORDER.filter((c) => c !== cat).map((c) => `<a href="${c}.html"><span><b>${CAT_LABEL[c]} · ${ALL.filter((p) => p.category === c).length} 个案例</b><small>${CAT_EN[c]}</small></span><em>进入 →</em></a>`).join('')}
+          <a href="index.html"><span><b>全部案例档案 · ${ALL.length} 个</b><small>ALL CASES</small></span><em>浏览 →</em></a>
+        </div>
+      </section>
+      <section class="seo-section">
+        <div class="seo-section__head"><h2>相关服务</h2><span>RELATED SERVICE</span></div>
+        <div class="svc-strip">
+          <a href="../services/${cat === 'graphic' ? 'graphic-design' : cat === 'video' ? 'video-production' : cat === 'interior' ? 'interior-design' : 'retail-design'}.html"><b>${CAT_LABEL[cat]}服务详情</b><span>交付清单与参考起价 →</span></a>
+          <a href="../packages.html"><b>价格表</b><span>四类产出的参考起价 →</span></a>
+        </div>
+      </section>
+    </div>
+`;
+  html += foot(1);
+  write(`cases/${cat}.html`, html);
 }
 
 /* ---------- 3. FAQ 页 ---------- */
@@ -754,7 +794,7 @@ function renderPackages(list = PACKAGES, prefix = '../') {
             <dl class="seo-package__meta"><div><dt>周期</dt><dd>${esc(p.cycle)}</dd></div><div><dt>修改</dt><dd>${esc(p.revision)}</dd></div></dl>
             <ul>${p.includes.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
             <p class="seo-package__extra"><strong>不含</strong>${esc(p.excludes)}<br><strong>可加</strong>${esc(p.adds)}</p>
-            <a class="seo-cta__btn" href="${prefix}index.html?package=${encodeURIComponent(p.name)}&amp;id=${encodeURIComponent(p.id)}#packages">用这个套餐询价 ↗</a>
+            <a class="seo-cta__btn" href="${prefix}index.html?package=${encodeURIComponent(p.name)}&amp;id=${encodeURIComponent(p.id)}#contact">用这个套餐询价 ↗</a>
           </article>`).join('')}
         </div>
         <p class="seo-package-foot">以上均为参考起价，不含超出约定工作范围的加项；正式报价单会写明交付清单、排期、修改轮次、付款节点与合同 / 发票信息。预算有限可以先做最急需的一件，按范围报价。需要快速批量草稿或多语言版本时，可切 Seedance 2.6 Flash 并重新核价；超过 30 秒的主片由多段镜头组接，按范围报价。</p>
@@ -803,7 +843,7 @@ for (const s of SERVICES) {
       }
     ]
   };
-  let html = head({ title: `${s.h1.replace(/<[^>]+>/g, '')} - 白泽视觉`, description: s.desc, canonical, jsonld });
+  let html = head({ title: `${s.h1.replace(/<[^>]+>/g, '')} - 白泽视觉`, description: s.desc, canonical, jsonld, active: 'services' });
   html += hero({
     kicker: s.kicker,
     title: s.h1,
@@ -863,12 +903,121 @@ ${s.customPricing ? `<section class="seo-section" id="packages">
   write(s.file, html);
 }
 
+/* ---------- 4b. 业务范围总览页 ---------- */
+{
+  const canonical = `${SITE}/services/index.html`;
+  const title = '业务范围｜设计（平面 / 室内 / 工装）× 视频（商业广告片）- 白泽视觉';
+  const description = '白泽视觉四条业务线：平面设计 ¥6,800 起、室内设计 ¥2,800 起、工装空间 ¥18,800 起、商业广告片 ¥4,800 起。设计从 LOGO、包装、菜单做到效果图、门头与导视，视频用 Seedance 2.6 全 AI 制作，不搭棚、不请演员、不出镜。可在同一团队一次交付。';
+  const SVC_CARDS = [
+    {
+      href: 'graphic-design.html', img: 'hotpot-brand.webp', alt: '平面设计：鼎沸火锅品牌视觉效果图，底料包装、礼盒与铜锅红油锅底',
+      no: '01 / GRAPHIC DESIGN', zh: '平面设计', en: 'GRAPHIC DESIGN',
+      desc: '先找到品牌最该被记住的超级符号，再用模块化 VI 铺满包装、海报、菜单、门店与电商页面；从新店启动到品牌焕新，货架与门店都能一眼认出。',
+      tags: ['超级符号', 'LOGO / VI', '货架级包装', '菜单与海报', '门店物料'],
+      price: '¥6,800 起', cases: '12 个案例', cat: 'graphic'
+    },
+    {
+      href: 'interior-design.html', img: 'interior-shanghai.webp', alt: '室内设计：上海静安 89㎡ 老房改造客厅效果图',
+      no: '02 / INTERIOR DESIGN', zh: '室内设计', en: 'INTERIOR DESIGN',
+      desc: '按生活方式定制的住宅方案：老房焕新、改善三居、紧凑小三居，以及电竞房、新式公寓、侘寂奶油、轻法式、中古复古与意式深色，交付效果图、平面布置、材质灯光与收纳清单。',
+      tags: ['老房焕新', '电竞房', '新式公寓', '多风格', '收纳与预算'],
+      price: '¥2,800 起', cases: '09 个案例', cat: 'interior'
+    },
+    {
+      href: 'retail-design.html', img: 'retail-hotpot.webp', alt: '工装空间：鼎沸火锅静安商场店空间效果图',
+      no: '03 / COMMERCIAL SPACE', zh: '工装空间', en: 'COMMERCIAL SPACE',
+      desc: '把已经做好的 LOGO、配色与包装语言转译成门头立面、招牌灯光、等位区、吧台、导视与陈列；先定消防、排烟、出餐与点单动线，再定材质灯光和打卡点。',
+      tags: ['门店空间', '门头立面', '招牌与灯光', '动线规划', '导视陈列'],
+      price: '¥18,800 起', cases: '03 个案例', cat: 'retail'
+    },
+    {
+      href: 'video-production.html', img: 'coffee-film.webp', alt: '视频制作：山野咖啡品牌形象片画面，咖啡液体与杯身特写',
+      no: '04 / VIDEO PRODUCTION', zh: '视频制作', en: 'VIDEO PRODUCTION',
+      desc: '不用搭棚、不用请演员、不用排拍摄日。用 Seedance 2.6 把商业广告片、美食 TVC、品牌形象片与信息流短视频做出来：先出脚本分镜与关键帧，再逐镜生成、精修、调色与配音配乐。',
+      tags: ['商业广告片', '美食 TVC', '品牌传播片', '15 秒竖版', 'Seedance 2.6'],
+      price: '¥4,800 起', cases: '08 个案例', cat: 'video'
+    }
+  ];
+  const jsonld = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      crumbJson([['业务范围', canonical]], 'services/index.html'),
+      {
+        '@type': 'CollectionPage',
+        '@id': `${canonical}#page`,
+        url: canonical,
+        name: title,
+        description,
+        inLanguage: 'zh-CN',
+        isPartOf: { '@id': `${SITE}/#website` },
+        mainEntity: {
+          '@type': 'ItemList',
+          numberOfItems: SVC_CARDS.length,
+          itemListElement: SVC_CARDS.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.zh, url: `${SITE}/services/${c.href}` }))
+        }
+      }
+    ]
+  };
+  let html = head({ title, description, canonical, jsonld, active: 'services' });
+  html += hero({
+    kicker: 'SERVICES / 业务范围',
+    title: '设计，<em>视频。</em>',
+    lead: '四条业务线，共用一套品牌语言：设计这条线，平面设计、室内设计与工装空间从 LOGO、包装、菜单一路做到效果图、门头与导视；视频这条线，用 Seedance 2.6 把商业广告片、美食 TVC 与品牌传播片做成同一套分镜与画面质感。可以只做其中一件，也可以把「被看见」与「被传播」交给同一个团队。',
+    tags: ['平面设计', '室内设计', '工装空间', '视频制作', '设计 × 视频一次交付'],
+    ghost: 'SERVICES',
+    crumb: crumbs([['业务范围', '']], 1)
+  });
+  html += `    <div class="seo-main">
+      <section class="seo-section">
+        <div class="seo-section__head"><h2>四条业务线</h2><span>WHAT WE DO</span></div>
+        <div class="svc-grid">
+          ${SVC_CARDS.map((c) => `<a class="svc-card" href="${c.href}">
+            <div class="svc-card__media"><img src="../assets/images/${c.img}" alt="${esc(c.alt)}" width="1600" height="1168" loading="lazy" decoding="async"><span class="svc-card__no">${c.no}</span></div>
+            <div class="svc-card__body">
+              <h2>${c.zh}<span>${c.en}</span></h2>
+              <p>${c.desc}</p>
+              <div class="svc-card__tags">${c.tags.map((t) => `<span>${t}</span>`).join('')}</div>
+              <div class="svc-card__foot"><span>${c.price} · 查看服务详情</span><em>${c.cases} →</em></div>
+            </div>
+          </a>`).join('')}
+        </div>
+      </section>
+
+      <section class="seo-section">
+        <div class="seo-section__head"><h2>先把价格说清楚</h2><span>PRICING</span></div>
+        <div class="svc-strip">
+          <a href="../packages.html#pt-graphic"><b>平面设计价格表</b><span>¥6,800 起 · 3 档 →</span></a>
+          <a href="../packages.html#pt-interior"><b>室内设计价格表</b><span>¥2,800 起 · 3 档 →</span></a>
+          <a href="../packages.html#pt-retail"><b>工装空间价格表</b><span>¥18,800 起 · 2 档 →</span></a>
+          <a href="../packages.html#pt-film"><b>商业广告片价格表</b><span>¥4,800 起 · 3 档 →</span></a>
+        </div>
+        <p class="seo-package-foot">不同类别的产出各自做价格表，共 11 档，逐项写明参考起价、周期、修改轮次与交付内容；<a href="../packages.html">查看完整价格表与说明 →</a></p>
+      </section>
+
+      <section class="seo-section">
+        <div class="seo-section__head"><h2>按类别看案例</h2><span>SELECTED WORK</span></div>
+        <div class="cat-next">
+          ${CAT_ORDER.map((c) => `<a href="../cases/${c}.html"><span><b>${CAT_LABEL[c]} · ${ALL.filter((p) => p.category === c).length} 个案例</b><small>${CAT_EN[c]}</small></span><em>进入 →</em></a>`).join('')}
+        </div>
+      </section>
+    </div>
+`;
+  html += foot(1);
+  write('services/index.html', html);
+}
+
 /* ---------- 5. sitemap.xml 与 llms.txt ---------- */
 const PAGES = [
   ['', '1.0', 'weekly'],
+  ['about.html', '0.8', 'monthly'],
+  ['services/index.html', '0.9', 'monthly'],
   ['services/graphic-design.html', '0.9', 'monthly'],
+  ['services/interior-design.html', '0.9', 'monthly'],
+  ['services/retail-design.html', '0.9', 'monthly'],
   ['services/video-production.html', '0.9', 'monthly'],
+  ['packages.html', '0.9', 'monthly'],
   ['cases/index.html', '0.9', 'weekly'],
+  ...CAT_ORDER.map((cat) => [`cases/${cat}.html`, '0.8', 'weekly']),
   ...ALL.map((p) => [p.page, '0.7', 'monthly']),
   ['faq.html', '0.7', 'monthly'],
   ['community.html', '0.6', 'weekly']
@@ -909,9 +1058,12 @@ ${ALL.filter((p) => ['hotpot-brand', 'bbq-brand', 'coffee-film', 'interior-espor
 - 商业广告片与视频制作：${SITE}/services/video-production.html
 - 室内设计（多风格住宅装修方案）：${SITE}/services/interior-design.html
 - 工装空间（店铺与商业空间）：${SITE}/services/retail-design.html
+- 业务范围总览（四条业务线）：${SITE}/services/index.html
+- 价格表与参考起价（四类产出 · 11 档）：${SITE}/packages.html
+- 关于白泽视觉（品牌故事 / 理念 / 主理人 & 设计师 / 合作流程）：${SITE}/about.html
 - 常见问题（周期 / 报价 / 套餐 / 交付）：${SITE}/faq.html
 - 客户评价（注册后上传合作成品的图片或短视频，并写评价）：${SITE}/community.html
-- 全部案例档案：${SITE}/cases/index.html
+- 全部案例档案：${SITE}/cases/index.html（分类子目录：cases/graphic.html、cases/video.html、cases/interior.html、cases/retail.html）
 
 ## 案例档案（${ALL.length}，均为自研概念案例；按平面设计 / 视频制作 / 室内设计 / 工装空间 4 大类分目录）
 ${ALL.map((p) => `- ${p.title} ${p.sub}（${p.categoryLabel}，${p.badge}）：${SITE}/${p.page}`).join('\n')}

@@ -30,9 +30,12 @@
 - 商业广告片与视频制作：https://baizevisual.dpdns.org/services/video-production.html
 - 室内设计（多风格住宅装修方案）：https://baizevisual.dpdns.org/services/interior-design.html
 - 工装空间（店铺与商业空间）：https://baizevisual.dpdns.org/services/retail-design.html
+- 业务范围总览（四条业务线）：https://baizevisual.dpdns.org/services/index.html
+- 价格表与参考起价（四类产出 · 11 档）：https://baizevisual.dpdns.org/packages.html
+- 关于白泽视觉（品牌故事 / 理念 / 主理人 & 设计师 / 合作流程）：https://baizevisual.dpdns.org/about.html
 - 常见问题（周期 / 报价 / 套餐 / 交付）：https://baizevisual.dpdns.org/faq.html
 - 客户评价（注册后上传合作成品的图片或短视频，并写评价）：https://baizevisual.dpdns.org/community.html
-- 全部案例档案：https://baizevisual.dpdns.org/cases/index.html
+- 全部案例档案：https://baizevisual.dpdns.org/cases/index.html（分类子目录：cases/graphic.html、cases/video.html、cases/interior.html、cases/retail.html）
 
 ## 案例档案（32，均为自研概念案例；按平面设计 / 视频制作 / 室内设计 / 工装空间 4 大类分目录）
 - 鼎沸火锅 品牌视觉与包装系统（平面设计，自研概念案例 · 概念提案）：https://baizevisual.dpdns.org/cases/hotpot-brand.html

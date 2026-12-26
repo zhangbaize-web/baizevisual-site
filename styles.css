@@ -6955,7 +6955,7 @@ body.is-locked .inquiry-widget {
   }
 }
 
-/* ---------- 19. Copy audit refinements (20261226g) ---------- */
+/* ---------- 19. Copy audit refinements (20261226h) ---------- */
 .packages__grid {
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
@@ -7082,7 +7082,7 @@ body.is-locked .inquiry-widget {
   }
 }
 
-/* ---------- 20. Poster tile in graphic service card (20261226g) ---------- */
+/* ---------- 20. Poster tile in graphic service card (20261226h) ---------- */
 .mosaic__item--poster {
   display: flex;
   align-items: center;
@@ -7104,7 +7104,7 @@ body.is-locked .inquiry-widget {
   transform: scale(1.035);
 }
 
-/* ---------- 21. Interior / retail categories & work subdirectories (20261226g) ---------- */
+/* ---------- 21. Interior / retail categories & work subdirectories (20261226h) ---------- */
 .project__cat--interior {
   background: #C9A87E;
   color: #241F19;
@@ -7770,4 +7770,345 @@ body.is-locked .inquiry-widget {
     margin-left: 0;
     text-align: left;
   }
+}
+
+/* ==========================================================================
+   多页站点改造（2026-12-26）：下拉子目录锚点化 / 子页偏移 / 首页精简模块
+   ========================================================================== */
+
+/* 下拉子目录：关于我们 / 业务范围的文字列表与锚点化父级菜单 */
+.nav__drop--list,
+.nav__drop--svc {
+  width: 348px;
+}
+
+.nav__drop__link {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 10px 12px;
+  border-radius: 5px;
+  color: var(--ink);
+  text-decoration: none;
+  transition: background-color 0.2s ease;
+}
+
+.nav__drop__link b {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+.nav__drop__link em {
+  font-style: normal;
+  font-size: 11px;
+  color: #7A7266;
+}
+
+.nav__drop__link:hover,
+.nav__drop__link:focus-visible {
+  background: rgba(184, 58, 43, 0.08);
+}
+
+.nav__drop__link:hover b,
+.nav__drop__link:focus-visible b {
+  color: var(--flame-deep);
+}
+
+.nav__drop a.nav__drop__item,
+.nav__drop a.nav__drop__all {
+  text-decoration: none;
+}
+
+.nav__drop a.nav__drop__all {
+  text-align: right;
+}
+
+.nav__drop__styles a {
+  padding: 3px 8px;
+  border: 1px solid rgba(24, 24, 21, 0.16);
+  border-radius: 99px;
+  color: var(--ink);
+  font-size: 11px;
+  text-decoration: none;
+  transition: background-color 0.18s ease, border-color 0.18s ease;
+}
+
+.nav__drop__styles a:hover {
+  border-color: var(--flame);
+  background: rgba(184, 58, 43, 0.08);
+}
+
+/* 移动端菜单子目录链接 */
+.menu-dialog__sub a {
+  padding: 7px 12px;
+  border: 1px solid rgba(243, 239, 230, 0.22);
+  border-radius: 99px;
+  color: var(--paper);
+  font-size: 12px;
+  text-decoration: none;
+}
+
+.menu-dialog__sub a:hover {
+  border-color: var(--acid);
+  color: var(--acid);
+}
+
+/* 静态子页使用固定页头时，首屏让出页头高度 */
+.seo-page .seo-hero {
+  padding-top: calc(var(--header-h) + clamp(26px, 3.6vw, 56px));
+}
+
+/* 首页业务总览：业务卡片下的入口按钮行 */
+.services__more {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 24px;
+  margin-top: clamp(20px, 2.4vw, 30px);
+}
+
+.services__more-note {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--muted);
+}
+
+/* 首页：价格速览（4 类产出各一张，点进价格表页看完整 11 行） */
+.pkg-teaser {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+  margin-top: clamp(24px, 3vw, 40px);
+}
+
+.pkg-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 24px 22px 20px;
+  background: #FBF9F4;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  color: var(--ink);
+  text-decoration: none;
+  transition: transform 0.35s var(--ease), border-color 0.3s ease, box-shadow 0.35s var(--ease);
+}
+
+.pkg-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(24, 24, 21, 0.4);
+  box-shadow: 0 22px 46px rgba(24, 24, 21, 0.1);
+}
+
+.pkg-card__top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  color: var(--muted);
+}
+
+.pkg-card__top b {
+  color: var(--flame);
+  font-family: var(--font-serif);
+  font-size: 14px;
+  font-style: italic;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.pkg-card h3 {
+  margin: 0;
+  font-size: 21px;
+  letter-spacing: 0.01em;
+}
+
+.pkg-card__price {
+  margin: 0;
+  color: var(--flame-deep);
+  font-family: var(--font-display);
+  font-size: clamp(28px, 2.6vw, 36px);
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.pkg-card__price span {
+  margin-left: 4px;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.pkg-card__list {
+  margin: 2px 0 0;
+  padding: 12px 0 0;
+  list-style: none;
+  border-top: 1px dashed var(--line);
+  display: grid;
+  gap: 7px;
+}
+
+.pkg-card__list li {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--ink-soft);
+}
+
+.pkg-card__list li b {
+  flex: none;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.pkg-card__cta {
+  margin-top: auto;
+  padding-top: 12px;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.pkg-card:hover .pkg-card__cta {
+  color: var(--flame-deep);
+}
+
+.pricing-teaser__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px 24px;
+  margin-top: 22px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+
+.pricing-teaser__foot p {
+  margin: 0;
+  max-width: 66ch;
+  font-size: 12.5px;
+  line-height: 1.7;
+  color: var(--muted);
+}
+
+/* 首页：关于工作室（精简版） */
+.about-teaser {
+  display: grid;
+  grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr);
+  gap: clamp(24px, 4vw, 56px);
+  align-items: center;
+}
+
+.about-teaser__media {
+  margin: 0;
+  overflow: hidden;
+  border-radius: 8px;
+  background: #1B1815;
+}
+
+.about-teaser__media img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+}
+
+.about-teaser__copy h2 {
+  margin: 10px 0 16px;
+}
+
+.about-teaser__copy p {
+  margin: 0 0 14px;
+  font-size: 14.5px;
+  line-height: 1.85;
+  color: var(--ink-soft);
+}
+
+.about-teaser__facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 22px;
+  margin: 18px 0 22px;
+  padding: 14px 0 0;
+  border-top: 1px solid var(--line);
+  list-style: none;
+}
+
+.about-teaser__facts li {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  font-size: 12.5px;
+  color: var(--muted);
+}
+
+.about-teaser__facts b {
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 900;
+}
+
+/* 价格表页：被 ?id= 选中的套餐行高亮 */
+.price-row.is-selected {
+  position: relative;
+  background: rgba(184, 58, 43, 0.07);
+  box-shadow: inset 3px 0 0 var(--flame);
+}
+
+.price-table.is-selected {
+  border-color: rgba(184, 58, 43, 0.55);
+  box-shadow: 0 20px 44px rgba(24, 24, 21, 0.08);
+}
+
+@media (max-width: 1080px) {
+  .pkg-teaser {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 860px) {
+  .about-teaser {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .pkg-teaser {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* 锚点定位让出固定页头；锚点化的分类入口去掉链接下划线 */
+main [id] {
+  scroll-margin-top: calc(var(--header-h) + 14px);
+}
+
+.services__more-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 22px;
+}
+
+a.work__cat {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* 静态子页（seo-page）主内容裁掉装饰性超宽元素，避免横向滚动条 */
+body.seo-page main {
+  overflow-x: clip;
 }
