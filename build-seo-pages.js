@@ -15,7 +15,7 @@ const { siteHeader, mobileMenu, seoCta, siteFooter } = require('./site-shell.js'
 
 const BASE = __dirname;
 const SITE = 'https://baizesheji.com';
-const VER = '20261226i';
+const VER = '20261226j';
 const DATE = '2026-12-25';
 
 const read = (p) => fs.readFileSync(path.join(BASE, p), 'utf8');
@@ -284,7 +284,6 @@ function head({ title, description, canonical, ogImage = `${SITE}/assets/images/
   <link rel="stylesheet" href="${prefix}seo-pages.css?v=${VER}">
   <script src="${prefix}seo-pages.js?v=${VER}" defer></script>
   <script src="${prefix}site-nav.js?v=${VER}" defer></script>
-  <script src="${prefix}account.js?v=${VER}" defer></script>
   <script type="application/ld+json">${ld(jsonld)}</script>
 </head>
 <body class="seo-page">
@@ -1020,7 +1019,7 @@ const PAGES = [
   ...CAT_ORDER.map((cat) => [`cases/${cat}.html`, '0.8', 'weekly']),
   ...ALL.map((p) => [p.page, '0.7', 'monthly']),
   ['faq.html', '0.7', 'monthly'],
-  ['community.html', '0.6', 'weekly']
+  ['designers/heyonglin.html', '0.6', 'monthly']
 ];
 write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
@@ -1062,7 +1061,7 @@ ${ALL.filter((p) => ['hotpot-brand', 'bbq-brand', 'coffee-film', 'interior-espor
 - 价格表与参考起价（四类产出 · 11 档）：${SITE}/packages.html
 - 关于白泽视觉（品牌故事 / 理念 / 主理人 & 设计师 / 合作流程）：${SITE}/about.html
 - 常见问题（周期 / 报价 / 套餐 / 交付）：${SITE}/faq.html
-- 客户评价（注册后上传合作成品的图片或短视频，并写评价）：${SITE}/community.html
+- 何雍麟（视觉设计师）个人履历与作品集：${SITE}/designers/heyonglin.html
 - 全部案例档案：${SITE}/cases/index.html（分类子目录：cases/graphic.html、cases/video.html、cases/interior.html、cases/retail.html）
 
 ## 案例档案（${ALL.length}，均为自研概念案例；按平面设计 / 视频制作 / 室内设计 / 工装空间 4 大类分目录）

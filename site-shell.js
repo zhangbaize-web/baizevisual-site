@@ -10,6 +10,7 @@ const NAV = {
     ['about.html#origin', '品牌故事', '白泽之名与工作室的由来'],
     ['about.html#idea', '理念与手记', '好的设计不只负责好看'],
     ['about.html#founder', '主理人 &amp; 设计师', '主理人档案与设计师席位'],
+    ['designers/heyonglin.html', '何雍麟作品集', '视觉设计师 · 品牌 / 字体 / 书籍'],
     ['about.html#process', '合作流程', '聊清楚 → 定方向 → 做出来 → 交到手'],
     ['faq.html', '常见问题', '周期 / 报价 / 交付']
   ],
@@ -97,7 +98,6 @@ function siteHeader(prefix = '', active = '') {
         </div>
 
         <a class="${cls('packages')}" href="${P}packages.html">价格表</a>
-        <a class="${cls('reviews')}" href="${U('community.html')}">客户评价</a>
       </nav>
 
       <div class="site-header__actions">
@@ -120,13 +120,12 @@ function mobileMenu(prefix = '', active = '') {
     ['services/index.html', '业务范围', 'SERVICES'],
     ['cases/index.html', '精选案例', 'WORK'],
     ['packages.html', '价格表', 'PRICING'],
-    ['community.html', '客户评价', 'REVIEWS'],
     ['faq.html', '常见问题', 'FAQ'],
     ['index.html#contact', '联系我们', 'CONTACT']
   ];
-  const keyOf = (href) => href.includes('index.html#') ? 'contact' : href.startsWith('about') ? 'about' : href.startsWith('services') ? 'services' : href.startsWith('cases') ? 'work' : href.startsWith('packages') ? 'packages' : href.startsWith('community') ? 'reviews' : href.startsWith('index.html') ? 'home' : '';
+  const keyOf = (href) => href.includes('index.html#') ? 'contact' : href.startsWith('about') ? 'about' : href.startsWith('services') ? 'services' : href.startsWith('cases') ? 'work' : href.startsWith('packages') ? 'packages' : href.startsWith('index.html') ? 'home' : '';
   const subs = {
-    about: [['about.html#origin', '品牌故事'], ['about.html#idea', '理念与手记'], ['about.html#founder', '主理人 & 设计师'], ['about.html#process', '合作流程'], ['faq.html', '常见问题']],
+    about: [['about.html#origin', '品牌故事'], ['about.html#idea', '理念与手记'], ['about.html#founder', '主理人 & 设计师'], ['designers/heyonglin.html', '何雍麟作品集'], ['about.html#process', '合作流程'], ['faq.html', '常见问题']],
     services: [['services/graphic-design.html', '平面设计'], ['services/interior-design.html', '室内设计'], ['services/retail-design.html', '工装空间'], ['services/video-production.html', '视频制作'], ['packages.html', '价格表']],
     work: [['cases/graphic.html', '平面设计 12'], ['cases/video.html', '视频制作 08'], ['cases/interior.html', '室内设计 09'], ['cases/retail.html', '工装空间 03'], ['cases/index.html', '全部 32 个案例']]
   };
@@ -215,12 +214,12 @@ function siteFooter(prefix = '') {
         <nav class="footer__nav" aria-label="页脚导航">
           <a href="${U('about.html')}">关于白泽视觉</a>
           <a href="${U('about.html#founder')}">主理人 &amp; 设计师</a>
+          <a href="${U('designers/heyonglin.html')}">何雍麟作品集</a>
           <a href="${U('packages.html')}">价格表与起价</a>
           <a href="${U('services/index.html')}">业务范围</a>
           <a href="${U('services/graphic-design.html')}">平面设计服务</a>
           <a href="${U('services/video-production.html')}">视频制作服务</a>
           <a href="${U('cases/index.html')}">全部案例档案</a>
-          <a href="${U('community.html')}">客户评价</a>
           <a href="${U('faq.html')}">常见问题</a>
           <a href="${U('about.html#process')}">合作流程</a>
         </nav>
