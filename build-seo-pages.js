@@ -14,7 +14,7 @@ const path = require('path');
 const { siteHeader, mobileMenu, seoCta, siteFooter } = require('./site-shell.js');
 
 const BASE = __dirname;
-const SITE = 'https://baizevisual.dpdns.org';
+const SITE = 'https://baizesheji.com';
 const VER = '20261226i';
 const DATE = '2026-12-25';
 

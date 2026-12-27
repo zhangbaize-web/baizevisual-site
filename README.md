@@ -81,7 +81,7 @@ python -m http.server 8080
 ├─ llms.txt                   面向 AI 搜索的站点说明
 ├─ 404.html                   品牌化 404 页面（GitHub Pages 等会自动使用）
 ├─ robots.txt                 允许搜索引擎收录并指向 sitemap
-├─ sitemap.xml                站点地图（26 条 URL，域名 baizevisual.dpdns.org）
+├─ sitemap.xml                站点地图（26 条 URL，域名 baizesheji.com）
 ├─ CNAME                      自定义域名（GitHub Pages 用）
 ├─ deploy/                    ★ 发布包：仅包含上线所需文件，整文件夹上传即可
 ├─ baizevisual-site.zip       发布包备份
@@ -173,7 +173,7 @@ python -m http.server 8080
 - 当前全站已统一为「白泽视觉 / BAIZE VISUAL」，无旧品牌残留
 - 如需更换 Logo，替换 `assets/logo/baize-symbol.png`（神兽图形）、`assets/favicon.png`、`assets/apple-touch-icon.png`，并保持 `.brand__mark` 的宽高比
 - 备案号、社交媒体链接（小红书 / 站酷 / B 站等）当前未放置，正式上线后可在页脚补充
-- 首页 `og:image` 已改为绝对地址 `https://baizevisual.dpdns.org/assets/images/og-cover.jpg`；若更换域名，请同步修改 canonical、og:url、og:image 与 JSON-LD 中的域名
+- 首页 `og:image` 已改为绝对地址 `https://baizesheji.com/assets/images/og-cover.jpg`；若更换域名，请同步修改 canonical、og:url、og:image 与 JSON-LD 中的域名
 
 ### 3. 案例内容
 
@@ -218,15 +218,15 @@ python -m http.server 8080
 
 ---
 
-## 部署（已完成 · 域名 baizevisual.dpdns.org）
+## 部署（已完成 · 域名 baizesheji.com）
 
-站点已上线：**https://baizevisual.dpdns.org/**（HTTP 自动跳 HTTPS）。
+站点已上线：**https://baizesheji.com/**（HTTP 自动跳 HTTPS）。
 
 | 项目 | 当前配置 |
 | --- | --- |
 | GitHub 仓库 | `https://github.com/zhangbaize-web/baizevisual-site`（Public） |
 | Pages 源 | `main` 分支 / `/(root)`，Deploy from a branch |
-| 自定义域名 | `baizevisual.dpdns.org`（仓库根目录 `CNAME` 文件） |
+| 自定义域名 | `baizesheji.com`（仓库根目录 `CNAME` 文件） |
 | 域名注册 / 管理 | DigitalPlat（`dashboard.digitalplat.org`，`*.dpdns.org` 免费子域名） |
 | 名称服务器 | Cloudflare：`carla.ns.cloudflare.com`、`lex.ns.cloudflare.com`（2026-12-23 切换，仅 DNS / 灰云，不启用代理） |
 
@@ -276,13 +276,13 @@ Cloudflare DNS 记录（从 DigitalPlat DNS 导入，权威解析已生效）：
 - **卖点与噱头口径（缓存版本 `20261224j`）**：视频线统一以 **Seedance 2.6 影视级 AI 视频模型** 为核心卖点（30 秒一镜到底、最高 4K 10-bit、原生多语言对白与拟音、最多 50 路参考素材、批量可切 Seedance 2.6 Flash），全 AI 制作、无需出镜与实拍；平面线统一为「**超级符号 + 模块化 VI + 货架思维**、货架级包装、会卖货的菜单、Pantone 专色 / 烫金 UV / 击凸工艺」。这些均为方法与工具口径，未虚构奖项、客户或销量；若实际项目使用的模型 / 工艺不同，需同步修改首页服务卡、套餐、FAQ 12、3 个服务页与 `llms.txt`。
 - **内容生成器**：修改 `script.js` 中的 `PROJECTS` / `DETAIL_EXTRAS` 或首页 FAQ 后，在项目根目录运行 `node build-seo-pages.js`，即可自动重建全部案例页、服务页、FAQ 页、`sitemap.xml` 与 `llms.txt`，并同步首页 `FAQPage` 结构化数据；随后把变动文件同步到 `deploy/` 并上传 GitHub。
 - **主动提交（需登录账号）**：
-  1. Google Search Console → 添加「网址前缀资源」`https://baizevisual.dpdns.org/` → DNS 记录验证（Cloudflare 添加 TXT）→ 站点地图提交 `sitemap.xml` → 用「网址检查」请求收录首页与服务页
+  1. Google Search Console → 添加「网址前缀资源」`https://baizesheji.com/` → DNS 记录验证（Cloudflare 添加 TXT）→ 站点地图提交 `sitemap.xml` → 用「网址检查」请求收录首页与服务页
   2. Bing Webmaster Tools → 可直接「从 Google Search Console 导入」→ 提交 `sitemap.xml`
-  3. 百度搜索资源平台（`ziyuan.baidu.com`）→ 注册并添加「网站」`https://baizevisual.dpdns.org/` → 选择「HTML 标签验证」，把拿到的 `<meta name="baidu-site-verification" content="...">` 粘贴到 `index.html` 中 `canonical` 下方的注释位置 → 验证通过后：普通收录提交 `sitemap.xml` + 「手动提交」首页与核心服务页；拿到 API 推送 token 后可调用百度「API 提交」主动推送新页面
+  3. 百度搜索资源平台（`ziyuan.baidu.com`）→ 注册并添加「网站」`https://baizesheji.com/` → 选择「HTML 标签验证」，把拿到的 `<meta name="baidu-site-verification" content="...">` 粘贴到 `index.html` 中 `canonical` 下方的注释位置 → 验证通过后：普通收录提交 `sitemap.xml` + 「手动提交」首页与核心服务页；拿到 API 推送 token 后可调用百度「API 提交」主动推送新页面
   4. 搜狗站长平台（`zhanzhang.sogou.com`）、360 搜索资源平台（`zhanzhang.so.com`）→ 同样验证站点并提交 `sitemap.xml`
   5. 必应 / 搜狗 / 360 也支持从百度或 Google 资源平台导入部分数据，可先完成百度再逐一提交
 - **排名预期（务必了解）**：「白泽设计 / 白泽视觉」这类品牌精准词在收录后较容易争取首页第一，但全网已有其他同名「白泽」广告传媒工作室，需要持续发布同名内容、挂官网外链来强化品牌归属；「找设计」这类泛词竞争极大，任何人都无法保证排第一，可争取的是「找设计公司 + 品牌设计 / 商业广告视频 / 火锅品牌设计」等长尾词曝光。免费子域名（`*.dpdns.org`）在百度信任度与收录速度弱于自有付费域名，且 GitHub Pages 在大陆访问偶有波动，会拖慢抓取；若长期主攻国内搜索，建议换自有已备案域名 + 国内静态托管。
 - **权重提升建议**：用真实项目与可公开的客户信息替换示例案例，在微信 / 公众号 / 名片 / 社媒简介 / 知乎 / 小红书 / 百家号挂上官网链接，持续发布真实案例或行业文章，获得自然外部链接；不要购买低质外链或堆砌关键词。
-- 若将来更换为付费域名，需要同步修改 `index.html`（`canonical`、`og:url`、`og:image`、JSON-LD 里的 `https://baizevisual.dpdns.org/`）、`build-seo-pages.js` 的 `SITE` 常量、`robots.txt`、`sitemap.xml` 与 `CNAME`，再重新运行生成器。
+- 若将来更换为付费域名，需要同步修改 `index.html`（`canonical`、`og:url`、`og:image`、JSON-LD 里的 `https://baizesheji.com/`）、`build-seo-pages.js` 的 `SITE` 常量、`robots.txt`、`sitemap.xml` 与 `CNAME`，再重新运行生成器。
 
 若部署在中国大陆服务器上并通过公网访问，请按当地要求完成 ICP 备案并在页脚补充备案号。
