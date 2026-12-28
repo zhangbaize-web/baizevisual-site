@@ -2,7 +2,7 @@
 
 > 广告传媒工作室（亦称「白泽设计」），主营设计（平面设计 / 室内设计 / 工装空间）× 视频（商业广告片 / 美食 TVC / 品牌传播片），服务全国客户，支持远程协作。平面端以超级符号 + 模块化 VI 打造品牌包装、海报、菜单与门店 / 电商物料；视频端以 Seedance 2.6 影视级 AI 视频模型为核心引擎，30 秒一镜到底、最高 4K 10-bit、原生对白与拟音，全 AI 制作，无需本人出镜、无需实拍与演员场地。适合正在找设计、找广告视频制作或找餐饮品牌全案的客户。
 > 官网：https://baizesheji.com｜邮箱：1466623341@qq.com｜微信：BaiZeVisualStudio
-> 说明：站内 37 个案例均为团队自研概念案例与 AI 辅助创作样片，不代表已交付的商业客户项目；不包含真实客户名称、评价或销量数据。
+> 说明：站内 39 个案例均为团队自研概念案例与 AI 辅助创作样片，不代表已交付的商业客户项目；不包含真实客户名称、评价或销量数据。
 
 ## 核心服务
 - 平面设计：超级符号与品牌定位、模块化 VI / LOGO 视觉识别、品牌视觉全案（餐饮 / 宠物 / 护肤 / 数码 / 户外等）、货架级包装设计、海报与菜单版式、门店物料、电商与社媒视觉，含 Pantone 专色 / 烫金 UV / 击凸等印刷工艺落地
@@ -17,7 +17,7 @@
 - 工装空间：门店空间方案、品牌空间一体化（详见 services/retail-design.html）
 - 室内与工装最终按面积、房龄 / 场地条件与改造范围核价，施工、主材、设备与制作费不含
 
-## 首页精选 11 个案例
+## 首页精选 13 个案例
 - 鼎沸火锅 品牌视觉与包装系统（火锅开店 · 品牌全案）：社区街边店要开进商场：门店、外卖与零售底料各说各话，新客只当它是「又一家火锅」。 → 一枚「沸腾」火纹徽章 + 朱红 / 米白 / 炭黑系统，一套语言覆盖菜单、门头、围裙与可带走的底料零售装。｜https://baizesheji.com/cases/hotpot-brand.html
 - 山野咖啡 品牌形象片提案 · 01'00"（咖啡品牌 · 品牌形象片）：包装已经会说话，品牌却还没有一条能解释「这杯咖啡为什么值得等」的影片。 → 以「萃取」为线索的 60 秒概念短片：微距、逆光与蒸汽把一杯浓缩拍成小仪式，并切出 3 条 15 秒竖版。｜https://baizesheji.com/cases/coffee-film.html
 - 炙夜烧烤 品牌识别与夜宵季物料（烧烤夜宵 · 品牌识别）：炭火味很足，但包装、菜单与夜宵季物料各做各的，看不出是同一家店。 → 炭黑 + 牛皮纸 + 火星橙的识别系统，从包装到夜宵季物料一次统一。｜https://baizesheji.com/cases/bbq-brand.html
@@ -29,6 +29,8 @@
 - 栖云里 山间民宿 LOGO 与导视物料（山间民宿 · 品牌 LOGO）：民宿风景很好，标识却是风景照加一行手写字，印在房卡、木牌上完全不像一个品牌。 → 一枚「云里屋檐」线描符号 + 青绿 / 深灰配色，门牌、房卡、钥匙牌一眼统一，安静先于入住。｜https://baizesheji.com/cases/qiyunli-brand.html
 - 弦外 独立音乐工作室 LOGO 与视觉物料（独立音乐工作室 · 品牌 LOGO）：做的是克制高级的声音，用过的标志却是霓虹波形加耳机剪影，看上去像夜店而非工作室。 → 一枚深蓝底暖金点的「声波琴弦」圆形符号，配烫金工艺，唱片封套与名片一眼高级。｜https://baizesheji.com/cases/xianwai-brand.html
 - 青岚 高山茶 LOGO 与包装识别（高山茶 · 品牌 LOGO）：茶叶包装堆满书法、印章与山水插画，放在货架上像土特产，看不出海拔与气质。 → 一枚圆形「叶 · 山 · 云」线描符号 + 墨绿 / 米白配色，铁罐上一枚圆标就够，清雅可辨。｜https://baizesheji.com/cases/qinglan-brand.html
+- 山雾叙 高山云雾茶 LOGO 与包装（高山云雾茶 · 品牌 LOGO 与包装）：货架堆满书法、印章与山水插画，看着像土特产，喝不出海拔与风味。 → 一枚圆形「山峦云雾」线描徽记 + 墨绿 / 米白 / 哑金，礼盒与铁罐一枚徽记就够，安静高级。｜https://baizesheji.com/cases/shanwu-brand.html
+- 云岫茶事 生态茶园 LOGO 与 VI 系统（生态茶园 · 品牌 LOGO 与 VI）：散装茶袋只有茶名与产地，礼盒和门店各做各的，看不出山场与品质。 → 一枚「山峰茶垄」徽记 + 深墨绿 / 米白 + 烫哑金，礼盒、纸袋、茶罐连成一套，安静有分量。｜https://baizesheji.com/cases/yunxiu-brand.html
 
 ## 服务页面
 - 平面设计与品牌视觉全案：https://baizesheji.com/services/graphic-design.html
@@ -42,7 +44,7 @@
 - 何雍麟（视觉设计师）个人履历与作品集：https://baizesheji.com/designers/heyonglin.html
 - 全部案例档案：https://baizesheji.com/cases/index.html（分类子目录：cases/graphic.html、cases/video.html、cases/interior.html、cases/retail.html）
 
-## 案例档案（37，均为自研概念案例；按平面设计 / 视频制作 / 室内设计 / 工装空间 4 大类分目录）
+## 案例档案（39，均为自研概念案例；按平面设计 / 视频制作 / 室内设计 / 工装空间 4 大类分目录）
 - 鼎沸火锅 品牌视觉与包装系统（平面设计，自研概念案例 · 概念提案）：https://baizesheji.com/cases/hotpot-brand.html
 - 鼎沸火锅 概念美食 TVC 提案 · 00'30"（视频制作，自研概念短片 · AI 辅助创作）：https://baizesheji.com/cases/hotpot-film.html
 - 山野咖啡 品牌焕新与包装系统（平面设计，自研概念案例 · 概念提案）：https://baizesheji.com/cases/coffee-brand.html
@@ -80,6 +82,8 @@
 - 栖云里 山间民宿 LOGO 与导视物料（平面设计，自研概念案例 · 概念提案）：https://baizesheji.com/cases/qiyunli-brand.html
 - 弦外 独立音乐工作室 LOGO 与视觉物料（平面设计，自研概念案例 · 概念提案）：https://baizesheji.com/cases/xianwai-brand.html
 - 青岚 高山茶 LOGO 与包装识别（平面设计，自研概念案例 · 概念提案）：https://baizesheji.com/cases/qinglan-brand.html
+- 山雾叙 高山云雾茶 LOGO 与包装（平面设计，自研概念案例 · 概念提案）：https://baizesheji.com/cases/shanwu-brand.html
+- 云岫茶事 生态茶园 LOGO 与 VI 系统（平面设计，自研概念案例 · 概念提案）：https://baizesheji.com/cases/yunxiu-brand.html
 - 注：炙夜烧烤（夜场）与 NOVA 耳机（3D）样片含实拍 / 三维合成，不在全 AI 标准套餐内，同类需求可单独评估。
 
 ## Showreel
