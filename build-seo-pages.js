@@ -522,7 +522,7 @@ for (const p of ALL) {
 const CAT_PAGE = {
   graphic: {
     img: 'assets/images/pet-brand.webp',
-    lead: '平面设计子目录：从新店品牌全案、品牌焕新，到艺术节主视觉与宠物、护肤、数码、户外、香氛等消费品牌——每个案例都有独立档案页，首图之后依次是单独 LOGO、主视觉海报、VI 规范与物料成品图。',
+    lead: '平面设计子目录：从新店品牌全案、品牌焕新，到标识 LOGO 设计、艺术节主视觉，以及宠物、咖啡、茶、民宿、音乐工作室等新品牌——每个案例都有独立档案页，首图之后依次是单独 LOGO、主视觉海报、VI 规范与物料成品图。',
     focuses: ['品牌全案', 'LOGO / VI', '货架级包装', '菜单与海报', '门店与电商物料']
   },
   video: {
@@ -909,7 +909,7 @@ ${s.customPricing ? `<section class="seo-section" id="packages">
       no: '01 / GRAPHIC DESIGN', zh: '平面设计', en: 'GRAPHIC DESIGN',
       desc: '先找到品牌最该被记住的超级符号，再用模块化 VI 铺满包装、海报、菜单、门店与电商页面；从新店启动到品牌焕新，货架与门店都能一眼认出。',
       tags: ['超级符号', 'LOGO / VI', '货架级包装', '菜单与海报', '门店物料'],
-      cases: '12 个案例', cat: 'graphic'
+      cases: '17 个案例', cat: 'graphic'
     },
     {
       href: 'interior-design.html', img: 'interior-shanghai.webp', alt: '室内设计：上海静安 89㎡ 老房改造客厅效果图',
@@ -1045,8 +1045,8 @@ write('llms.txt', `# 白泽设计 · 白泽视觉 BAIZE VISUAL
 - 视频制作：15 秒竖版短视频、单条美食 TVC / 广告片、品牌传播片 / 多平台成片包（详见 services/video-production.html）
 - 室内设计：单空间改造方案、全屋住宅方案、效果图与软装清单（详见 services/interior-design.html）\n- 工装空间：门店空间方案、品牌空间一体化（详见 services/retail-design.html）\n- 室内与工装最终按面积、房龄 / 场地条件与改造范围核价，施工、主材、设备与制作费不含
 
-## 首页精选 6 个案例
-${ALL.filter((p) => ['hotpot-brand', 'bbq-brand', 'coffee-film', 'interior-esports', 'interior-shanghai', 'retail-hotpot'].includes(p.id)).map((p) => `- ${p.title} ${p.sub}（${p.scenario}）：${p.before} → ${p.after}｜${SITE}/${p.page}`).join('\n')}
+## 首页精选 11 个案例
+${ALL.filter((p) => ['hotpot-brand', 'bbq-brand', 'coffee-film', 'interior-esports', 'interior-shanghai', 'retail-hotpot', 'tuxi-brand', 'shanzhi-brand', 'qiyunli-brand', 'xianwai-brand', 'qinglan-brand'].includes(p.id)).map((p) => `- ${p.title} ${p.sub}（${p.scenario}）：${p.before} → ${p.after}｜${SITE}/${p.page}`).join('\n')}
 
 ## 服务页面
 - 平面设计与品牌视觉全案：${SITE}/services/graphic-design.html

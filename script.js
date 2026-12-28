@@ -405,6 +405,147 @@
      Project data & modal
      ------------------------------------------------------------------ */
   const PROJECTS = {
+
+    'tuxi-brand': {
+      index: 37,
+      category: 'graphic',
+      categoryLabel: '平面设计',
+      year: '2026',
+      title: '兔喜',
+      sub: '宠物烘焙 LOGO 与包装视觉',
+      image: 'assets/images/tuxi-brand.webp',
+      alt: '兔喜品牌视觉效果图：米白牛皮纸宠物零食自封袋印有兔子与麦穗图形，旁边是试吃小袋、木盖玻璃罐与橙色陶瓷碗装骨头饼干',
+      gallery: [
+        { image: 'assets/images/tuxi-brand.webp', alt: '兔喜品牌视觉效果图：印有兔子麦穗标志的米白零食袋、试吃小袋、木盖玻璃罐与橙色陶瓷碗装骨头饼干', caption: '01 · 品牌视觉效果图' },
+        { image: 'assets/images/tuxi-logo.webp', alt: '兔喜 LOGO 规范图：兔子抱麦穗超级符号、中英文字标、单色反白与方形徽记', caption: '02 · 单独 LOGO 与标识组合' },
+        { image: 'assets/images/tuxi-poster.webp', alt: '兔喜品牌主视觉海报：暖橙底白色兔子符号与「手作一口，毛孩子都爱」大字', caption: '03 · 品牌主视觉海报' },
+        { image: 'assets/images/tuxi-materials.webp', alt: '兔喜包装与门店物料：名片、封口贴、吊牌、圆形贴纸与社媒模板', caption: '04 · 包装与门店物料' }
+      ],
+      services: ['LOGO 设计', '超级符号', '包装延展', '电商视觉'],
+      challenge:
+        '宠物零食货架上挤满了卡通猫狗与「天然」「手作」的字样，兔喜想用一枚能注册、印在袋子上也不糊的图形，让「给毛孩子的手作烘焙」被一眼认出，而不是靠堆满包装的文字去解释。',
+      approach:
+        '我们从品牌名里的「兔」与「喜」入手，把一只闭眼微笑的兔子与一束麦穗合成一枚圆润的线描符号：兔子是陪伴，麦穗是天然食材。暖橙负责食欲、深棕负责信任；标志、中英文字标与方形徽记三件套统一之后，再延展到自封袋、封口贴、吊牌与社媒模板，整套包装只靠一枚符号就能被记住。',
+      deliverables: [
+        '品牌标识与「兔子抱麦穗」超级符号',
+        '中英文字标与方形社媒徽记',
+        '零食自封袋与试吃小袋版式',
+        '封口贴 / 吊牌 / 圆形贴纸',
+        '社媒与电商主图模板'
+      ]
+    },
+    'shanzhi-brand': {
+      index: 38,
+      category: 'graphic',
+      categoryLabel: '平面设计',
+      year: '2026',
+      title: '山止咖啡',
+      sub: '精品咖啡 LOGO 与包装系统',
+      image: 'assets/images/shanzhi-brand.webp',
+      alt: '山止咖啡品牌视觉效果图：墨绿色咖啡豆袋印有双峰与咖啡豆图形，旁边是挂耳小盒、深青色陶瓷杯与散落咖啡豆，背景是晨雾山峦',
+      gallery: [
+        { image: 'assets/images/shanzhi-brand.webp', alt: '山止咖啡品牌视觉效果图：墨绿咖啡豆袋、挂耳小盒、手冲咖啡与咖啡豆置于岩石台面，背景晨雾山峦', caption: '01 · 品牌视觉效果图' },
+        { image: 'assets/images/shanzhi-logo.webp', alt: '山止咖啡 LOGO 规范图：双峰与咖啡豆超级符号、中英文字标、单色反白与方形徽记', caption: '02 · 单独 LOGO 与标识组合' },
+        { image: 'assets/images/shanzhi-poster.webp', alt: '山止咖啡品牌主视觉海报：墨绿底白色山峰符号与「山高路远，一杯即止」大字', caption: '03 · 品牌主视觉海报' },
+        { image: 'assets/images/shanzhi-materials.webp', alt: '山止咖啡包装与门店物料：名片、封口贴、吊牌、圆形贴纸与社媒模板', caption: '04 · 包装与门店物料' }
+      ],
+      services: ['LOGO 设计', '品牌识别', '咖啡包装', '门店物料'],
+      challenge:
+        '精品咖啡越来越像：不是手写英文，就是咖啡豆加叶子。山止主打高山手冲，「山」既是产地也是心气，它需要一枚不像咖啡馆、更像山本身的标识，把「安静克制」做出来。',
+      approach:
+        '我们把两座山峰的轮廓与一颗咖啡豆叠合成一枚墨绿线描符号：山是海拔与产地，豆是杯中事，山形的两笔与咖啡豆的中缝共用同一条线——远看是山，近看是豆。墨绿单色贯穿，靠米白留白与清晰网格出质感，再延展到豆袋、挂耳盒、杯垫与海报。',
+      deliverables: [
+        '品牌标识与「山形咖啡豆」超级符号',
+        '中英文字标与方形社媒徽记',
+        '咖啡豆袋与挂耳盒版式',
+        '封口贴 / 杯垫 / 吊牌',
+        '社媒与电商主图模板'
+      ]
+    },
+    'qiyunli-brand': {
+      index: 39,
+      category: 'graphic',
+      categoryLabel: '平面设计',
+      year: '2026',
+      title: '栖云里',
+      sub: '山间民宿 LOGO 与导视物料',
+      image: 'assets/images/qiyunli-brand.webp',
+      alt: '栖云里品牌视觉效果图：木质地台房卡牌与米白欢迎卡印有云朵屋檐图形，旁边是黄铜钥匙流苏、青瓷茶杯与亚麻布巾，窗外云雾山景',
+      gallery: [
+        { image: 'assets/images/qiyunli-brand.webp', alt: '栖云里品牌视觉效果图：印有云朵屋檐标志的木牌与欢迎卡、黄铜钥匙、青瓷茶杯与亚麻布巾置于原木台面', caption: '01 · 品牌视觉效果图' },
+        { image: 'assets/images/qiyunli-logo.webp', alt: '栖云里 LOGO 规范图：云朵屋檐弯月超级符号、中英文字标、单色反白与方形徽记', caption: '02 · 单独 LOGO 与标识组合' },
+        { image: 'assets/images/qiyunli-poster.webp', alt: '栖云里品牌主视觉海报：青绿底白色云朵符号与「住进云里，睡个好觉」大字', caption: '03 · 品牌主视觉海报' },
+        { image: 'assets/images/qiyunli-materials.webp', alt: '栖云里民宿物料：房卡、门牌吊牌、封口贴、圆形贴纸与社媒模板', caption: '04 · 民宿物料与导视' }
+      ],
+      services: ['LOGO 设计', '民宿品牌识别', '导视与门牌', '房卡与物料'],
+      challenge:
+        '山间民宿的卖点是云海与慢生活，但大多数民宿的标识只是把风景照印上门牌。栖云里想要一个能在木牌、房卡、钥匙牌上刻出来的简洁线描图形，让人还没入住就先感到安静。',
+      approach:
+        '我们把一朵云、一道人字屋檐与一弯月牙叠成同一根线：屋檐从云里长出来，月牙是山里的夜。青绿对应山雾，深灰对应木与瓦；线条细而圆润，刻在木头上、烫在卡纸上都清楚。标识之外只配一句「住进云里，睡个好觉」，其余留白交给山。',
+      deliverables: [
+        '品牌标识与「云朵屋檐」超级符号',
+        '中英文字标与方形社媒徽记',
+        '门牌 / 房卡 / 钥匙牌形制',
+        '欢迎卡与导视物料',
+        '社媒与预订平台主图模板'
+      ]
+    },
+    'xianwai-brand': {
+      index: 40,
+      category: 'graphic',
+      categoryLabel: '平面设计',
+      year: '2026',
+      title: '弦外',
+      sub: '独立音乐工作室 LOGO 与视觉物料',
+      image: 'assets/images/xianwai-brand.webp',
+      alt: '弦外品牌视觉效果图：深蓝色唱片封套与品牌册烫金印有声波琴弦圆形标志，旁边是深蓝名片、黑金耳机与黑胶唱机',
+      gallery: [
+        { image: 'assets/images/xianwai-brand.webp', alt: '弦外品牌视觉效果图：深蓝唱片封套与品牌册上的金色声波琴弦标识、深蓝名片、黑金耳机与黑胶唱机', caption: '01 · 品牌视觉效果图' },
+        { image: 'assets/images/xianwai-logo.webp', alt: '弦外 LOGO 规范图：声波琴弦圆形超级符号、中英文字标、单色反白与方形徽记', caption: '02 · 单独 LOGO 与标识组合' },
+        { image: 'assets/images/xianwai-poster.webp', alt: '弦外品牌主视觉海报：深蓝底白色声波符号与「弦外之音，余韵自长」大字', caption: '03 · 品牌主视觉海报' },
+        { image: 'assets/images/xianwai-materials.webp', alt: '弦外音乐工作室物料：唱片封套、名片、吊牌、圆形贴纸与社媒模板', caption: '04 · 物料与周边' }
+      ],
+      services: ['LOGO 设计', '音乐厂牌视觉', '唱片封套', '名片与周边'],
+      challenge:
+        '独立音乐工作室最怕「像夜店」——霓虹、波形、耳机堆在一起反而廉价。弦外做的是克制的声音美学，需要的是一枚像乐器、也像声场的几何标志，安静但有分量。',
+      approach:
+        '我们把琴弦与声波放进同一个圆：中间是几根竖直的琴弦和音符点，两侧是对称衰减的声波柱，合起来是一枚唱片，也是一只耳朵。深蓝打底，暖金只留给弦上的点，像夜里一点余音。图形与字标保持等线宽，延展到唱片封套、名片、贴纸都只需单色加金。',
+      deliverables: [
+        '品牌标识与「声波琴弦」超级符号',
+        '中英文字标与方形社媒徽记',
+        '唱片封套与品牌册版式',
+        '名片 / 贴纸 / 吊牌周边',
+        '社媒与歌单封面模板'
+      ]
+    },
+    'qinglan-brand': {
+      index: 41,
+      category: 'graphic',
+      categoryLabel: '平面设计',
+      year: '2026',
+      title: '青岚',
+      sub: '高山茶 LOGO 与包装识别',
+      image: 'assets/images/qinglan-brand.webp',
+      alt: '青岚品牌视觉效果图：墨绿色茶叶铁罐印有圆形叶片山水线描标志，旁边是玻璃公道杯、白瓷品茗杯与小茶罐，背景竹帘与晨雾山色',
+      gallery: [
+        { image: 'assets/images/qinglan-brand.webp', alt: '青岚品牌视觉效果图：墨绿茶叶铁罐上的圆形叶片山水标识、玻璃公道杯、白瓷品茗杯与小茶罐置于石面', caption: '01 · 品牌视觉效果图' },
+        { image: 'assets/images/qinglan-logo.webp', alt: '青岚 LOGO 规范图：圆形叶片山水超级符号、中英文字标、单色反白与方形徽记', caption: '02 · 单独 LOGO 与标识组合' },
+        { image: 'assets/images/qinglan-poster.webp', alt: '青岚品牌主视觉海报：墨绿底白色叶片符号与「一盏青岚，半山云雾」大字', caption: '03 · 品牌主视觉海报' },
+        { image: 'assets/images/qinglan-materials.webp', alt: '青岚茶叶包装与物料：名片、封口贴、吊牌、圆形贴纸与社媒模板', caption: '04 · 茶叶包装与物料' }
+      ],
+      services: ['LOGO 设计', '茶叶包装', '东方视觉', '电商与社媒'],
+      challenge:
+        '茶叶品牌最容易陷入两种套路：传统水墨印章，或者极简英文字母。青岚的茶来自高山云雾，需要一枚既有东方意境、又能印在铁罐与小袋上不糊的圆形符号。',
+      approach:
+        '在圆里画一片叶子、两道山脊和三缕云气：叶子是茶，山脊是海拔，曲线是雾。所有元素用同一粗细的墨绿线条勾出，圆既像盖碗俯视，也像一枚茶印。墨绿、米白与浅灰定下青雅基调，包装不堆字，只留圆标、茶名与一句「一盏青岚，半山云雾」。',
+      deliverables: [
+        '品牌标识与圆形「叶 · 山 · 云」超级符号',
+        '中英文字标与方形社媒徽记',
+        '茶叶铁罐与自封袋版式',
+        '封口贴 / 吊牌 / 圆形贴纸',
+        '社媒与电商主图模板'
+      ]
+    },
     'hotpot-brand': {
       index: 1,
       category: 'graphic',
@@ -1297,6 +1438,37 @@
      Enriched case details: specs, highlights, delivery notes & related cases
      ------------------------------------------------------------------ */
   const DETAIL_EXTRAS = {
+
+    'tuxi-brand': {
+      specs: [['行业', '宠物消费 · 手作宠物烘焙'], ['客户类型', '新品牌首店 / 电商起步'], ['项目周期', '3 周'], ['交付规格', '印刷 CMYK + 电商主图']],
+      highlights: ['把兔子与麦穗合成一枚闭眼微笑的线描符号，一眼读懂「宠物 + 手作烘焙」', '暖橙负责食欲、深棕负责信任，两色印刷就能撑起整条包装', '符号、字标、方形徽记三件套，袋装、贴纸、头像统一识别'],
+      deliveryNote: '附自封袋刀版、贴纸尺寸与烫金 / 覆膜工艺建议，新口味只需替换口味标签。',
+      related: ['pet-brand', 'bakery-brand']
+    },
+    'shanzhi-brand': {
+      specs: [['行业', '餐饮 · 精品咖啡'], ['客户类型', '高山手冲 / 自有烘焙'], ['项目周期', '3 周'], ['交付规格', '印刷 CMYK + 电商主图']],
+      highlights: ['两座山峰与一颗咖啡豆共用一条线：远看是山，近看是豆', '墨绿单色 + 米白留白，安静克制的精品咖啡气质', '豆袋、挂耳盒、杯垫共用一套网格，换豆种不换版式'],
+      deliveryNote: '附豆袋刀版、标签模切尺寸与专色印刷建议，不同海拔豆种按标签色区分。',
+      related: ['coffee-brand', 'qinglan-brand']
+    },
+    'qiyunli-brand': {
+      specs: [['行业', '文旅 · 山间设计师民宿'], ['客户类型', '山居民宿升级'], ['项目周期', '3 周'], ['交付规格', '木刻 / 印刷 / 烫金']],
+      highlights: ['云朵、屋檐与月牙共用一条线：屋檐从云里长出，月牙是山里的夜', '青绿对应山雾、深灰对应木瓦，线描细而圆润，木刻与烫金都清晰', '一套图形延展到门牌、房卡、钥匙牌与布草刺绣'],
+      deliveryNote: '附门牌木刻尺寸、房卡烫金建议与布草刺绣线稿，方便山居现场施工。',
+      related: ['fragrance-brand', 'shanzhi-brand']
+    },
+    'xianwai-brand': {
+      specs: [['行业', '文化娱乐 · 独立音乐制作'], ['客户类型', '独立工作室 / 厂牌'], ['项目周期', '3 周'], ['交付规格', '印刷 CMYK + 烫金 + 电子屏']],
+      highlights: ['琴弦与声波合为同一枚圆形符号，像唱片也像一只耳朵', '深蓝 + 暖金点缀，甩掉夜店霓虹感，安静但有分量', '单色 + 烫金即可落地，封套、名片、贴纸共用一套版式'],
+      deliveryNote: '附封套刀版、烫金区域示意与社媒歌单封面模板，单曲发行可快速套用。',
+      related: ['festival-poster', 'nova-headphones']
+    },
+    'qinglan-brand': {
+      specs: [['行业', '食品饮料 · 高山茶'], ['客户类型', '高山云雾茶 / 自有茶园'], ['项目周期', '3 周'], ['交付规格', '印刷 CMYK + 铁罐印铁']],
+      highlights: ['圆里画一片叶、两道山脊、三缕云气：像盖碗，也像茶印', '墨绿单色线描，铁罐与自封袋上不糊，成本也压得住', '留白版式只留圆标、茶名与一句话，气质清雅不堆字'],
+      deliveryNote: '附铁罐印铁尺寸、自封袋刀版与烫哑金建议，不同茶类按标签色带区分。',
+      related: ['shanzhi-brand', 'milk-tea-brand']
+    },
     'hotpot-brand': {
       specs: [['行业', '餐饮 · 川渝火锅'], ['客户类型', '商场新店 / 零售底料'], ['项目周期', '4 周'], ['交付规格', '印刷 CMYK + 社媒切图']],
       highlights: ['把沸腾红油与九宫格秩序提炼成「旋涡火纹」徽章，门店与零售装共用一套图形', '大字标与方言短句负责热闹，锅底分级与食材图标负责点单效率', '底料零售装延展到礼盒与外卖贴纸，让堂食之外也能带品牌回家'],
@@ -1499,9 +1671,40 @@
   /* 案例证据与买家场景（CASE_META）
      - scenario: 买家场景，用于首页推荐与案例页说明
      - before / after: 从什么状态到什么结果（自研概念案例的设定起点与产出）
-     - featured: 首页默认只展示 6 个最强精选，其余可展开或按业务筛选
+     - featured: 首页默认只展示精选案例（featured: true），其余可展开或按业务筛选
      站内案例均为自研概念案例 / AI 辅助创作样片，用于展示方法与交付标准。 */
   const CASE_META = {
+
+    'tuxi-brand': {
+      featured: true,
+      scenario: '宠物烘焙 · 品牌 LOGO',
+      before: '想做宠物零食，手里却只有一堆卡通猫狗素材：没有一个能注册商标、印在袋子上也不糊的符号。',
+      after: '一枚「兔子抱麦穗」线描符号 + 暖橙 / 深棕配色，从 LOGO 到自封袋、贴纸、社媒头像一套认得出。'
+    },
+    'shanzhi-brand': {
+      featured: true,
+      scenario: '精品咖啡 · 品牌 LOGO',
+      before: '主打高山手冲，却和别家咖啡馆一样用着咖啡豆加英文手写体，说不出「山」在哪里。',
+      after: '一枚墨绿「山形咖啡豆」符号 + 克制的留白网格，从豆袋到杯垫都像来自同一座山。'
+    },
+    'qiyunli-brand': {
+      featured: true,
+      scenario: '山间民宿 · 品牌 LOGO',
+      before: '民宿风景很好，标识却是风景照加一行手写字，印在房卡、木牌上完全不像一个品牌。',
+      after: '一枚「云里屋檐」线描符号 + 青绿 / 深灰配色，门牌、房卡、钥匙牌一眼统一，安静先于入住。'
+    },
+    'xianwai-brand': {
+      featured: true,
+      scenario: '独立音乐工作室 · 品牌 LOGO',
+      before: '做的是克制高级的声音，用过的标志却是霓虹波形加耳机剪影，看上去像夜店而非工作室。',
+      after: '一枚深蓝底暖金点的「声波琴弦」圆形符号，配烫金工艺，唱片封套与名片一眼高级。'
+    },
+    'qinglan-brand': {
+      featured: true,
+      scenario: '高山茶 · 品牌 LOGO',
+      before: '茶叶包装堆满书法、印章与山水插画，放在货架上像土特产，看不出海拔与气质。',
+      after: '一枚圆形「叶 · 山 · 云」线描符号 + 墨绿 / 米白配色，铁罐上一枚圆标就够，清雅可辨。'
+    },
     'hotpot-brand': {
       featured: true,
       scenario: '火锅开店 · 品牌全案',
