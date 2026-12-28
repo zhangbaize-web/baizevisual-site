@@ -92,7 +92,7 @@ function siteHeader(prefix = '', active = '') {
               <span class="nav__drop__num">${num}</span>
             </a>${chips}`;
             }).join('\n            ')}
-            <a class="nav__drop__all" role="menuitem" href="${P}cases/index.html">查看全部 37 个案例 <span aria-hidden="true">↗</span></a>
+            <a class="nav__drop__all" role="menuitem" href="${P}cases/index.html">查看全部 39 个案例 <span aria-hidden="true">↗</span></a>
           </div>
         </div>
 
@@ -126,7 +126,7 @@ function mobileMenu(prefix = '', active = '') {
   const subs = {
     about: [['about.html#origin', '品牌故事'], ['about.html#idea', '理念与手记'], ['about.html#founder', '主理人 & 设计师'], ['about.html#process', '合作流程'], ['faq.html', '常见问题']],
     services: [['services/graphic-design.html', '平面设计'], ['services/interior-design.html', '室内设计'], ['services/retail-design.html', '工装空间'], ['services/video-production.html', '视频制作'], ['packages.html', '业务表']],
-    work: [['cases/graphic.html', '平面设计 17'], ['cases/video.html', '视频制作 08'], ['cases/interior.html', '室内设计 09'], ['cases/retail.html', '工装空间 03'], ['cases/index.html', '全部 37 个案例']]
+    work: [['cases/graphic.html', '平面设计 19'], ['cases/video.html', '视频制作 08'], ['cases/interior.html', '室内设计 09'], ['cases/retail.html', '工装空间 03'], ['cases/index.html', '全部 39 个案例']]
   };
   let i = 0;
   const body = links.map(([href, zh, en]) => {
