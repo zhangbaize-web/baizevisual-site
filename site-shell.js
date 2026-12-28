@@ -1,6 +1,6 @@
 /* ==========================================================================
    白泽视觉 · 共享站点外壳（页头 / 移动端菜单 / 页尾 CTA / 主站页脚）
-   所有页面（首页、关于、价格表、业务、案例、FAQ）共用同一套导航与页脚，
+   所有页面（首页、关于、业务表、业务、案例、FAQ）共用同一套导航与页脚，
    主菜单点击进落地页，悬停 / 聚焦展开二级子按钮，再跳转到对应子页面。
    ========================================================================== */
 'use strict';
@@ -72,7 +72,7 @@ function siteHeader(prefix = '', active = '') {
               <span class="nav__drop__text"><b>0${i + 1} ${b}</b><em>${em}</em></span>
               <span class="nav__drop__num">${num}</span>
             </a>`).join('\n            ')}
-            <a class="nav__drop__all" role="menuitem" href="${U('packages.html')}">查看价格表与参考起价 <span aria-hidden="true">↗</span></a>
+            <a class="nav__drop__all" role="menuitem" href="${U('packages.html')}">查看业务表与套餐内容 <span aria-hidden="true">↗</span></a>
           </div>
         </div>
 
@@ -96,7 +96,7 @@ function siteHeader(prefix = '', active = '') {
           </div>
         </div>
 
-        <a class="${cls('packages')}" href="${P}packages.html">价格表</a>
+        <a class="${cls('packages')}" href="${P}packages.html">业务表</a>
       </nav>
 
       <div class="site-header__actions">
@@ -118,14 +118,14 @@ function mobileMenu(prefix = '', active = '') {
     ['about.html', '关于我们', 'ABOUT'],
     ['services/index.html', '业务范围', 'SERVICES'],
     ['cases/index.html', '精选案例', 'WORK'],
-    ['packages.html', '价格表', 'PRICING'],
+    ['packages.html', '业务表', 'BUSINESS'],
     ['faq.html', '常见问题', 'FAQ'],
     ['index.html#contact', '联系我们', 'CONTACT']
   ];
   const keyOf = (href) => href.includes('index.html#') ? 'contact' : href.startsWith('about') ? 'about' : href.startsWith('services') ? 'services' : href.startsWith('cases') ? 'work' : href.startsWith('packages') ? 'packages' : href.startsWith('index.html') ? 'home' : '';
   const subs = {
     about: [['about.html#origin', '品牌故事'], ['about.html#idea', '理念与手记'], ['about.html#founder', '主理人 & 设计师'], ['about.html#process', '合作流程'], ['faq.html', '常见问题']],
-    services: [['services/graphic-design.html', '平面设计'], ['services/interior-design.html', '室内设计'], ['services/retail-design.html', '工装空间'], ['services/video-production.html', '视频制作'], ['packages.html', '价格表']],
+    services: [['services/graphic-design.html', '平面设计'], ['services/interior-design.html', '室内设计'], ['services/retail-design.html', '工装空间'], ['services/video-production.html', '视频制作'], ['packages.html', '业务表']],
     work: [['cases/graphic.html', '平面设计 12'], ['cases/video.html', '视频制作 08'], ['cases/interior.html', '室内设计 09'], ['cases/retail.html', '工装空间 03'], ['cases/index.html', '全部 32 个案例']]
   };
   let i = 0;
@@ -213,7 +213,7 @@ function siteFooter(prefix = '') {
         <nav class="footer__nav" aria-label="页脚导航">
           <a href="${U('about.html')}">关于白泽视觉</a>
           <a href="${U('about.html#founder')}">主理人 &amp; 设计师</a>
-          <a href="${U('packages.html')}">价格表与起价</a>
+          <a href="${U('packages.html')}">业务表与套餐</a>
           <a href="${U('services/index.html')}">业务范围</a>
           <a href="${U('services/graphic-design.html')}">平面设计服务</a>
           <a href="${U('services/video-production.html')}">视频制作服务</a>

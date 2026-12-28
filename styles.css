@@ -7876,7 +7876,7 @@ body.is-locked .inquiry-widget {
   color: var(--muted);
 }
 
-/* 首页：价格速览（4 类产出各一张，点进价格表页看完整 11 行） */
+/* 首页：价格速览（4 类产出各一张，点进业务表页看完整 11 行） */
 .pkg-teaser {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -8061,7 +8061,7 @@ body.is-locked .inquiry-widget {
   font-weight: 900;
 }
 
-/* 价格表页：被 ?id= 选中的套餐行高亮 */
+/* 业务表页：被 ?id= 选中的套餐行高亮 */
 .price-row.is-selected {
   position: relative;
   background: rgba(184, 58, 43, 0.07);

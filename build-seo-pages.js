@@ -106,7 +106,6 @@ const PACKAGES = [
     no: '01',
     name: '新店视觉启动包',
     fit: '准备开业的新店（单店 / 首店）',
-    price: '¥6,800',
     cycle: '2–3 周',
     revision: '2 轮（方向确认后 1 轮集中修改 + 交付前 1 轮细节微调）',
     includes: ['超级符号 + LOGO / VI 基础：一个能被记住的记忆符号，标志、标准字、标准色、辅助图形与基础规范', '会卖货的菜单 1 套：按点单动线排版，含品类分级、招牌标注与价格版式', '货架级包装 / 开业物料 3–5 件：外卖袋、贴纸、杯套、围裙、门头等选 3 类', '开业海报 1 张 + 社媒模板 3 张 + 基础印刷工艺建议'],
@@ -117,7 +116,6 @@ const PACKAGES = [
     no: '02',
     name: '新品上市传播包',
     fit: '有新品或营销节点的消费品牌',
-    price: '¥9,800',
     cycle: '2–3 周',
     revision: '2 轮（主视觉确认后 1 轮集中修改 + 成片交付前 1 轮细节微调）',
     includes: ['新品主视觉 1 套：超级符号延展的横版 + 竖版，适配门店屏与线上', '社媒图 6–9 张：方图 / 竖图按平台裁切', '15 秒竖版短视频 1 条：Seedance 2.6 影视级全 AI 制作，分镜、AI 影像生成、电影感调色、字幕与原生音效，无需出镜', '封面、投放文案与首屏 3 秒钩子建议'],
@@ -128,7 +126,6 @@ const PACKAGES = [
     no: '03',
     name: '品牌焕新 / 单条美食 TVC',
     fit: '老店升级，或已有明确视频需求',
-    price: '¥12,800 起（焕新）· ¥18,800 起（TVC）',
     cycle: '焕新 3–4 周 · 单条 TVC 2–3 周',
     revision: '2 轮（方向 / 分镜确认后 1 轮集中修改 + 交付前 1 轮细节微调）',
     includes: ['品牌焕新：品牌诊断（现有视觉与触点梳理）+ 超级符号与核心识别焕新（LOGO / 色彩 / 字体 / 版式整体或局部）+ 高频物料 3–5 件', '单条美食 TVC：创意脚本与分镜 + Seedance 2.6 影视级 AI 影像（美食微距、蒸汽与慢镜氛围，4K 10-bit，无需出镜与实拍）', 'TVC 成片：15 / 30 秒主片 + 2 条竖版切片，含电影感调色、原生拟音配乐与字幕'],
@@ -144,7 +141,7 @@ const SERVICE_PACKAGES = {
     {
       id: 'brand-refresh', no: '03', name: '品牌焕新', type: '品牌焕新（诊断 + 识别升级）',
       fit: '老店升级、视觉体系梳理',
-      price: '¥12,800 起', cycle: '3–4 周',
+      cycle: '3–4 周',
       revision: '2 轮（方向确认后 1 轮集中修改 + 交付前 1 轮细节微调）',
       includes: ['品牌诊断：现有视觉与门店 / 外卖 / 社媒触点梳理，找出记忆点缺口', '超级符号 + 核心识别焕新：一个主记忆符号，LOGO、标准色、字体与版式整体或局部升级', '货架级高频物料 3–5 件：菜单、包装、门头、海报等按实际触点选用', '新版模块化视觉应用规范 1 份，便于后续延展'],
       excludes: '门店空间设计、实拍摄影、印刷制作费、媒介投放费',
@@ -155,7 +152,7 @@ const SERVICE_PACKAGES = {
     {
       id: 'short-video', no: '01', name: '15 秒竖版短视频', type: '视频制作 / 商业广告片',
       fit: '新品上新、社媒投放、门店屏轮播',
-      price: '¥4,800 起', cycle: '1–2 周',
+      cycle: '1–2 周',
       revision: '2 轮（脚本 / 分镜确认后 1 轮 + 成片交付前 1 轮细节微调）',
       includes: ['15 秒竖版成片 1 条（9:16，适配抖音 / 小红书 / 视频号）', 'Seedance 2.6 影视级全 AI 制作：创意脚本、分镜、AI 影像生成、电影感调色、字幕与原生音效，无需出镜与实拍', '封面与首屏 3 秒钩子建议'],
       excludes: '真人实拍与出镜、达人投放与媒介预算、三维特效',
@@ -164,7 +161,7 @@ const SERVICE_PACKAGES = {
     {
       id: 'food-tvc', no: '02', name: '单条美食 TVC / 广告片', type: '单条美食 TVC / 广告片',
       fit: '品牌主片、门店投放、招商与外卖首页',
-      price: '¥18,800 起', cycle: '2–3 周（全 AI 制作，无需拍摄日）',
+      cycle: '2–3 周（全 AI 制作，无需拍摄日）',
       revision: '2 轮（方向 / 分镜确认后 1 轮集中修改 + 交付前 1 轮细节微调）',
       includes: ['创意脚本与分镜 + Seedance 2.6 影视级 AI 影像（美食微距、蒸汽与慢镜氛围，4K 10-bit，无需本人出镜、无需实拍）', '15 / 30 秒主片 1 条，含剪辑、电影感调色、原生拟音配乐与字幕', '竖版切片 2 条，适配社媒与门店屏'],
       excludes: '媒介投放费、真人实拍与出镜、三维动画与复杂特效',
@@ -173,7 +170,7 @@ const SERVICE_PACKAGES = {
     {
       id: 'brand-film', no: '03', name: '品牌传播片 / 多平台成片包', type: '视频制作 / 商业广告片',
       fit: '品牌形象升级、多平台同步投放',
-      price: '¥28,800 起', cycle: '3–4 周（全 AI 制作，无需拍摄日）',
+      cycle: '3–4 周（全 AI 制作，无需拍摄日）',
       revision: '2 轮（脚本与分镜确认后 1 轮集中修改 + 交付前 1 轮细节微调）',
       includes: ['品牌脚本、分镜与 Seedance 2.6 影视级 AI 影像（门店场景、产品微距与氛围画面，单段最长 30 秒，无需出镜与实拍）', '30 秒主片 1 条 + 30 秒延展版（由两段 30 秒镜头组接，最长 60 秒），含电影感调色、原生音效配乐、字幕与基础动效', '多平台竖版切片 4 条 + 封面模板'],
       excludes: '媒介投放费、真人实拍与出镜、三维动画与复杂特效',
@@ -184,7 +181,7 @@ const SERVICE_PACKAGES = {
     {
       id: 'interior-room', no: '01', name: '单空间改造方案', type: '室内设计 / 单空间改造方案',
       fit: '电竞房 / 书房 / 儿童房 / 客厅单间改造',
-      price: '¥4,800 起', cycle: '1–2 周',
+      cycle: '1–2 周',
       revision: '2 轮（平面与风格确认后 1 轮集中修改 + 交付前 1 轮细节微调）',
       includes: ['单空间平面布置与动线建议', '该空间效果图 1–2 张（按视角计）', '材质色卡、灯光色温与基础照明建议', '收纳分格清单与预算结构'],
       excludes: '全屋设计、施工与主材、家电与软装采购',
@@ -193,7 +190,7 @@ const SERVICE_PACKAGES = {
     {
       id: 'interior-home', no: '02', name: '全屋住宅方案', type: '室内设计 / 全屋住宅方案',
       fit: '老房焕新 / 改善三居 / 新式公寓',
-      price: '¥12,800 起', cycle: '2–4 周',
+      cycle: '2–4 周',
       revision: '2 轮（平面动线确认后 1 轮集中修改 + 交付前 1 轮细节微调）',
       includes: ['现场复尺与全屋平面布置、动线优化', '客餐厅、卧室、餐厨等关键空间效果图', '全屋材质色卡、灯光分层与施工避坑提示', '通顶柜体分格、分区收纳清单与软装预算结构'],
       excludes: '施工、主材、定制柜体制作、软装采购',
@@ -202,7 +199,7 @@ const SERVICE_PACKAGES = {
     {
       id: 'interior-visual', no: '03', name: '效果图与软装清单', type: '室内设计 / 效果图与软装清单',
       fit: '已有平面方案，需要效果图或软装落地',
-      price: '¥2,800 起', cycle: '1 周',
+      cycle: '1 周',
       revision: '2 轮（视角与材质确认后 1 轮 + 交付前 1 轮细节微调）',
       includes: ['按已有平面方案出效果图（按空间张数计）', '材质与灯光核对，避免与现场条件冲突', '软装选型清单与预算结构建议'],
       excludes: '平面方案设计、施工与采购',
@@ -213,7 +210,7 @@ const SERVICE_PACKAGES = {
     {
       id: 'retail-store', no: '01', name: '门店空间方案', type: '工装空间 / 门店空间方案',
       fit: '餐饮 / 零售 / 茶饮单店',
-      price: '¥18,800 起', cycle: '2–4 周',
+      cycle: '2–4 周',
       revision: '2 轮（平面动线与门头方向确认后 1 轮 + 交付前 1 轮细节微调）',
       includes: ['店铺平面布置、座位规划与顾客动线', '门头立面与室内空间效果图', '商用材质色卡、灯光分层与耐用选型', '导视陈列基础落位与施工避坑提示'],
       excludes: '施工、消防报审、设备与制作费',
@@ -222,7 +219,7 @@ const SERVICE_PACKAGES = {
     {
       id: 'retail-brand', no: '02', name: '品牌空间一体化', type: '工装空间 / 品牌空间一体化',
       fit: '新品牌首店 / 连锁升级，平面与空间一起做',
-      price: '¥28,800 起', cycle: '4–6 周',
+      cycle: '4–6 周',
       revision: '2 轮（品牌与空间方向确认后 1 轮 + 交付前 1 轮细节微调）',
       includes: ['品牌 LOGO / VI 转译到空间的门头、材质与色彩规范', '门头立面、室内效果图与导视陈列全套落位', '包装、菜单、外卖物料与空间语言联动核对', '开幕物料清单与多店复制要点'],
       excludes: '施工、消防报审、设备与制作费',
@@ -384,7 +381,7 @@ for (const p of ALL) {
         </div>
         <div class="case-consult">
           <a class="btn btn--ink" href="../index.html?case=${p.id}#contact">咨询类似项目（已带入案例名） ↗</a>
-          <a class="link-arrow" href="../packages.html"><span>查看套餐与参考起价</span><i aria-hidden="true">→</i></a>
+          <a class="link-arrow" href="../packages.html"><span>查看业务套餐与交付内容</span><i aria-hidden="true">→</i></a>
         </div>
       </section>
 
@@ -600,8 +597,8 @@ for (const cat of CAT_ORDER) {
       <section class="seo-section">
         <div class="seo-section__head"><h2>相关服务</h2><span>RELATED SERVICE</span></div>
         <div class="svc-strip">
-          <a href="../services/${cat === 'graphic' ? 'graphic-design' : cat === 'video' ? 'video-production' : cat === 'interior' ? 'interior-design' : 'retail-design'}.html"><b>${CAT_LABEL[cat]}服务详情</b><span>交付清单与参考起价 →</span></a>
-          <a href="../packages.html"><b>价格表</b><span>四类产出的参考起价 →</span></a>
+          <a href="../services/${cat === 'graphic' ? 'graphic-design' : cat === 'video' ? 'video-production' : cat === 'interior' ? 'interior-design' : 'retail-design'}.html"><b>${CAT_LABEL[cat]}服务详情</b><span>交付清单与套餐内容 →</span></a>
+          <a href="../packages.html"><b>业务表</b><span>四类产出的套餐内容 →</span></a>
         </div>
       </section>
     </div>
@@ -614,7 +611,7 @@ for (const cat of CAT_ORDER) {
 {
   const canonical = `${SITE}/faq.html`;
   const title = '常见问题｜品牌设计、广告片与短视频的周期、报价与交付 - 白泽视觉';
-  const description = '白泽视觉常见问题：品牌设计、商业广告片的参考起价、制作周期、修改轮次、交付清单、付款方式、合同与发票、异地协作。参考起价 ¥4,800 起，可签合同、可开票。';
+  const description = '白泽视觉常见问题：品牌设计、商业广告片的套餐内容、制作周期、修改轮次、交付清单、付款方式、合同与发票、异地协作。可签合同、可开票。';
   const jsonld = {
     '@context': 'https://schema.org',
     '@graph': [crumbJson([['常见问题', canonical]], 'faq.html'), FAQ_JSON]
@@ -623,7 +620,7 @@ for (const cat of CAT_ORDER) {
   html += hero({
     kicker: 'FAQ / 常见问题',
     title: '合作之前，<em>你大概会问这些</em>',
-    lead: '这里把服务范围、套餐与参考起价、制作周期、修改轮次、交付标准、付款与开票一次说清楚。还有具体问题，直接提交需求单、发邮件或加微信；主创会在 1–2 个工作日内先回方向与范围，再给报价。',
+    lead: '这里把服务范围、业务套餐与交付内容、制作周期、修改轮次、交付标准、付款与开票一次说清楚。还有具体问题，直接提交需求单、发邮件或加微信；主创会在 1–2 个工作日内先回方向与范围，再给报价。',
     tags: [{ text: '平面设计报价', href: 'packages.html#pt-graphic' }, { text: '广告片周期', href: 'packages.html#pt-film' }, { text: '品牌设计', href: 'services/graphic-design.html' }],
     ghost: 'FAQ',
     crumb: crumbs([['常见问题', '']], 0),
@@ -657,7 +654,7 @@ const SERVICES = [
     lead: '白泽视觉（白泽设计）是一家广告传媒工作室，专做消费品牌的品牌设计与平面视觉：先找到品牌最该被记住的那个符号，再用模块化 VI 把它铺满包装、海报、菜单、门店与电商页面——顾客 3 秒认出你，店员与供应商照着用不跑偏，印刷厂拿到文件就能印。餐饮、宠物、护肤、数码音频、户外生活等品类都适用；Pantone 专色、烫金 UV、击凸与刀版只给建议、写进交付文件，印刷制作费不含。',
     tags: ['平面设计', '品牌设计', '超级符号', 'LOGO / VI 设计', '货架级包装设计', '海报与菜单设计', '门店物料', '印刷工艺落地'],
     ghost: 'GRAPHIC',
-    desc: '白泽视觉（白泽设计）是广告传媒工作室，专做品牌设计与平面视觉：用超级符号 + 模块化 VI 把包装、海报、菜单、门店与电商页面做成 3 秒能被认出、会转化的视觉；覆盖餐饮、宠物、护肤、数码音频、户外生活等领域，工艺与刀版建议写进交付文件（印刷制作费不含），参考起价 ¥6,800 起，12 个平面设计概念案例可查。',
+    desc: '白泽视觉（白泽设计）是广告传媒工作室，专做品牌设计与平面视觉：用超级符号 + 模块化 VI 把包装、海报、菜单、门店与电商页面做成 3 秒能被认出、会转化的视觉；覆盖餐饮、宠物、护肤、数码音频、户外生活等领域，工艺与刀版建议写进交付文件（印刷制作费不含），12 个平面设计概念案例可查。',
     cat: 'graphic',
     table: [
       ['超级符号与 VI', '品牌定位与口号、可被 3 秒记住的超级符号、LOGO 设计、标准色与字体规范、辅助图形、模块化应用规范'],
@@ -688,7 +685,7 @@ const SERVICES = [
     lead: '白泽视觉承接商业广告片、美食 TVC、品牌形象片、产品创意片与信息流短视频：不用搭棚、不用请演员、不用排拍摄日。你给产品图、卖点和要投的渠道，我们先出创意与分镜、用关键帧锁定画面风格，再用 Seedance 2.6 逐镜头生成、精修、调色、配音配乐；30 秒主片 + 竖版切片，2–3 周交付。单条最长 30 秒连续一镜到底、最高 4K 10-bit、10 多种语言原生对白与环境拟音、最多 50 路参考素材保持产品 / 角色 / Logo 一致；超过 30 秒的版本由多段镜头组接。',
     tags: ['商业广告片', 'AI 广告片', 'Seedance 2.6', '影视级 AI 视频', '4K 10-bit', '无需出镜', '美食 TVC', '品牌形象片', '产品短视频'],
     ghost: 'VIDEO',
-    desc: '白泽视觉用 Seedance 2.6 全 AI 制作商业广告片、美食 TVC、产品创意片、品牌形象片与信息流短视频：不搭棚、不请演员、不排拍摄日；单条最长 30 秒、4K 10-bit、原生对白与拟音，最多 50 路参考素材保持一致，交付主片与抖音 / 视频号 / 外卖平台竖版版本。参考起价：15 秒短视频 ¥4,800 起、单条美食 TVC ¥18,800 起。',
+    desc: '白泽视觉用 Seedance 2.6 全 AI 制作商业广告片、美食 TVC、产品创意片、品牌形象片与信息流短视频：不搭棚、不请演员、不排拍摄日；单条最长 30 秒、4K 10-bit、原生对白与拟音，最多 50 路参考素材保持一致，交付主片与抖音 / 视频号 / 外卖平台竖版版本。',
     cat: 'video',
     table: [
       ['商业广告片 / TVC', '30 秒品牌主片、新品上市广告、门店氛围与食欲感美食微距，以 Seedance 2.6 影视级模型生成'],
@@ -784,19 +781,18 @@ const SERVICES = [
 
 function renderPackages(list = PACKAGES, prefix = '../') {
   return `      <section class="seo-section" id="packages">
-        <div class="seo-section__head"><h2>套餐与参考起价</h2><span>PACKAGES</span></div>
+        <div class="seo-section__head"><h2>业务套餐与交付内容</h2><span>PACKAGES</span></div>
         <div class="seo-packages">
           ${list.map((p) => `<article class="seo-package">
             <div class="seo-package__top"><span>${p.no}</span><small>${esc(p.fit)}</small></div>
             <h3>${esc(p.name)}</h3>
-            <p class="seo-package__price">${esc(p.price)}</p>
             <dl class="seo-package__meta"><div><dt>周期</dt><dd>${esc(p.cycle)}</dd></div><div><dt>修改</dt><dd>${esc(p.revision)}</dd></div></dl>
             <ul>${p.includes.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
             <p class="seo-package__extra"><strong>不含</strong>${esc(p.excludes)}<br><strong>可加</strong>${esc(p.adds)}</p>
             <a class="seo-cta__btn" href="${prefix}index.html?package=${encodeURIComponent(p.name)}&amp;id=${encodeURIComponent(p.id)}#contact">用这个套餐询价 ↗</a>
           </article>`).join('')}
         </div>
-        <p class="seo-package-foot">以上均为参考起价，不含超出约定工作范围的加项；正式报价单会写明交付清单、排期、修改轮次、付款节点与合同 / 发票信息。预算有限可以先做最急需的一件，按范围报价。需要快速批量草稿或多语言版本时，可切 Seedance 2.6 Flash 并重新核价；超过 30 秒的主片由多段镜头组接，按范围报价。</p>
+        <p class="seo-package-foot">以上套餐按实际工作范围报价，不含超出约定工作范围的加项；正式报价单会写明交付清单、排期、修改轮次、付款节点与合同 / 发票信息。预算有限可以先做最急需的一件，按范围报价。需要快速批量草稿或多语言版本时，可切 Seedance 2.6 Flash 并重新核价；超过 30 秒的主片由多段镜头组接，按范围报价。</p>
         <div class="seo-assure" role="group" aria-label="下单前你会拿到">
           <p class="seo-assure__title">下单前，你会拿到这些</p>
           <div class="seo-assure__grid">
@@ -871,7 +867,7 @@ ${s.customPricing ? `<section class="seo-section" id="packages">
         <div>
           <div class="seo-section__head"><h2>周期与报价</h2><span>PRICING</span></div>
           <div class="seo-prose">
-            <p>项目按实际工作范围报价。本页对应套餐参考起价：${(SERVICE_PACKAGES[s.cat] || PACKAGES).map((p) => `${esc(p.name)} ${esc(p.price)}`).join('、')}。确认需求、投放渠道与预算范围后，会给出明确的报价单与排期表，写明交付清单、修改轮次与付款节点；可签合同、可开票，采用分阶段付款。</p>
+            <p>项目按实际工作范围报价。本页对应套餐：${(SERVICE_PACKAGES[s.cat] || PACKAGES).map((p) => esc(p.name)).join('、')}。确认需求、投放渠道与预算范围后，会给出明确的报价单与排期表，写明交付清单、修改轮次与付款节点；可签合同、可开票，采用分阶段付款。</p>
             <p>可先填写 <a href="../index.html#contact">项目咨询卡</a>提交需求（提交后拿到咨询编号，凭编号可在微信追进度）；主创会在 1–2 个工作日内先回方向与范围，再给报价。也可发邮件到 <a href="mailto:1466623341@qq.com">1466623341@qq.com</a> / 微信 BaiZeVisualStudio。</p>
             <p><a href="../faq.html">查看全部常见问题与报价说明 →</a></p>
           </div>
@@ -906,35 +902,35 @@ ${s.customPricing ? `<section class="seo-section" id="packages">
 {
   const canonical = `${SITE}/services/index.html`;
   const title = '业务范围｜设计（平面 / 室内 / 工装）× 视频（商业广告片）- 白泽视觉';
-  const description = '白泽视觉四条业务线：平面设计 ¥6,800 起、室内设计 ¥2,800 起、工装空间 ¥18,800 起、商业广告片 ¥4,800 起。设计从 LOGO、包装、菜单做到效果图、门头与导视，视频用 Seedance 2.6 全 AI 制作，不搭棚、不请演员、不出镜。可在同一团队一次交付。';
+  const description = '白泽视觉四条业务线：平面设计、室内设计、工装空间与商业广告片。设计从 LOGO、包装、菜单做到效果图、门头与导视，视频用 Seedance 2.6 全 AI 制作，不搭棚、不请演员、不出镜。可在同一团队一次交付。';
   const SVC_CARDS = [
     {
       href: 'graphic-design.html', img: 'hotpot-brand.webp', alt: '平面设计：鼎沸火锅品牌视觉效果图，底料包装、礼盒与铜锅红油锅底',
       no: '01 / GRAPHIC DESIGN', zh: '平面设计', en: 'GRAPHIC DESIGN',
       desc: '先找到品牌最该被记住的超级符号，再用模块化 VI 铺满包装、海报、菜单、门店与电商页面；从新店启动到品牌焕新，货架与门店都能一眼认出。',
       tags: ['超级符号', 'LOGO / VI', '货架级包装', '菜单与海报', '门店物料'],
-      price: '¥6,800 起', cases: '12 个案例', cat: 'graphic'
+      cases: '12 个案例', cat: 'graphic'
     },
     {
       href: 'interior-design.html', img: 'interior-shanghai.webp', alt: '室内设计：上海静安 89㎡ 老房改造客厅效果图',
       no: '02 / INTERIOR DESIGN', zh: '室内设计', en: 'INTERIOR DESIGN',
       desc: '按生活方式定制的住宅方案：老房焕新、改善三居、紧凑小三居，以及电竞房、新式公寓、侘寂奶油、轻法式、中古复古与意式深色，交付效果图、平面布置、材质灯光与收纳清单。',
       tags: ['老房焕新', '电竞房', '新式公寓', '多风格', '收纳与预算'],
-      price: '¥2,800 起', cases: '09 个案例', cat: 'interior'
+      cases: '09 个案例', cat: 'interior'
     },
     {
       href: 'retail-design.html', img: 'retail-hotpot.webp', alt: '工装空间：鼎沸火锅静安商场店空间效果图',
       no: '03 / COMMERCIAL SPACE', zh: '工装空间', en: 'COMMERCIAL SPACE',
       desc: '把已经做好的 LOGO、配色与包装语言转译成门头立面、招牌灯光、等位区、吧台、导视与陈列；先定消防、排烟、出餐与点单动线，再定材质灯光和打卡点。',
       tags: ['门店空间', '门头立面', '招牌与灯光', '动线规划', '导视陈列'],
-      price: '¥18,800 起', cases: '03 个案例', cat: 'retail'
+      cases: '03 个案例', cat: 'retail'
     },
     {
       href: 'video-production.html', img: 'coffee-film.webp', alt: '视频制作：山野咖啡品牌形象片画面，咖啡液体与杯身特写',
       no: '04 / VIDEO PRODUCTION', zh: '视频制作', en: 'VIDEO PRODUCTION',
       desc: '不用搭棚、不用请演员、不用排拍摄日。用 Seedance 2.6 把商业广告片、美食 TVC、品牌形象片与信息流短视频做出来：先出脚本分镜与关键帧，再逐镜生成、精修、调色与配音配乐。',
       tags: ['商业广告片', '美食 TVC', '品牌传播片', '15 秒竖版', 'Seedance 2.6'],
-      price: '¥4,800 起', cases: '08 个案例', cat: 'video'
+      cases: '08 个案例', cat: 'video'
     }
   ];
   const jsonld = {
@@ -976,21 +972,21 @@ ${s.customPricing ? `<section class="seo-section" id="packages">
               <h2>${c.zh}<span>${c.en}</span></h2>
               <p>${c.desc}</p>
               <div class="svc-card__tags">${c.tags.map((t) => `<span>${t}</span>`).join('')}</div>
-              <div class="svc-card__foot"><span>${c.price} · 查看服务详情</span><em>${c.cases} →</em></div>
+              <div class="svc-card__foot"><span>查看服务详情</span><em>${c.cases} →</em></div>
             </div>
           </a>`).join('')}
         </div>
       </section>
 
       <section class="seo-section">
-        <div class="seo-section__head"><h2>先把价格说清楚</h2><span>PRICING</span></div>
+        <div class="seo-section__head"><h2>先把业务说清楚</h2><span>BUSINESS</span></div>
         <div class="svc-strip">
-          <a href="../packages.html#pt-graphic"><b>平面设计价格表</b><span>¥6,800 起 · 3 档 →</span></a>
-          <a href="../packages.html#pt-interior"><b>室内设计价格表</b><span>¥2,800 起 · 3 档 →</span></a>
-          <a href="../packages.html#pt-retail"><b>工装空间价格表</b><span>¥18,800 起 · 2 档 →</span></a>
-          <a href="../packages.html#pt-film"><b>商业广告片价格表</b><span>¥4,800 起 · 3 档 →</span></a>
+          <a href="../packages.html#pt-graphic"><b>平面设计业务表</b><span>3 档 →</span></a>
+          <a href="../packages.html#pt-interior"><b>室内设计业务表</b><span>3 档 →</span></a>
+          <a href="../packages.html#pt-retail"><b>工装空间业务表</b><span>2 档 →</span></a>
+          <a href="../packages.html#pt-film"><b>商业广告片业务表</b><span>3 档 →</span></a>
         </div>
-        <p class="seo-package-foot">不同类别的产出各自做价格表，共 11 档，逐项写明参考起价、周期、修改轮次与交付内容；<a href="../packages.html">查看完整价格表与说明 →</a></p>
+        <p class="seo-package-foot">不同类别的产出各自做业务表，共 11 档，逐项写明交付内容、周期与修改轮次；<a href="../packages.html">查看完整业务表与说明 →</a></p>
       </section>
 
       <section class="seo-section">
@@ -1044,10 +1040,10 @@ write('llms.txt', `# 白泽设计 · 白泽视觉 BAIZE VISUAL
 - 室内设计：老房焕新、改善三居、电竞房、新式公寓、侘寂奶油、轻法式奶油、中古复古、意式深色等风格，效果图、平面布置与动线、材质色彩与灯光、收纳清单与预算结构（详见 services/interior-design.html）
 - 工装空间：门店空间与品牌一体化设计，门头立面与招牌灯光、店铺平面与动线、室内效果图、导视陈列落位（详见 services/retail-design.html）
 
-## 套餐与参考起价（按服务类型区分，按范围报价）
-- 平面设计：新店视觉启动包 ¥6,800 起、新品上市传播包 ¥9,800 起、品牌焕新 ¥12,800 起（详见 services/graphic-design.html）
-- 视频制作：15 秒竖版短视频 ¥4,800 起、单条美食 TVC / 广告片 ¥18,800 起、品牌传播片 / 多平台成片包 ¥28,800 起（详见 services/video-production.html）
-- 室内设计：单空间改造方案 ¥4,800 起、全屋住宅方案 ¥12,800 起、效果图与软装清单 ¥2,800 起（详见 services/interior-design.html）\n- 工装空间：门店空间方案 ¥18,800 起、品牌空间一体化 ¥28,800 起（详见 services/retail-design.html）\n- 室内与工装最终按面积、房龄 / 场地条件与改造范围核价，施工、主材、设备与制作费不含
+## 业务套餐与交付内容（按服务类型区分，按范围报价）
+- 平面设计：新店视觉启动包、新品上市传播包、品牌焕新（详见 services/graphic-design.html）
+- 视频制作：15 秒竖版短视频、单条美食 TVC / 广告片、品牌传播片 / 多平台成片包（详见 services/video-production.html）
+- 室内设计：单空间改造方案、全屋住宅方案、效果图与软装清单（详见 services/interior-design.html）\n- 工装空间：门店空间方案、品牌空间一体化（详见 services/retail-design.html）\n- 室内与工装最终按面积、房龄 / 场地条件与改造范围核价，施工、主材、设备与制作费不含
 
 ## 首页精选 6 个案例
 ${ALL.filter((p) => ['hotpot-brand', 'bbq-brand', 'coffee-film', 'interior-esports', 'interior-shanghai', 'retail-hotpot'].includes(p.id)).map((p) => `- ${p.title} ${p.sub}（${p.scenario}）：${p.before} → ${p.after}｜${SITE}/${p.page}`).join('\n')}
@@ -1058,7 +1054,7 @@ ${ALL.filter((p) => ['hotpot-brand', 'bbq-brand', 'coffee-film', 'interior-espor
 - 室内设计（多风格住宅装修方案）：${SITE}/services/interior-design.html
 - 工装空间（店铺与商业空间）：${SITE}/services/retail-design.html
 - 业务范围总览（四条业务线）：${SITE}/services/index.html
-- 价格表与参考起价（四类产出 · 11 档）：${SITE}/packages.html
+- 业务表与套餐内容（四类产出 · 11 档）：${SITE}/packages.html
 - 关于白泽视觉（品牌故事 / 理念 / 主理人 & 设计师 / 合作流程）：${SITE}/about.html
 - 常见问题（周期 / 报价 / 套餐 / 交付）：${SITE}/faq.html
 - 何雍麟（视觉设计师）个人履历与作品集：${SITE}/designers/heyonglin.html

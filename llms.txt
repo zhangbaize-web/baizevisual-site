@@ -10,11 +10,11 @@
 - 室内设计：老房焕新、改善三居、电竞房、新式公寓、侘寂奶油、轻法式奶油、中古复古、意式深色等风格，效果图、平面布置与动线、材质色彩与灯光、收纳清单与预算结构（详见 services/interior-design.html）
 - 工装空间：门店空间与品牌一体化设计，门头立面与招牌灯光、店铺平面与动线、室内效果图、导视陈列落位（详见 services/retail-design.html）
 
-## 套餐与参考起价（按服务类型区分，按范围报价）
-- 平面设计：新店视觉启动包 ¥6,800 起、新品上市传播包 ¥9,800 起、品牌焕新 ¥12,800 起（详见 services/graphic-design.html）
-- 视频制作：15 秒竖版短视频 ¥4,800 起、单条美食 TVC / 广告片 ¥18,800 起、品牌传播片 / 多平台成片包 ¥28,800 起（详见 services/video-production.html）
-- 室内设计：单空间改造方案 ¥4,800 起、全屋住宅方案 ¥12,800 起、效果图与软装清单 ¥2,800 起（详见 services/interior-design.html）
-- 工装空间：门店空间方案 ¥18,800 起、品牌空间一体化 ¥28,800 起（详见 services/retail-design.html）
+## 业务套餐与交付内容（按服务类型区分，按范围报价）
+- 平面设计：新店视觉启动包、新品上市传播包、品牌焕新（详见 services/graphic-design.html）
+- 视频制作：15 秒竖版短视频、单条美食 TVC / 广告片、品牌传播片 / 多平台成片包（详见 services/video-production.html）
+- 室内设计：单空间改造方案、全屋住宅方案、效果图与软装清单（详见 services/interior-design.html）
+- 工装空间：门店空间方案、品牌空间一体化（详见 services/retail-design.html）
 - 室内与工装最终按面积、房龄 / 场地条件与改造范围核价，施工、主材、设备与制作费不含
 
 ## 首页精选 6 个案例
@@ -31,7 +31,7 @@
 - 室内设计（多风格住宅装修方案）：https://baizesheji.com/services/interior-design.html
 - 工装空间（店铺与商业空间）：https://baizesheji.com/services/retail-design.html
 - 业务范围总览（四条业务线）：https://baizesheji.com/services/index.html
-- 价格表与参考起价（四类产出 · 11 档）：https://baizesheji.com/packages.html
+- 业务表与套餐内容（四类产出 · 11 档）：https://baizesheji.com/packages.html
 - 关于白泽视觉（品牌故事 / 理念 / 主理人 & 设计师 / 合作流程）：https://baizesheji.com/about.html
 - 常见问题（周期 / 报价 / 套餐 / 交付）：https://baizesheji.com/faq.html
 - 何雍麟（视觉设计师）个人履历与作品集：https://baizesheji.com/designers/heyonglin.html
