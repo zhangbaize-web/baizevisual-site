@@ -45,7 +45,7 @@ function siteHeader(prefix = '', active = '') {
   <header class="site-header" id="site-header">
     <div class="container site-header__inner">
       <a class="brand" href="${U('index.html')}" aria-label="白泽视觉 BAIZE VISUAL 首页">
-        <img class="brand__mark" src="${P}assets/logo/baize-symbol.png" alt="" width="202" height="236">
+        <img class="brand__mark" src="${P}assets/logo/baize-symbol.png?v=20261229a" alt="" width="202" height="236">
         <span class="brand__text">
           <strong>白泽视觉</strong>
           <span>BAIZE VISUAL</span>
@@ -141,7 +141,7 @@ function mobileMenu(prefix = '', active = '') {
     <div class="menu-dialog__inner">
       <div class="menu-dialog__top">
         <a class="brand brand--light" href="${U('index.html')}" aria-label="白泽视觉 BAIZE VISUAL 首页">
-          <img class="brand__mark" src="${P}assets/logo/baize-symbol.png" alt="" width="202" height="236">
+          <img class="brand__mark" src="${P}assets/logo/baize-symbol.png?v=20261229a" alt="" width="202" height="236">
           <span class="brand__text">
             <strong>白泽视觉</strong>
             <span>BAIZE VISUAL</span>
@@ -201,7 +201,7 @@ function siteFooter(prefix = '') {
       <div class="footer__top">
         <div class="footer__brand">
           <a class="brand brand--light" href="${U('index.html')}" aria-label="白泽视觉 BAIZE VISUAL 首页">
-            <img class="brand__mark" src="${P}assets/logo/baize-symbol.png" alt="" width="202" height="236">
+            <img class="brand__mark" src="${P}assets/logo/baize-symbol.png?v=20261229a" alt="" width="202" height="236">
             <span class="brand__text">
               <strong>白泽视觉</strong>
               <span>BAIZE VISUAL</span>
